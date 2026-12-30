@@ -129,6 +129,10 @@ export function run(tool) {
         w.r++; w.code = code; store.set(key, w); showCode(); done.querySelector('h2').tabIndex = -1; done.querySelector('h2').focus();
       } catch { err.textContent = '回答コードを作れませんでした。リンクが途中で切れていないか、集める人に確かめてください。'; } finally { b.disabled = false; }
     };
+    // 共用の端末で、前の人の記入を次の人に見せない。残っているときは、中身を出す前に選んでもらう
+    const left = w.r > 0 || JSON.stringify(w.ans) !== JSON.stringify(tool.blank(s));
+    const gate = () => app.replaceChildren(h('h1', null, T(s.title, 60)), h('div', { class: 'note', id: 'gate' }, h('h2', null, 'この端末に、前の記入が残っています'), h('p', null, '中身は、まだ出していません。どちらかを選んでください。'),
+      h('div', { class: 'acts' }, btn('自分の記入の続きを開く', () => { draw(); scrollTo(0, 0); }), btn('別の人が、新しく書く', () => { if (!confirm((w.code ? '前の人が、回答コードを送り終えたか確かめてください。' : '前の記入は、回答コードになっていません。') + '前の記入を、この端末から消します。元に戻せません。')) return; w = fresh(); store.set(key, w); draw(); scrollTo(0, 0); }))));
     const draw = () => {
       err.textContent = ''; done.replaceChildren(); ack.checked = w.ack;
       app.replaceChildren(...[h('h1', null, T(s.title, 60)), h('p', { class: 'lead' }, tool.writeLead), s.until && day(s.until) && h('p', null, h('b', null, 'しめきり：'), day(s.until)),
@@ -146,7 +150,7 @@ export function run(tool) {
         h('p', { class: 'sub' }, '記入はこの端末のブラウザに自動で保存されます。共有の端末では、終わったら消してください。'), btn('すべて消す', wipe, 'txt')].filter(Boolean));
       if (w.code) showCode();
     };
-    document.title = `${T(s.title, 60)}｜${tool.name}`; draw();
+    document.title = `${T(s.title, 60)}｜${tool.name}`; left ? gate() : draw();
   }
 
   function host(mihon) {
@@ -206,9 +210,9 @@ export function run(tool) {
         h('div', { class: 'acts' }, btn('取り込む', async e => {
           const b = e.target; b.disabled = true; res.replaceChildren();
           try {
-            const r = await ingest(tool, st, ta.value); keep(); cnt();
-            res.append(...[!r.total && h('p', { class: 'warn' }, '回答コードが見つかりません。「NR1.」で始まる文字を貼ってください。'), r.added > 0 && h('p', null, `${r.added}人分を、新しく取り込みました。`), r.updated > 0 && h('p', null, `${r.updated}人分を、書き直された内容に置き換えました。`), r.dup > 0 && h('p', null, `${r.dup}件は取り込み済みのため、足していません。`), r.bad.length > 0 && [h('p', { class: 'warn' }, `${r.bad.length}件は取り込めませんでした。`), h('ul', null, r.bad.map(x => h('li', null, `貼った順で${x.n}番目：${x.why}`)))]].flat().filter(Boolean));
-            if (r.total && !r.bad.length) ta.value = ''; if (r.added || r.updated) fill(out);
+            const r = await ingest(tool, st, ta.value), links = (ta.value.match(/#j=/g) || []).length; keep(); cnt();
+            res.append(...[!r.total && h('p', { class: 'warn' }, '回答コードが見つかりません。「NR1.」で始まる文字を貼ってください。'), links > 0 && h('p', { class: 'warn' }, `案内リンクが${links}件、混ざっています。リンクには回答が入っていません。送った人に、「回答コードをコピー」で送り直してもらってください。`), r.added > 0 && h('p', null, `${r.added}人分を、新しく取り込みました。`), r.updated > 0 && h('p', null, `${r.updated}人分を、書き直された内容に置き換えました。`), r.updated > 0 && h('p', { class: 'sub' }, '1台の端末を何人かで使ったときは、別の人の回答が置き換わったのかもしれません。人数が足りないときは、書いた人たちに確かめてください。'), r.dup > 0 && h('p', null, `${r.dup}件は取り込み済みのため、足していません。`), r.bad.length > 0 && [h('p', { class: 'warn' }, `${r.bad.length}件は取り込めませんでした。`), h('ul', null, r.bad.map(x => h('li', null, `貼った順で${x.n}番目：${x.why}`)))]].flat().filter(Boolean));
+            if (r.total && !r.bad.length && !links) ta.value = ''; if (r.added || r.updated) fill(out);
           } finally { b.disabled = false; }
         }, 'go')), res]);
     }

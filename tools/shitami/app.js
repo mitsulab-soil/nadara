@@ -99,18 +99,20 @@ function result() {
 }
 const waitText = r => `まだ載せていない理由：${r.wait}件（言い直しと確認が済んでいません）`;
 const fixText = () => !S.old || (S.old.t === S.t && S.old.n === S.n) ? '' : S.old.t !== S.t ? `答えを集め始めた後に、議案の字句を直しました。直す前の議案：${S.old.t}` : '答えを集め始めた後に、補足の字句を直しました。';
+const who = n => `答えた人：${n}人${S.m > n ? `（配った人数は${S.m}人。まだ答えていない人は${S.m - n}人）` : ''}`;
 const Y = '賛成の理由', N = '条件・迷い・反対の理由', head = () => (demo ? '【見本】' : '') + (S.t.trim() || '（議案がまだ書かれていません）');
 function drawSheet() {
-  const r = result(), ul = a => el('ul', {}, ...a.map(t => el('li', { textContent: t }))), k = [el('h3', { textContent: head() }), el('p', { className: 'warn', textContent: NOTE }), ...(fixText() ? [el('p', { textContent: fixText() })] : []), el('p', { textContent: `答えた人：${r.n}人` })];
+  const r = result(), ul = a => el('ul', {}, ...a.map(t => el('li', { textContent: t }))), k = [el('h3', { textContent: head() }), el('p', { className: 'warn', textContent: NOTE }), ...(fixText() ? [el('p', { textContent: fixText() })] : []), el('p', { textContent: who(r.n) })];
   if (r.n && !S.hide) { k.push(...bars(r.c, r.n)); if (r.alt) k.push(el('p', { textContent: `別の案も考えてほしい：${r.alt}人` })); }
+  // 理由が多いと2枚になるので、いちばん読んでほしい所を先に置く
+  if (S.nx.trim()) k.push(el('h4', { textContent: '次にすること' }), el('p', { id: 'sn', textContent: S.nx.trim() }));
   if (r.yes.length) k.push(el('h4', { textContent: Y }), ul(r.yes)); if (r.other.length) k.push(el('h4', { textContent: N }), ul(r.other));
   if (r.yes.length || r.other.length) k.push(el('p', { className: 'sub', textContent: '書いた人が分からないかを確かめ、必要なものは言い方を直しています。' }));
   if (r.out) k.push(el('p', { textContent: `書いた人が分かるおそれがあり、載せなかった意見：${r.out}件` }));
   if (r.wait) k.push(el('p', { textContent: waitText(r) }));
-  if (S.nx.trim()) k.push(el('h4', { textContent: '次にすること' }), el('p', { id: 'sn', textContent: S.nx.trim() }));
   $('sheet').replaceChildren(...k); $('few').hidden = !(r.n && !S.hide && (r.n < 5 || r.c.some(x => x === 1 || x === 2)));
 }
-const text = () => { const r = result(), L = a => a.map(t => '・' + t); return [head(), NOTE, ...(fixText() ? [fixText()] : []), '', `答えた人：${r.n}人`, ...(r.n && !S.hide ? [...CH.map((x, i) => `${x}：${r.c[i]}人`), ...(r.alt ? [`別の案も考えてほしい：${r.alt}人`] : [])] : []), ...(r.yes.length ? ['', Y, ...L(r.yes)] : []), ...(r.other.length ? ['', N, ...L(r.other)] : []), ...(r.out ? ['', `書いた人が分かるおそれがあり、載せなかった意見：${r.out}件`] : []), ...(r.wait ? ['', waitText(r)] : []), ...(S.nx.trim() ? ['', '次にすること', S.nx.trim()] : [])].join('\n'); };
+const text = () => { const r = result(), L = a => a.map(t => '・' + t); return [head(), NOTE, ...(fixText() ? [fixText()] : []), '', who(r.n), ...(r.n && !S.hide ? [...CH.map((x, i) => `${x}：${r.c[i]}人`), ...(r.alt ? [`別の案も考えてほしい：${r.alt}人`] : [])] : []), ...(S.nx.trim() ? ['', '次にすること', S.nx.trim()] : []), ...(r.yes.length ? ['', Y, ...L(r.yes)] : []), ...(r.other.length ? ['', N, ...L(r.other)] : []), ...(r.out ? ['', `書いた人が分かるおそれがあり、載せなかった意見：${r.out}件`] : []), ...(r.wait ? ['', waitText(r)] : [])].join('\n'); };
 const waiting = () => { const w = result().wait; return !w || confirm(`まだ確かめていない理由が${w}件あります。文は載らず、「まだ載せていない理由：${w}件」と出ます。このまま進めますか。`); };
 function ballots() {
   const note = S.n.trim().split(/\n+/).length > 6 ? S.n.trim().replace(/\n+/g, '　') : S.n.trim();
@@ -121,7 +123,8 @@ function ballots() {
   const box = $('ballots'), B = [one(), one()]; box.replaceChildren(...B); box.classList.add('fit');
   // 大きい字から順に試し、票の中に収まる最初の大きさで刷る
   for (const c of ['', 'mid', 'tight', 'tight least']) { for (const b of B) b.className = 'b ' + c; if (B.every(b => b.getBoundingClientRect().bottom - b.lastChild.getBoundingClientRect().bottom >= 14)) break; }
-  box.classList.remove('fit');
+  const small = parseFloat(getComputedStyle(B[0].querySelector('.note')).fontSize) < 12.5; box.classList.remove('fit'); // 9ptは12px。いちばん小さい字になったか
+  return !small ? '' : note.length > 150 ? '補足が長いため、字が小さくなります。150字くらいまでに縮めると読みやすくなります。' : note ? '議案や補足が長いため、字が小さくなります。縮めると読みやすくなります。' : '';
 }
 const print = mode => { document.body.dataset.print = mode; window.print(); };
 // 印刷の画面を閉じる合図は機種で時期が違うため、次に触った時に戻す
@@ -136,7 +139,7 @@ function host() {
   $('demoOn').onclick = () => { demo = true; S = sample(); draw(); $('demoOff').focus(); };
   $('demoOff').onclick = () => { demo = false; S = real; draw(); $('demoOn').focus(); };
   const need = i => { if (S.t.trim()) return true; say(i, '先に「1. 議案を書く」に、議案を入れてください。'); $('t').focus(); return false; };
-  $('pb').onclick = () => { if (!need('m2')) return; ballots(); if (!S.lim.trim() || !S.dst.trim()) say('m2', '締切か返す先が空です。票の空いた所に手で書くか、「1. 議案を書く」に入れて刷り直してください。'); print('ballot'); };
+  $('pb').onclick = () => { if (!need('m2')) return; const small = ballots(), m = [small, !S.lim.trim() || !S.dst.trim() ? '締切か返す先が空です。票の空いた所に手で書くか、「1. 議案を書く」に入れて刷り直してください。' : ''].join(''); say('m2', m); if (small && !confirm(small + 'このまま印刷しますか。')) return; print('ballot'); };
   $('mk').onclick = async () => {
     if (!need('m2')) return; if (demo) return say('m2', '見本では、リンクは作れません。見本を閉じてから使ってください。');
     for (const [k, t] of [['lim', '締切'], ['dst', '返す先']]) if (!S[k].trim()) { say('m2', `先に「1. 議案を書く」に、${t}を入れてください。`); $(k).focus(); return; }

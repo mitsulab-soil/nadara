@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>わけまで引き継ぎ帖 | なだら</title>
 <meta name="description" content="やり方だけでなく、なぜやっているかまで残す引き継ぎの道具。PTA、町内会、NPO、サークルの仕事を、年間カレンダーつきでまとめます。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9h7C18 9 14 23 23 23h7' fill='none' stroke='%23d43c1c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eaf3f5">
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="../sakini/parts.css">
 <style>
@@ -13,14 +14,14 @@
 #tasks{list-style:none;margin:20px 0;padding:0;border-top:1px solid var(--line)}#tasks>li{border-bottom:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:4px;padding:6px 0}
 .row .open{flex:1;background:none;border-radius:4px;padding:8px 4px;justify-content:flex-start;text-align:left;gap:12px;line-height:1.5}
-.row .open::before{content:"";flex:none;width:9px;height:9px;border:solid var(--key);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px}.row .open[aria-expanded=true]::before{transform:rotate(45deg)}
+.row .open::before{content:"";flex:none;width:9px;height:9px;border:solid var(--shu2);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px}.row .open[aria-expanded=true]::before{transform:rotate(45deg)}
 .row .open b{display:block;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row .open small{display:block;font-weight:400}
 .row .mv{flex:none;width:44px;min-height:48px;padding:0;background:none;font-size:20px;color:var(--key)}
 .body{padding:0 0 28px}@media(min-width:700px){.body{padding-left:34px;max-width:760px}}
 fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;padding:0}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .picks label{position:relative;margin:0;font-weight:400;cursor:pointer}.picks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.picks span{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:52px;padding:6px 16px;border-radius:99px;background:var(--soft);line-height:1.4}
+.picks span{box-shadow:inset 0 0 0 1.5px var(--edge);display:flex;align-items:center;justify-content:center;min-height:46px;min-width:52px;padding:6px 16px;border-radius:99px;background:var(--soft);line-height:1.4}
 .picks input:checked+span{background:var(--key);color:#fff;font-weight:700}.picks input:focus-visible+span{outline:3px solid var(--key);outline-offset:3px}
 .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:460px}.months span{min-width:0;padding:6px 2px}
 .cal th{width:4.5em;white-space:nowrap}.cal ul,.stop{margin:0;padding-left:1.2em}.cal td,.stop,.book{overflow-wrap:anywhere}
@@ -40,13 +41,13 @@ fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;padding:0}
 </style>
 </head>
 <body>
-<header class="noprint"><div class="head"><a class="home" href="../../">なだら</a><nav aria-label="道具"><a href="#dougu">道具の一覧</a></nav></div></header>
+<header><nav aria-label="サイト内"><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a></nav></header>
 <main>
 <div id="screen">
 <p class="warn noprint" id="noapp" role="alert" hidden>この道具は<span class="nb">Webのページから</span>開いてください。ページから開いてもこの文が出るときは、もう一度読み込んでください。</p>
 <h1>わけまで<span class="nb">引き継ぎ帖</span></h1>
 <p class="lead"><span class="s"><span class="c">やり方だけでなく、</span><span class="c">なぜやっているかまで残します。</span></span><span class="s"><span class="c">わけが分かると、</span><span class="c">次の人は、</span><span class="c">変えることも、やめることも選べます。</span></span></p>
-<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s"><span class="c">文字の表示のため、</span><span class="c">Googleの書体を読み込みます。</span></span><span class="s"><span class="c">そのときも、</span><span class="c">書いた内容は送りません。</span></span></p>
+<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s sub"><span class="c">文字の表示にGoogleの書体を読み込みますが、</span><span class="c">そのときも内容は送りません。</span></span></p>
 <div class="acts"><button type="button" id="sample">見本を見る</button></div>
 
 <section aria-labelledby="t-h">
@@ -87,10 +88,7 @@ fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;padding:0}
 </div>
 <article class="book sheet" id="book"></article>
 </main>
-<footer id="dougu">
-<h2 style="margin-top:0">道具の一覧</h2>
-<ul class="tools"><li><a href="../sakini/">先に書く1枚</a></li><li><a href="../shigoto/">仕事さがし</a></li><li><a href="../senbiki/">AIの線引き</a></li><li><a href="./" aria-current="page">わけまで引き継ぎ帖</a></li><li><a href="../shitami/">話し合いの下見票</a></li><li><a href="../tenji/">思想に触れる展示</a></li></ul>
-</footer>
+<footer><nav aria-label="サイトの案内"><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a><a href="../../jouken/">取引条件と個人情報</a></nav></footer>
 <div class="toast noprint" id="toast" role="status"></div>
 <noscript><p style="padding:20px">この道具を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 <script>

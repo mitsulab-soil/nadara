@@ -1,4 +1,4 @@
-import { $, el, today, toast, store, download, copy, ask, readFile, str, say } from '../sakini/parts.js';
+import { $, el, today, toast, store, download, copy, ask, readFile, str, say, flat, isMail, isPhone, isName, contacts } from '../sakini/parts.js';
 
 const SIZE = ['15分', '2時間', '月1回'], FATE = ['続ける', '軽くする', 'やめる候補'], OK = ['まだ試していない', '説明できた', 'つまずいた'];
 // 文章の欄。one は1行の欄
@@ -24,7 +24,9 @@ const rest = t => [!whenText(t, 4) && 'いつ', !t.steps.trim() && '手順', !t.
 const later = t => !!(t.needs.trim() || t.ask.trim() || t.size || t.fate || t.ok !== OK[0] || t.stuck.trim());
 const title = t => t.name.trim() || '名前がまだない仕事';
 const order = s => Array.from({ length: 12 }, (_, i) => (s - 1 + i) % 12 + 1);
-const monthText = (t, s) => t.months.length === 12 ? '毎月' : order(s).filter(m => t.months.includes(m)).map(m => m + '月').join('、');
+// 2月・3月・4月のように年度をまたいで続く月は、続きの初めから並べる
+const from = (t, s) => { let m = s; if (t.months.includes(s)) while (t.months.includes((m + 10) % 12 + 1)) m = (m + 10) % 12 + 1; return m; };
+const monthText = (t, s) => t.months.length === 12 ? '毎月' : order(from(t, s)).filter(m => t.months.includes(m)).map(m => m + '月').join('、');
 const whenText = (t, s) => [monthText(t, s), t.when.trim()].filter(Boolean).join(' / ');
 
 const SAMPLE = clean({ group: 'みほん町内会', role: '行事係', start: 4, tasks: [
@@ -33,29 +35,19 @@ const SAMPLE = clean({ group: 'みほん町内会', role: '行事係', start: 4,
   { name: '防災倉庫の中を確かめる', why: '前に、発電機の燃料が古くて動かなかったことがあります。', months: [9, 3], when: '第1日曜', steps: '1. 一覧と中身を見くらべる\n2. 発電機を5分動かす', needs: '倉庫の鍵（集会所の事務室）', ask: '防災係', size: '2時間', fate: '続ける' },
   { name: '記念品を選んで配る', why: '分からない。10年以上前からの習わしのようです。', months: [2], steps: '1. 品物を選ぶ\n2. 数を確かめて注文する', needs: '予算の表', ask: '会計係', size: '2時間', fate: 'やめる候補' }] });
 
+const marks = new Set(); // 「消す」の印。戻って直しても、同じ行には残す
 let data, checked = false, undo = []; const opened = new Set(), more = new Map(), db = store('nadara-hikitsugi-1', v => { let o = null; try { o = JSON.parse(v); } catch {} use(o ? clean(o) : empty()); });
 
 // 読まれて困るかもしれない行の目印。見落としはあるので、最後は人が見る
-const NAME = /([一-龠々ァ-ヶー]{1,8})(?:さん|くん|君|ちゃん|様(?![子式々相])|氏(?![名子]))/g, NOTNAME = /(?:皆|客|者|員|長|屋|主|同|仕|模|多|護|親|係|会|番|方|店|先|婦|司|父|母|兄|姉|弟|妹|孫|神|王|仏|諸|殿|奥|嫁|組|社|園|課|班|パパ|ママ|ドクター|ボランティア|スタッフ|リーダー|メンバー)$/;
-const hasName = s => [...s.matchAll(NAME)].some(m => !NOTNAME.test(m[1]));
-// 敬称のない名前は、よくある名字と、連絡や自宅を表す言葉の組み合わせで拾う。「石川県に聞く」「中村公園」などは除く
-const SEI = '佐藤|鈴木|高橋|田中|伊藤|渡辺|渡邊|渡部|山本|中村|小林|加藤|吉田|山田|佐々木|山口|松本|井上|木村|斎藤|斉藤|齋藤|清水|山崎|池田|橋本|阿部|安部|石川|山下|中島|石井|小川|前田|岡田|長谷川|藤田|後藤|近藤|村上|遠藤|青木|坂本|福田|太田|西村|藤井|金子|岡本|藤原|中野|三浦|原田|中川|松田|竹内|小野|田村|中山|和田|石田|森田|上田|内田|柴田|酒井|宮崎|横山|高木|安藤|宮本|大野|小島|工藤|谷口|今井|高田|増田|丸山|杉山|村田|大塚|新井|荒井|小山|平野|藤本|河野|上野|野口|武田|松井|千葉|菅原|岩崎|久保|木下|佐野|野村|松尾|菊地|菊池|市川|杉本|古川|大西|島田|水野|桜井|高野|吉川|山内|西田|西川|飯田|北村|福島|安田|中田|川口|平田|川崎|本田|久保田|黒田|大和田|星野|熊谷|関口|吉村|岩田|中西|服部|樋口|川上|永井|松岡|田口|本間|秋山|石原|馬場|大久保|野崎|小松|菅野|松下|大橋|荒木|大谷|小沢|浅野|黒木|川村|永田|大川|片山|堀|関|東|林|森';
-const MEI = '[ \\u3000]?(?:[一-龠々]{1,3}|[ぁ-ん]{2,4}|[ァ-ヶー]{2,4})', PLACE = /[県市町村区郡都府駅方園署校学店会社係館院局所課部組班長員役者業銀港城寺川橋口側門]/;
-const BARE = new RegExp(`(?<![一-龠々])(${SEI})(${MEI})??(?:(?:へ|に|から|まで|と)(?:は|も)?[、 ]?(?:直接|先に|必ず|すぐ)?(?:ご|お)?(?:連絡|電話|メール|聞|訊|尋|たず|相談|頼|依頼|渡|預|返|伝|届|報告|確認|願)|宅|の(?:携帯|電話|連絡先|家|自宅|住所|メール))`, 'g'), ALONE = new RegExp(`^(?:.*(?:担当|連絡先|窓口)(?:者|は|:)*)?\\s*(${SEI})(${MEI})?\\s*$`);
-// 「班長（佐藤）」「会長の佐藤」「佐藤へ」の形。1文字の名字は、役割のすぐあとだけ拾う
-const ROLE = '(?:[会班係部課店組局園校院]長|会計|書記|理事|監事|幹事|顧問|代表|委員|役員|当番|担当|係|先生|前任|後任|隣|リーダー)(?:者)?', SEI2 = SEI.split('|').filter(x => x.length > 1).join('|'), SEI1 = SEI.split('|').filter(x => x.length === 1).join('');
-const SHAPES = [`\\(\\s*(?:${SEI2})(${MEI})?\\s*\\)`, `${ROLE}(?:の|[(:・]| )?\\s*(?:${SEI2})(${MEI})?(?![一-龠々])`, `${ROLE}(?:の|[(:・])\\s*[${SEI1}](?=$|[)、。にへがはと])`, `(?<![一-龠々])(?:${SEI2})(${MEI})?へ(?=$|[)、。 ])`].map(x => new RegExp(x, 'g'));
-const shaped = s => SHAPES.some(re => [...s.matchAll(re)].some(m => !PLACE.test(m[1] || '')));
-const bareName = s => shaped(s) || bareWord(s), bareWord = s => { const m = ALONE.exec(s); return [...s.matchAll(BARE)].some(m => !PLACE.test(m[2] || '')) || !!m && !PLACE.test(m[2] || '') && (m[1].length > 1 || (m[2] || '').trim().length > 1); };
 // 「北町2-3-4」の形。日付や「1-2回」「9-10時」「申込書5-1」「様式1-2」は除く
 const ADDRESS = /〒|(?:^|[^\d-])\d{3}-\d{4}(?![\d-])|[\d一二三四五六七八九十]+丁目|\d+番地|\d+号室|(?![第約毎各書式号表図版棚紙票料項段列室章節編巻箱班組])[一-龠々ヶケ]\s?(?!(?:19|20)\d\d-)[1-9]\d{0,3}(?:-\d{1,4}){1,3}(?![\d-]|\s?(?:時|日|月|年|回|人|名|週|件|部|枚|個|本|分|円|班|章|冊|台|箱|組|割|か月|ヶ月|ページ|番目|%))|[ぁ-んァ-ヶー]\s?(?!(?:19|20)\d\d-)[1-9]\d{0,3}(?:-\d{1,4}){2,3}(?![\d-])/;
 // 番号そのものと、鍵の置き場所を分ける。置き場所は、公開してよいかをたずねるだけ
 const LOCK = '(?:金庫|鍵(?!盤)|カギ|ロッカー)', PLACED = '鍵の置き場所';
 const SECRET = new RegExp(`パスワード|暗証|合言葉|ログイン|ID[:は]|口座|カード番号|(?:(?<![スッ])キ[ー-]|(?<!電話|郵便)番号|(?<![a-z])PIN|コード)\\s*(?:は|が|:|=)?\\s*[「"(]?[a-z\\d][a-z\\d-]{3,}|${LOCK}[^、。]*\\d(?!\\d*\\s?(?:本|個|つ|枚|人|名|台|階|時|日|月|年))`, 'i');
 function risky(line) {
-  const s = line.normalize('NFKC').replace(/[‐‑–—−ー](?=\d)/g, '-');
-  return [/[\w.+-]+@[\w-]+\.[\w.-]+/.test(s) && 'メールアドレス', /(?:^|\D)0\d{1,4}[-() ]{0,2}\d{1,4}[-() ]{0,2}\d{3,4}(?!\d)/.test(s) && '電話番号', ADDRESS.test(s) && '住所',
-    SECRET.test(s) ? '鍵や番号' : new RegExp(LOCK).test(s) && PLACED, (hasName(s) || bareName(s)) && '人の名前', /病気|入院|通院|持病|離婚|介護|妊娠|障害|障がい|生活保護|滞納|未納|家庭の事情/.test(s) && '体や家庭の事情', /苦情|クレーム|もめ(?:た|て|る|ごと)|トラブル|悪口|嫌い|文句|問題児|わがまま/.test(s) && '人を傷つけるかもしれない言葉'].filter(Boolean);
+  const s = flat(line);
+  return [isMail(s) && 'メールアドレス', isPhone(s) && '電話番号', ADDRESS.test(s) && '住所',
+    SECRET.test(s) ? '鍵や番号' : new RegExp(LOCK).test(s) && PLACED, isName(s) && '人の名前', /病気|入院|通院|持病|離婚|介護|妊娠|障害|障がい|生活保護|滞納|未納|家庭の事情|認知症|寝たきり|独居|(?:一人|ひとり|独り|1人)(?:暮らし|ぐらし|住まい)|(?:足|腰|目|耳|体|身体|具合)(?:が|の)(?:悪|不自由|弱)|耳が?遠い|目が?見え(?:な|に)|亡くな|他界|(?:会費|町費|集金|費用|お金)(?:を|が|は)[^、。]{0,6}(?:納め(?:な|て(?:い)?な)|払(?:わ|え|って(?:い)?)な)/.test(s) && '体や家庭の事情', /苦情|クレーム|もめ(?:た|て|る|ごと)|トラブル|悪口|嫌い|文句|問題児|わがまま/.test(s) && '人を傷つけるかもしれない言葉'].filter(Boolean);
 }
 
 function save() { checked = false; $('#book').replaceChildren(); db.write(data); derived(); }
@@ -84,7 +76,7 @@ function card(t) {
     const field = f => {
       const warn = el('ul', { class: 'notes', id: id('w' + f.k) }), input = f.one ? el('input', { type: 'text', autocomplete: 'off' }) : el('textarea', { rows: 3 });
       input.id = id(f.k); input.value = t[f.k]; input.setAttribute('aria-describedby', id('h' + f.k) + ' ' + id('w' + f.k));
-      const look = () => { const r = f.k === 'ask' ? [...new Set(t.ask.split('\n').flatMap(risky))].filter(x => ['人の名前', '電話番号', 'メールアドレス'].includes(x)) : f.k === 'needs' ? risky(t.needs.replace(/\n/g, ' ')).filter(x => x === '鍵や番号') : [];
+      const look = () => { const r = f.k === 'ask' ? contacts(t.ask) : f.k === 'needs' ? risky(t.needs.replace(/\n/g, ' ')).filter(x => x === '鍵や番号') : [];
         const m = !r.length ? '' : f.k === 'ask' ? `${r.join('、')}が入っているようです。役割で書くと、人が代わっても使えます。` : '番号そのものは書かず、「どこで分かるか」だけを書いてください。'; if (warn.textContent !== m) warn.replaceChildren(...(m ? [el('li', {}, m)] : [])); };
       input.addEventListener('input', () => { edit(() => { t[f.k] = input.value; }); look(); }); look();
       return [el('label', { htmlFor: input.id }, f.t), el('p', { class: 'hint', id: id('h' + f.k) }, f.hint), input, warn];
@@ -127,9 +119,9 @@ function derived() {
   $('#sum').textContent = u.length ? `書いた仕事は${u.length}件。後任が説明できたのは${ok}件。${w ? `「なぜ」が空いているのは${w}件。` : 'すべてに「なぜ」があります。'}` : 'まずはひとつ、休むといちばん困る仕事から書いてみてください。';
   $('#cal').replaceChildren(calendar(data)); $('#stop').replaceChildren(stopList(data));
 }
-function use(d) { data = d; undo = []; opened.clear(); more.clear(); if (d.tasks.length === 1) opened.add(d.tasks[0].id); $('#undo').disabled = true; for (const k of ['group', 'role', 'start']) $('#' + k).value = d[k]; checked = false; $('#book').replaceChildren(); list(); derived(); }
+function use(d) { marks.clear(); data = d; undo = []; opened.clear(); more.clear(); if (d.tasks.length === 1) opened.add(d.tasks[0].id); $('#undo').disabled = true; for (const k of ['group', 'role', 'start']) $('#' + k).value = d[k]; checked = false; $('#book').replaceChildren(); list(); derived(); }
 
-const rows = (t, s) => [['なぜ', t.why], ['いつ', whenText(t, s)], ['手順', t.steps], ['必要なもの', t.needs], ['困ったら聞く役割', t.ask], ['大きさ', t.size], ['これから', t.fate], ['後任の確認', t.ok + (t.ok === OK[2] && t.stuck.trim() ? '\n' + t.stuck.trim() : '')]].map(([a, b]) => [a, b.trim()]);
+const YET = 'まだ決めていない', rows = (t, s) => [['なぜ', t.why], ['いつ', whenText(t, s)], ['手順', t.steps], ['必要なもの', t.needs], ['困ったら聞く役割', t.ask], ['大きさ', t.size || YET], ['これから', t.fate || YET], ['後任の確認', t.ok + (t.ok === OK[2] && t.stuck.trim() ? '\n' + t.stuck.trim() : '')]].map(([a, b]) => [a, b.trim()]);
 // 書いた欄だけを並べ、空いた欄は1行にまとめる
 const packed = (t, s) => { const r = rows(t, s), no = r.filter(x => !x[1]).map(x => x[0]); return [...r.filter(x => x[1]), ...(no.length ? [['未記入', no.join('、')]] : [])]; };
 const bookTitle = d => [d.group.trim(), d.role.trim(), 'わけまで引き継ぎ帖'].filter(Boolean).join(' ');
@@ -156,9 +148,12 @@ const csv = () => '\ufeff' + [['番号', '何を', 'なぜ', 'やる月', 'い�
 async function check(verb) {
   if (!data.tasks.some(used)) { await ask('まだ仕事がありません', say('仕事をひとつ書いてから、もう一度押してください。'), [['閉じる', true]]); return false; }
   if (checked) return true;
-  const L = []; for (const [o, ks, name] of [[data, [['group', '会の名前'], ['role', '引き継ぐ役割']], ''], ...data.tasks.filter(used).map(t => [t, [...F.map(f => [f.k, f.t]), ...(t.ok === OK[2] ? [['stuck', 'つまずいたところ']] : [])], title(t)])]) for (const [k, label] of ks) o[k].split('\n').forEach((s, i) => { if (s.trim()) L.push({ o, k, i, s, at: [name, label].filter(Boolean).join(' / '), r: risky(s) }); });
-  const why = r => { const a = r.filter(x => x !== PLACED); return (a.length ? `。${a.join('、')}かもしれません` : '') + (r.includes(PLACED) ? '。鍵や番号。公開してよい場所か確かめてください' : ''); };
-  const line = x => el('li', {}, el('label', { class: 'check' }, el('input', { type: 'checkbox', onchange: e => { x.cut = e.target.checked; upd(); } }), el('span', {}, x.s, el('small', {}, (x.at + why(x.r)).split(/(?<=。)/).map(w => el('span', { class: 'c' }, w))))));
+  // 長い仕事名は略す。絵文字の途中では切らない
+  const short = s => { const a = globalThis.Intl?.Segmenter ? [...new Intl.Segmenter('ja').segment(s)].map(x => x.segment) : [...s]; return a.length > 12 ? a.slice(0, 12).join('') + '…' : s; };
+  const L = []; for (const [o, ks, name] of [[data, [['group', '会の名前'], ['role', '引き継ぐ役割']], ''], ...data.tasks.filter(used).map(t => [t, [...F.map(f => [f.k, f.t]), ...(t.ok === OK[2] ? [['stuck', 'つまずいたところ']] : [])], title(t)])]) for (const [k, label] of ks) o[k].split('\n').forEach((s, i) => { if (s.trim()) L.push({ o, k, i, s, at: [short(name), label].filter(Boolean).join(' / '), r: risky(s) }); });
+  const why = r => { const a = r.filter(x => x !== PLACED); return (a.length ? `。${a.join('、')}かもしれません` : '') + (r.includes(PLACED) ? '。鍵の置き場所のようです。公開してよいか確かめてください' : ''); };
+  const times = {}; for (const x of L) { const k = JSON.stringify([x.o.id || '', x.k, x.s]); times[k] = (times[k] || 0) + 1; x.key = k + times[k]; x.cut = marks.has(x.key); }
+  const line = x => el('li', {}, el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: x.cut, onchange: e => { x.cut = e.target.checked; x.cut ? marks.add(x.key) : marks.delete(x.key); upd(); } }), el('span', {}, x.s, el('small', {}, (x.at + why(x.r)).split(/(?<=。)/).map(w => el('span', { class: 'c' }, w))))));
   const hot = L.filter(x => x.r.length), rest = L.filter(x => !x.r.length), seen = el('input', { type: 'checkbox', id: 'seen', onchange: () => upd() }); let go;
   const upd = () => { const n = L.filter(x => x.cut).length; go.disabled = !seen.checked; go.textContent = n ? `${n}行を消して、${verb}` : `このまま${verb}`; };
   const ok = await ask('読まれて困る行はありませんか', [say('印を付けた行を、引き継ぎ帖から消します。人の名前、連絡先、番号、事情や悪口が目安です。'),
@@ -166,7 +161,7 @@ async function check(verb) {
     hot.length > 0 && [el('h3', {}, `先に見てほしい行（${hot.length}）`), el('ul', { class: 'lines hot' }, hot.map(line))], el('h3', {}, hot.length ? 'ほかの行' : `すべての行（${rest.length}）`), el('ul', { class: 'lines' }, rest.map(line))].flat().filter(Boolean), [['このまま', true, 'go'], ['戻って直す', null]], d => { go = d.querySelector('.go'); upd(); },
     el('label', { class: 'check seen' }, seen, el('span', {}, el('b', {}, '全部の行に目を通しました'), ' ', el('small', {}, `印を付けると、${verb.replace('する', 'できます')}`))));
   if (!ok) return false;
-  const cut = L.filter(x => x.cut);
+  const cut = L.filter(x => x.cut); marks.clear();
   if (cut.length) {
     const ch = []; for (const x of cut) { let c = ch.find(c => c.o === x.o && c.k === x.k); if (!c) ch.push(c = { o: x.o, k: x.k, was: x.o[x.k], n: new Set() }); c.n.add(x.i); }
     for (const c of ch) { c.now = c.was.split('\n').filter((_, i) => !c.n.has(i)).join('\n'); c.o[c.k] = c.now; }

@@ -11,7 +11,10 @@
 <meta property="og:site_name" content="なだら">
 <meta property="og:title" content="なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。">
 <meta property="og:description" content="人に寄った仕事と、その理由を見えるようにし、小さな道具をひとつ残して終わります。無料の道具と相談メモは、いまから使えます。">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mitsulab-soil.github.io/nadara/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#eaf3f5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9h7C18 9 14 23 23 23h7' fill='none' stroke='%23d43c1c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +31,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:4p
 ul,ol{list-style:none}
 h1,h2,h3{font-weight:400;line-height:1.5;letter-spacing:.02em}
 h1 span,h2 span,h3 span,.nb{display:inline-block}
-.nw{white-space:nowrap}
+.nw{white-space:nowrap}.one{display:inline-block}
 .skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:8px 18px;z-index:5}
 .skip:focus{top:12px}
 #line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -92,17 +95,19 @@ dt{font-weight:700}
 .flow li{line-height:1.7;font-size:18px}
 .flow li:nth-child(1){margin-bottom:136px}.flow li:nth-child(2){margin-bottom:102px}.flow li:nth-child(3){margin-bottom:68px}.flow li:nth-child(4){margin-bottom:34px}
 .flow li>span{display:block}
+.flow{counter-reset:n}.flow li::before{counter-increment:n;content:counter(n);display:block;font-size:16px;font-weight:700;line-height:1.5}
 h2.sub,h3.sub{font-size:24px;margin-bottom:10px}
 .end .go{margin-top:26px}
 .scene{position:relative;height:330px;margin-top:20px}
 .scene i{position:absolute}
 footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline}
 
-.f-boss{aspect-ratio:200/188}.f-person{aspect-ratio:90/98}.f-can{aspect-ratio:160/92}.f-pencil{aspect-ratio:150/116}.f-bell{aspect-ratio:120/104}.f-book{aspect-ratio:180/84}.f-pair{aspect-ratio:270/98}
+footer ul{flex-wrap:wrap;gap:0 28px}
+.f-boss{aspect-ratio:200/188}.f-person{aspect-ratio:90/98}.f-cards{aspect-ratio:176/84}.f-pencil{aspect-ratio:150/116}.f-tools{aspect-ratio:190/88}.f-book{aspect-ratio:180/84}.f-pair{aspect-ratio:270/98}
 @media(min-width:761px){
  wbr.m{display:none}
  .body p,.body dd,.two p,.two li{text-wrap:wrap}
- .body .pr{text-wrap:balance}.two .ba{text-wrap:balance}
+ .two .ba{text-wrap:balance}
  .body .nb,.two .nb{display:inline}
  .run.flip>[data-t]{width:calc(50% - 30px)}.run.flip{gap:0}
  .body.flip>:first-child{order:2}
@@ -118,7 +123,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
 .steps i{width:84px}
 .steps i:nth-child(1){margin-bottom:-34px}.steps i:nth-child(2){margin-bottom:-84px;width:74px}
 .svc .run i{margin-bottom:-44px}
-.w1{width:210px}.w2{width:200px}.w3{width:150px}.w4{width:230px}.w5{width:300px;margin-bottom:-40px}.w6{width:104px;margin-bottom:-36px}
+.w1{width:250px}.w2{width:200px}.w3{width:250px}.w4{width:230px}.w5{width:300px;margin-bottom:-40px}.w6{width:104px;margin-bottom:-36px}
 .e1{width:112px;left:6%;bottom:170px}.e2{width:92px;left:31%;bottom:112px}.e3{width:120px;left:55%;bottom:84px}.e4{width:100px;left:82%;bottom:30px}
 
 @media(max-width:1060px) and (min-width:761px){
@@ -148,24 +153,36 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
  h2{font-size:27px}#kangae .run{display:block}#kangae .steps{display:flex;width:auto;justify-content:space-between;align-items:flex-end;padding:26px 6px 34px 14px}#kangae .steps i:nth-child(1){width:74px;margin:0}#kangae .steps i:nth-child(2){width:64px;margin-bottom:-34px}
  .pick{gap:22px;margin-top:26px}.pick li{grid-template-columns:1fr;gap:0}.pick a{font-size:22px}.price>span+span{margin-top:10px}.price b{font-size:27px}.term{font-size:16.5px}
  .svc{padding-top:80px}.svc .run i{margin-bottom:-26px}
- .w1{width:118px}.w2{width:116px}.w3{width:92px}.w4{width:124px}.w5{width:134px;margin-bottom:-22px}.w6{width:72px;margin-bottom:-20px}
+ .w1{width:136px}.w2{width:116px}.w3{width:136px}.w4{width:124px}.w5{width:134px;margin-bottom:-22px}.w6{width:72px;margin-bottom:-20px}
  .two{grid-template-columns:1fr;gap:20px;padding-top:56px}.two li{font-size:17.5px}
  .tools li,.flow{grid-template-columns:1fr}
  .tools li,.flow li{padding:0 0 0 12px}
  .tools ul,.flow{display:grid;gap:24px;justify-content:start;margin-top:28px}
  .tools li{gap:0}
- .flow li:nth-child(n){margin-bottom:0}.flow li>span{display:inline}
+ .flow li:nth-child(n){margin-bottom:0}.flow li>span{display:inline}.flow li::before{display:inline;margin-right:.6em}
  .flow+.two{padding-top:48px}
  .scene{height:200px}
  .e1{width:54px;left:1%;bottom:84px}.e2{width:46px;left:29%;bottom:64px}.e3{width:56px;left:54%;bottom:52px}.e4{width:46px;left:84%;bottom:30px}
  footer{padding-top:24px}
 }
+@media(max-width:760px) and (max-height:700px){
+ header{height:56px}.hero{padding-top:0}h1{line-height:1.3}
+ .hero p{line-height:1.6;margin-top:2px}.hero .who{margin-top:8px}.hero .now{margin-top:6px}
+ .go{margin-top:6px;gap:0 16px}.stage{margin-top:6px;height:196px}
+ .s1{width:118px;bottom:100px}
+}
+@media(min-width:1061px) and (max-height:700px){
+ header{height:76px}.hero{height:max(520px,calc(100svh - 76px));padding-top:8px}
+ h1{font-size:40px}.hero .who{margin-top:10px}.hero .now{margin-top:10px}.hero .go{margin-top:12px}
+ .s1{width:200px}.s2{bottom:27%}.s3{bottom:15%}.s4,.s5,.s6{bottom:18px}
+}
 @media(max-width:374px){
  :root{--pad:20px}
  h1{font-size:26px}nav ul{gap:8px}nav a{font-size:14px}.logo{font-size:21px;letter-spacing:.04em}
- .stage{margin-top:28px}.s1{width:120px}.s2{right:130px}.s3{right:160px}.s5{display:none}
+ .stage{margin-top:12px}.s1{width:112px}.s2{right:130px}.s3{right:160px}.s5{display:none}
  h2{font-size:24px}h3{font-size:22px}.price b{font-size:25px}
- .w1,.w2,.w4{width:92px}.w3{width:74px}.w5{width:92px}
+ .hero .go{gap:0 10px}.hero .go a{font-size:15px;letter-spacing:.01em}.hero .btn{padding:7px 13px}
+ .w1,.w2,.w3,.w4{width:98px}.w5{width:92px}
 }
 </style>
 </head>
@@ -190,7 +207,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
     <p class="who"><span class="nb">会社やお店のチーム、</span><span class="nb">PTA、町内会、</span><span class="nb">NPO、サークルへ</span></p>
     <p>人に寄った仕事とその理由を見えるようにし、小さな道具をひとつ残して終わります。</p>
     <p class="now"><strong>ただいま受付準備中です。</strong>無料の道具と相談メモは、いま使えます。</p>
-    <div class="go"><a class="btn" href="#dougu">無料の道具を使う</a><a href="./soudan/">相談メモを書く</a><a href="#shigoto">頼めることと料金を見る</a></div>
+    <div class="go"><a class="btn" href="#dougu">無料の道具を使う</a><a href="./soudan/">相談メモを書く</a><a class="nw" href="#shigoto">頼めること4つと料金（30,000円から）</a></div>
     <div class="stage" aria-hidden="true"><i class="s1 f-boss" data-f="boss"></i><i class="s2" data-f="flat"></i><i class="s3" data-f="flat"></i><i class="s4 f-person" data-f="p2"></i><i class="s5 f-person" data-f="p3"></i><i class="s6 f-person" data-f="p4"></i></div>
   </div>
 
@@ -206,7 +223,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
       </div>
       <div>
         <p class="ask"><span class="nb">「残したい段差は、</span><span class="nb">どれですか」</span></p>
-        <p>最初に、こうお聞きします。段差が、弱い立場の人を守っていることもあるからです。</p>
+        <p>最初に、こうお聞きします。段差が、弱い立場の人を<span class="nb">守っていることも</span>あるからです。</p>
       </div>
     </div>
   </section>
@@ -224,10 +241,10 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
     <article class="svc" id="sagashi">
       <div class="run flip" data-run=".38">
         <div data-t><h3><span>名前のない</span><span>仕事さがし</span></h3><p class="price"><span><b>33,000円</b><span class="term"><span class="nb">約3週間、</span><span class="nb">オンライン90分</span></span></span></p></div>
-        <i class="w1 f-can" data-f="can" aria-hidden="true"></i>
+        <i class="w1 f-cards" data-f="cards" aria-hidden="true"></i>
       </div>
-      <div class="body flip">
-        <div><p class="pr">全員が1週間、仕事の名前、頻度、かかる時間、止まると困ることを、人の名前なしで書きます。それを一緒に整理し、「続ける・交代制・<span class="nb">道具にする・</span><span class="nb">やめる」を決めます。</span></p><h4>向いている所</h4><p>5〜15人の店、チーム、団体。</p></div>
+      <div class="body">
+        <div><p>全員が1週間、仕事の名前、頻度、かかる時間、止まると困ることを、人の名前なしで書きます。</p><p>それを一緒に整理し、どうするかを「続ける・交代制・道具にする・やめる」から決めます。</p><h4>向いている所</h4><p>5〜15人の店、チーム、団体。</p></div>
         <dl>
           <div><dt>残るもの</dt><dd>仕事の一覧、休むと止まる仕事の上位3つ、最初に変えるひとつの計画。</dd></div>
           <div><dt>しないこと</dt><dd>人の点数や順位づけ、人事評価への利用。</dd></div>
@@ -252,9 +269,9 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
     <article class="svc" id="hitotsu">
       <div class="run flip" data-run=".66">
         <div data-t><h3><span>小さな道具を</span><span>ひとつ</span></h3><p class="price"><span><b>55,000円</b><span class="term">AIなし、約1か月</span></span><span><b>132,000円</b><span class="term">AIあり、約2か月</span></span></p></div>
-        <i class="w3 f-bell" data-f="bell" aria-hidden="true"></i>
+        <i class="w3 f-tools" data-f="tools" aria-hidden="true"></i>
       </div>
-      <div class="body flip">
+      <div class="body">
         <div><p>当番表、期限の通知、議事録からの宿題一覧、社内手順の検索など、決めた仕事からひとつ作ります。置き場所は、依頼した方のアカウントの中です。</p><h4>頼める方</h4><p>上の2つのどちらかを終えた方。</p></div>
         <dl>
           <div><dt>残るもの</dt><dd>道具と、その止め方、手作業への戻し方。<span class="nb">納品後30日の</span>見直しつき。</dd></div>
@@ -269,7 +286,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
         <i class="w4 f-book" data-f="book" aria-hidden="true"></i>
       </div>
       <div class="body">
-        <div><p>仕事5つまで。やり方だけでなく<span class="nb">「なぜやっているか」</span>を書き残し、後任の方が読んで説明できるかを試します。</p><h4>向いている所</h4><p>PTA、町内会、NPO、サークル。</p></div>
+        <div><p>仕事5つまで。やり方だけでなく<span class="nw">「なぜ</span>やっているか」を書き残し、後任の方が読んで説明できるかを試します。</p><h4>向いている所</h4><p>PTA、町内会、NPO、サークル。</p></div>
         <dl>
           <div><dt>残るもの</dt><dd>引き継ぎ帖、年間カレンダー、やめる候補の一覧、残りを自分たちで書けるひな型。</dd></div>
           <div><dt>しないこと</dt><dd>名簿や家庭の事情の受け取り、もめごとの仲裁。</dd></div>
@@ -293,7 +310,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
 
   <section id="dougu" class="tools">
     <h2><span>いま使える、</span><span>無料の道具</span></h2>
-    <p class="intro">道具はブラウザの中だけで動きます。<span class="nb">入力した内容は、こちらに送られません。</span></p>
+    <p class="intro">道具はブラウザの中だけで動きます。<span class="one">入力内容は、こちらに送られません。</span></p>
     <ul data-loops>
       <li><a href="./tools/sakini/">先に書く1枚</a><span>力を持つ側が、最初に開く紙</span></li>
       <li><a href="./tools/shigoto/">仕事さがし</a><span>名前のない仕事を、人名なしで集める</span></li>
@@ -302,6 +319,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
       <li><a href="./tools/shitami/">話し合いの下見票</a><span>決める前に、迷いと条件を集める</span></li>
       <li><a href="./tools/tenji/">思想に触れる展示</a><span>『なめらかな社会とその敵』を元にした4つの試作</span></li>
     </ul>
+    <p class="intro">どれを使うか迷ったら、<a href="./tools/">道具の一覧</a>へ。</p>
   </section>
 
   <section id="susume">
@@ -315,7 +333,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
     </ol>
     <div class="two">
       <div><h3 class="sub">時間と連絡</h3><p>平日夜か週末に、オンラインでお受けします。<span class="nw">原則1件ずつです。</span>返信は2営業日以内です。</p><p>合わないときは、そうお伝えします。緊急の対応と訪問はしていません。</p></div>
-      <div><h3 class="sub">お支払い</h3><p class="ba">5万円以下は着手前に全額、5万円を超えるものは着手前に半額です。</p><p class="ba">AIなど外部サービスの利用料は、提供元へ直接お支払いください。見込み額は、始める前に書面で示します。</p><p>適格請求書（インボイス）は現在<wbr class="m">発行していません。</p></div>
+      <div><h3 class="sub">お支払い</h3><p class="ba">5万円以下は着手前に全額、5万円を超えるものは着手前に半額です。</p><p class="ba">AIなど外部サービスの利用料は、提供元へ直接お支払いください。<span class="one">見込み額は、事前に書面で示します。</span></p><p>適格請求書（インボイス）は現在<wbr class="m">発行していません。</p></div>
     </div>
   </section>
 
@@ -337,7 +355,7 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
     <div class="scene" data-run="1" aria-hidden="true"><i class="e1 f-person" data-f="p5"></i><i class="e2 f-person" data-f="p3"></i><i class="e3 f-person" data-f="p4"></i><i class="e4 f-person" data-f="p2"></i></div>
   </section>
 </main>
-<footer><span>なだら</span><a href="#main">上へ戻る</a></footer>
+<footer><span>なだら</span><nav aria-label="サイトの案内"><ul><li><a href="./tools/">道具の一覧</a></li><li><a href="./soudan/">相談メモ</a></li><li><a href="./jouken/">取引条件と個人情報</a></li><li><a href="#main">上へ戻る</a></li></ul></nav></footer>
 
 <script>
 (() => {
@@ -376,23 +394,26 @@ footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 
         p.C(106, -33.4, 98, -31, 90, -29.5); p.C(77, -27, 71, -34, 63.5, -46.5); p.C(61, -50.5, 57.6, -49.5, 57.8, -45); // 手先は細く、肩へ太く。脇は小さく丸める
         p.L(59, -18); p.C(60, -5, 64, 0, 78, 0); p.L(200, 0);
     } },
-    can: { w: 160, f: p => {
-      p.L(56, 0); p.C(49, 0, 46.6, -2, 47.2, -8); p.L(48.2, -17); p.C(31, -19, 28, -47, 14.5, -68); p.L(6, -71.5); p.C(2, -73, 1.6, -75, 3, -78.5);
-      p.C(6, -86, 13, -90, 20, -88); p.C(23.4, -87, 23.6, -85, 23, -82); p.L(21.4, -73); p.C(32, -55, 38, -43, 50.4, -38); p.L(52, -55); p.C(52.6, -61, 54, -63, 60, -63);
-      p.L(101, -61); p.C(94, -74, 68, -77, 60, -63); p.L(101, -61); p.C(106, -60.6, 107.6, -59, 108, -54);
-      p.C(124, -72, 147, -60, 140, -39); p.C(135, -27, 123, -20, 110.8, -19); p.L(108, -54); p.L(111.6, -8); p.C(112, -2, 110, 0, 104, 0); p.L(56, 0); p.L(160, 0);
+    cards: { w: 176, f: p => { // 名前のない仕事の札が3枚。1枚はまだ書きかけ
+      const card = (ox, a, w, h, rows) => { // 左下の角(ox,0)で立ち、角度 a だけ傾く。右下の角は少しめくれる
+        const c = Math.cos(a), s = Math.sin(a), up = a < 0 ? w * -s : 0, q = (u, v) => [ox + u * c - v * s, -up - (u * s + v * c)], l = (u, v) => p.L(...q(u, v)), k = (...v) => p.C(...q(v[0], v[1]), ...q(v[2], v[3]), ...q(v[4], v[5]));
+        l(0, 0);
+        for (const [v, e] of rows) { l(0, v); l(e, v); l(0, v); }
+        l(0, h); l(w, h); l(w, 13); k(w - 5, 12, w - 10, 12, w - 13, 13); k(w - 12, 9, w - 12, 5, w - 13, 0); k(w - 8, 4, w - 4, 8, w, 13); k(w - 4, 8, w - 8, 4, w - 13, 0); l(0, 0);
+      };
+      p.L(6, 0); card(6, .05, 48, 52, [[18, 26], [34, 34]]); p.L(64, 0); card(64, 0, 48, 74, [[24, 24], [40, 36], [56, 32]]); p.L(124, 0); card(124, -.06, 46, 48, []); p.L(176, 0);
     } },
     pencil: { w: 150, f: p => {
       const a = 1.02, c = Math.cos(a), s = Math.sin(a), q = (u, v) => [44 + u * c - v * s, -(u * s + v * c)], l = (u, v) => p.L(...q(u, v)), k = (...v) => p.C(...q(v[0], v[1]), ...q(v[2], v[3]), ...q(v[4], v[5]));
       l(0, 0); k(7, 4, 15, 8, 25, 9.5); k(30, 4, 30, -5, 23, -10); k(30, -5, 30, 4, 25, 9.5); k(50, 12, 80, 11.6, 105, 10); k(109, 4, 109, -5, 104, -10.4); k(109, -5, 109, 4, 105, 10);
       l(114, 9.6); k(125, 9, 125, -9.4, 113, -10.2); k(80, -11.6, 50, -8.6, 23, -10); k(15, -7, 7, -3, 0, 0); p.L(150, 0);
     } },
-    bell: { w: 120, f: p => { // 5度だけ傾け、鳴りかけに
-      const a = .09, c = Math.cos(a), s = Math.sin(a), q = (x, y) => [60 + (x - 60) * c - (y + 20) * s, -20 + (x - 60) * s + (y + 20) * c], k = (...v) => p.C(...q(v[0], v[1]), ...q(v[2], v[3]), ...q(v[4], v[5]));
-      p.C(12, 0, 5, -12, ...q(13, -19)); k(33, -28, 27, -48, 32, -63); k(36, -76, 47, -83, 59, -83);
-      k(70, -84, 70, -101, 60, -101); k(49, -101, 49, -83, 59, -83); k(74, -83, 85, -77, 88, -62); k(92, -46, 87, -30, 106, -20);
-      k(97, -16, 85, -15, 74, -14.6); k(75, 0, 48, 2, 47, -14); k(33, -14, 22, -15, 13, -19); k(22, -15, 33, -14, 47, -14); k(56, -13.6, 65, -14, 74, -14.6); k(85, -15, 97, -16, 106, -20);
-      p.C(116, -12, 106, 0, 120, 0);
+    tools: { w: 190, f: p => { // 丸が一つずつずれていく当番表と、いつでも切れるスイッチ
+      const T = -80, X = [10, 38, 66, 94], Y = [-20, -40, -60], o = (x, y) => { const r = 6, k = r * K; p.C(x - k, y, x - r, y - r + k, x - r, y - r); p.C(x - r, y - r - k, x - k, y - 2 * r, x, y - 2 * r); p.C(x + k, y - 2 * r, x + r, y - r - k, x + r, y - r); p.C(x + r, y - r + k, x + k, y, x, y); };
+      p.L(10, 0); p.L(10, Y[0]);
+      Y.forEach((y, i) => { p.L(10, y); p.L(24 + 28 * i, y); o(24 + 28 * i, y); p.L(94, y); p.L(10, y); });
+      p.L(10, T); p.L(38, T); p.L(38, 0); p.L(38, T); p.L(66, T); p.L(66, 0); p.L(66, T); p.L(94, T); p.L(94, 0); p.L(10, 0); p.L(134, 0);
+      p.L(162, 0); p.C(186, 0, 186, -36, 162, -36); p.L(134, -36); p.C(158, -36, 158, 0, 134, 0); p.C(158, 0, 158, -36, 134, -36); p.C(110, -36, 110, 0, 134, 0); p.L(162, 0); p.L(190, 0);
     } },
     book: { w: 180, f: p => { // 左右のページは、めくった分だけ高さが違う
       p.L(18, 0); p.C(13, 0, 11, -2, 11, -7); p.L(12, -60); p.C(12, -66, 13, -68, 18, -70); p.C(42, -81, 72, -80, 89, -63); p.C(91, -44, 90, -24, 90, -5);

@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>先に書く1枚 | なだら</title>
 <meta name="description" content="意見を聞く前に、決める側が書いて渡すA4の紙。目的、変えられること、変えられないこと、まだ決まっていないことを1枚にします。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9h7C18 9 14 23 23 23h7' fill='none' stroke='%23d43c1c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eaf3f5">
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="parts.css">
 <style>
 @media(min-width:960px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:start}.side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}}
 .two h2{margin-top:40px}.pair{display:grid;gap:0 24px}@media(min-width:600px){.pair{grid-template-columns:1fr 1fr}}
 fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:700;padding:0}
-.paper{--fs:14px;font-size:var(--fs);line-height:1.6;background:#fff;outline:1px solid var(--line);padding:1.8em;margin:12px 1px;overflow-wrap:anywhere}
+.paper{--soft:var(--bg);--fs:14px;font-size:var(--fs);line-height:1.6;background:#fff;outline:1px solid var(--line);padding:1.8em;margin:12px 1px;overflow-wrap:anywhere}
 .paper p,.paper dl,.paper dd{margin:0;max-width:none}.paper .t{font-size:1.5em;font-weight:700;line-height:1.35;margin:.1em 0 .4em}
 .paper .meta{display:flex;flex-wrap:wrap;gap:0 1.6em;color:var(--sub)}
 .paper h3{font-size:1em;margin:0 0 .15em;color:var(--key);line-height:1.5}.paper .b{padding:.7em 0;border-top:1px solid var(--line)}.paper .b:first-of-type{margin-top:.8em}
@@ -25,13 +26,13 @@ fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:700;padding:0}
 </style>
 </head>
 <body>
-<header class="noprint"><div class="head"><a class="home" href="../../">なだら</a><nav aria-label="道具"><a href="#dougu">道具の一覧</a></nav></div></header>
+<header><nav aria-label="サイト内"><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a></nav></header>
 <main>
 <p class="warn noprint" id="noapp" role="alert" hidden>この道具は<span class="nb">Webのページから</span>開いてください。ページから開いてもこの文が出るときは、もう一度読み込んでください。</p>
 <div class="noprint">
 <h1>先に書く1枚</h1>
 <p class="lead"><span class="s"><span class="c">意見を聞く前に、</span><span class="c">決める側が書いて渡す紙です。</span></span><span class="s"><span class="c">どこまで変えられるかが先に分かると、</span><span class="c">相手は安心して話せます。</span></span></p>
-<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s"><span class="c">文字の表示のため、</span><span class="c">Googleの書体を読み込みます。</span></span><span class="s"><span class="c">そのときも、</span><span class="c">書いた内容は送りません。</span></span></p>
+<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s sub"><span class="c">文字の表示にGoogleの書体を読み込みますが、</span><span class="c">そのときも内容は送りません。</span></span></p>
 <div class="acts"><button type="button" id="sample">見本を見る</button></div>
 </div>
 <div class="two">
@@ -55,10 +56,7 @@ fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:700;padding:0}
 <p class="sub">ほかの人も使う端末では、終わったら「すべて消す」を押してください。保存した控えのファイルは消えないので、別に削除してください。</p>
 </section>
 </main>
-<footer id="dougu">
-<h2 style="margin-top:0">道具の一覧</h2>
-<ul class="tools"><li><a href="./" aria-current="page">先に書く1枚</a></li><li><a href="../shigoto/">仕事さがし</a></li><li><a href="../senbiki/">AIの線引き</a></li><li><a href="../hikitsugi/">わけまで引き継ぎ帖</a></li><li><a href="../shitami/">話し合いの下見票</a></li><li><a href="../tenji/">思想に触れる展示</a></li></ul>
-</footer>
+<footer><nav aria-label="サイトの案内"><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a><a href="../../jouken/">取引条件と個人情報</a></nav></footer>
 <div class="toast noprint" id="toast" role="status"></div>
 <noscript><p style="padding:20px">この道具を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 <script>

@@ -3,28 +3,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>思想に触れる展示｜なだら</title>
 <meta name="description" content="『なめらかな社会とその敵』を元にした4つの試作を、触って試せる展示です。人名と題材は架空の見本です。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9h7C18 9 14 23 23 23h7' fill='none' stroke='%23d43c1c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d1219);--ink:light-dark(#2b1a2e,#f7ecee);--sub:light-dark(#5d4a5f,#cdb9c2);--field:light-dark(#f6d3c8,#3b2029);--pale:light-dark(#fcf1ed,#281821);--red:light-dark(#c93a22,#ff8f78);--onred:light-dark(#fff,#2b1210);--line:light-dark(#e2cfcd,#573b46)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);--pad:max(22px,8vw,calc(50vw - 500px));font:500 17px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-break:strict;overflow-x:clip}
 h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.35;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+h1{font-size:clamp(31px,4vw,44px);font-weight:400;line-height:1.45;letter-spacing:.02em}h2{font-size:clamp(25px,2.8vw,33px);font-weight:400;line-height:1.5;letter-spacing:.02em}h3{font-size:19px;font-weight:700}
+/* 見出しの下の線は、ほかの道具(base.css)と同じ */
+h1::after{content:"";display:block;height:38px;width:calc(var(--pad) + 250px);margin:6px 0 14px calc(-1*var(--pad));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='38'%3E%3Cpath d='M0 4H1410C1470 4 1470 34 1530 34H1597' fill='none' stroke='%23d43c1c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") right top/1600px 38px no-repeat}@media(max-width:600px){body{--pad:22px}h1::after{height:32px;width:calc(var(--pad) + 170px);background-size:1348px 32px;margin-bottom:8px}}
 p{margin:.6em 0;max-width:38em}a{color:inherit;text-underline-offset:4px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.band>*{max-width:1120px;margin-inline:auto}
-.top{display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px max(5vw,18px) 0;background:var(--field)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.band{padding:clamp(48px,7vw,96px) var(--pad)}
+.top{background:var(--field);padding:0 var(--pad)}.foot{background:none}.foot .logo{font-size:23px!important}.top>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:92px}.top a{display:inline-flex;align-items:center;min-height:44px;font:500 16px/1.8 "Zen Maru Gothic",sans-serif;letter-spacing:.03em;text-decoration:underline transparent 2px;text-underline-offset:.3em}.top a:hover{text-decoration-color:var(--red)}.top .logo{font-size:28px;font-weight:400;letter-spacing:.1em;margin-right:auto}.top+.hero{padding-top:clamp(20px,3vw,44px)}@media(max-width:600px){.top>div{gap:0 14px;min-height:66px}.foot>div{gap:0 20px}.top a{font-size:15px;letter-spacing:0}.top .logo{font-size:23px;letter-spacing:.05em}}@media(max-width:374px){.top:not(.foot)>div{gap:0 11px}.top:not(.foot) a{font-size:14px}.top:not(.foot) .logo{font-size:21px}}@media(max-width:349px){.top:not(.foot) a[href$="#shigoto"]{display:none}}
 .rule{font-weight:700;border-left:5px solid var(--red);padding-left:14px;font-size:17px}h1,h2,h3,p,label{word-break:auto-phrase}p{text-wrap:pretty}@media(max-width:600px){p,li,dd{text-wrap:wrap}}
-.hero{background:var(--field);padding-bottom:0}.hero>svg{display:block;max-width:none;width:calc(100% + 2*max(5vw,18px));margin-inline:calc(-1*max(5vw,18px));height:clamp(210px,34vw,360px)}
+.hero{background:var(--field);padding-bottom:0}.hero>svg{display:block;max-width:none;width:calc(100% + 2*var(--pad));margin-inline:calc(-1*var(--pad));height:clamp(210px,34vw,360px)}
 .smooth{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;max-width:620px;margin:24px 0 0}
 .hero .smooth{margin-inline:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding:18px max(5vw,18px);background:var(--red);color:var(--onred);justify-content:center}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding:18px var(--pad);background:var(--red);color:var(--onred);justify-content:center}
 nav a{font-weight:700;padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .pale{background:var(--pale)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:36px!important}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:36px!important;align-items:start}#nr>.bar:first-child{margin-top:0}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.lead{font-size:18px}.sub,small{color:var(--sub);font-size:15px}
+.lead{font-size:19px}@media(max-width:600px){.lead{font-size:18px}}.sub,small{color:var(--sub);font-size:15px}
 button,select,input[type=text],textarea{font:inherit;color:inherit;font-size:16px;min-height:44px}
 button{background:none;border:0;border-radius:99px;padding:6px 16px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -41,7 +43,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;cursor
 .trk{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.trk i{display:block;height:100%;border-radius:9px;background:var(--red);transition:width .25s}.trk.d{height:5px}.trk.d i{background:var(--sub)}
 .say{font:500 20px/1.7 "Zen Maru Gothic",sans-serif;margin:22px 0}
 .fig{width:100%;display:block;touch-action:pan-y}
-svg text{font-family:"Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+svg text{font-family:"Zen Maru Gothic",sans-serif;fill:var(--ink)}
 .ppl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) auto auto;gap:4px 12px;align-items:center}
 .ppl button{padding:6px 10px}
 .voice{margin:0 0 26px}.voice blockquote{margin:0;font-size:18px}.voice small{display:block}
@@ -49,19 +51,18 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
 .note{margin-top:36px!important}.note p{color:var(--sub);font-size:16px}
 label{font-weight:700;display:block;margin-top:18px}.ppl label,.row label{margin:0;font-weight:500}
 [hidden]{display:none!important}.band>.pick{margin-inline:auto}.band>input{display:block}.ppl [data-a]{background:var(--field)}
-@media(min-width:761px){.two>div:first-child{align-self:start;position:sticky;top:24px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:480px){.row{grid-template-columns:6.8em minmax(0,1fr) 2.4em}.row label{font-size:15px}.ppl{grid-template-columns:minmax(0,1fr) auto auto}.ppl .rg{grid-column:1/-1;order:5;margin-bottom:12px}}
 @media(min-width:481px){.ppl .rg{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top" role="navigation" aria-label="サイト内"><a href="../../">なだら</a><a href="../">道具の一覧</a></div>
+<div class="top" role="navigation" aria-label="サイト内"><div><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a></div></div>
 <header class="band hero">
 <h1>思想に触れる展示</h1>
 <p class="lead">上と下、内と外。段差をなくして平らにするのではなく、違いを残したまま、なだらかにつなぐ。そのための仕組みを、触って試せる4つの形にしました。</p>
 <p>鈴木健『なめらかな社会とその敵』を元にした試作です。人名と題材は、すべて架空の見本です。</p>
 <div class="smooth"><span>段差</span><input type="range" id="h" min="0" max="100" value="50" aria-label="段差から、なめらか、平らまで"><span>平ら</span></div>
-<p id="hs" style="text-align:center;max-width:none" aria-live="polite"></p>
+<p id="hs" style="text-wrap:balance;text-align:center;max-width:none" aria-live="polite"></p>
 <svg id="hero" role="img" aria-label="人が立つ地面の形。段差、なめらか、平らに変わる"></svg>
 </header>
 <nav aria-label="4つの試作"><a href="#meguru">めぐる</a><a href="#yudaneru">ゆだねる</a><a href="#nijimu">にじむ</a><a href="#azukeru">あずける</a></nav>
@@ -86,7 +87,7 @@ label{font-weight:700;display:block;margin-top:18px}.ppl label,.row label{margin
 <section class="band pale" id="yudaneru">
 <h2>ゆだねる｜迷いも、1票のまま持ちよる</h2>
 <p class="rule">正式な採決には使いません。考え方に触れるための展示です。</p>
-<p class="lead">ひとつの票を、案にも人にも分けられます。「6割は賛成、残りは詳しいあの人に」。委ねた分は、その人の配分どおりに先へ流れます。</p>
+<p class="lead">ひとつの票を、案と人に分けられます。「6割は賛成、残りは詳しいあの人に」。委ねた分は、その人の配分どおりに先へ流れます。</p>
 <label for="yq">決めたいこと</label><input type="text" id="yq" maxlength="60">
 <div id="yo" class="opts"></div>
 <div class="two"><div>
@@ -96,7 +97,7 @@ label{font-weight:700;display:block;margin-top:18px}.ppl label,.row label{margin
 <h3>みんなの結果</h3><div id="yr"></div><p class="say" id="yt" aria-live="polite"></p>
 <h3 id="ywho"></h3><p id="yw"></p>
 </div></div>
-<div class="note"><h3>気をつけたいこと</h3><p>委任は特定の人に集まりがちです。集まり具合をいつも見せ、いつでも取り戻せるようにします。たがいに委ね合って行き先のない票は「保留」に数えます。</p></div>
+<div class="note"><h3>気をつけたいこと</h3><p>委任は特定の人に集まりがちです。集まり具合をいつも見せ、いつでも取り戻せる<wbr>ようにします。たがいに委ね合って行き先のない票は「保留」に数えます。</p></div>
 </section>
 
 <section class="band" id="nijimu">
@@ -116,7 +117,7 @@ label{font-weight:700;display:block;margin-top:18px}.ppl label,.row label{margin
 
 <section class="band pale" id="azukeru">
 <h2>あずける｜ひとりでは言えないことを、同時にひらく</h2>
-<p class="rule">架空の題材です。実際の声は預かっていません。本当の悩みや相談は書かないでください。</p>
+<p class="rule">架空の題材です。実際の声は預かって<wbr>いません。本当の悩みや相談は書かないでください。</p>
 <p class="lead">声を箱に預け、「自分を入れて何人になったら届けてよいか」を、2人以上から自分で決めます。条件がそろうまで、相手には何も見えません。力を持つ側は、先に自分の迷いをひらきます。</p>
 <div class="pick" style="margin-top:26px"><button id="va" aria-pressed="true">声をあずける側</button><button id="vb" aria-pressed="false">受け取る側</button></div>
 <div id="A" class="two" style="margin-top:12px!important"><form id="af">
@@ -143,10 +144,10 @@ label{font-weight:700;display:block;margin-top:18px}.ppl label,.row label{margin
 <p><b>ゆだねる</b>は、同じ本の分人民主主義と伝播委任投票システムを、身近な話し合いに縮めたものです。</p></div><div>
 <p><b>にじむ</b>は、膜で内外を分け、核で制御する見方から、網として捉える見方へ、という考えから、この試作のために考えたものです。本に出てくる仕組みではありません。</p>
 <p><b>あずける</b>は本ではなく、条件がそろうまで第三者が情報を預かる<a href="https://repository.law.umich.edu/mlr/vol111/iss2/1">情報エスクローの研究</a>を元に、立場の差への手当てとして加えました。</p></div></div>
-<p class="sub">人名・題材・点数はすべて見本です。入力はこの端末のブラウザにだけ残り、ほかの人には送られません。本の理論を大きく簡略にした試作です。参考：<a href="https://www.chikumashobo.co.jp/product/9784480511201/">ちくま学芸文庫版の紹介</a></p>
-<p>共有の端末では、終わったら消してください。</p><p><button class="go" id="wipe">すべて消して、見本に戻す</button></p><p id="wm" role="status"></p>
-<p><a href="../">道具の一覧へ戻る</a></p>
+<p class="sub">人名・題材・点数はすべて見本です。入力はこの端末のブラウザにだけ残り、ほかの人には送られません。本の理論を大きく簡略にした試作です。参考：<a style="display:inline-block" href="https://www.chikumashobo.co.jp/product/9784480511201/">ちくま学芸文庫版の紹介</a></p>
+<p>共有の端末では、終わったら消して<wbr>ください。</p><p><button class="go" id="wipe">すべて消して、見本に戻す</button></p><p id="wm" role="status"></p>
 </section>
+<footer class="top foot"><div role="navigation" aria-label="サイトの案内"><a class="logo" href="../../">なだら</a><a href="../../#shigoto">頼めること</a><a href="../">道具の一覧</a><a href="../../soudan/">相談メモ</a><a href="../../jouken/">取引条件と個人情報</a></div></footer>
 
 <script>
 {
@@ -161,7 +162,7 @@ const sample=()=>({
  ppl:[['実行委員長',95,1],['会計',82,1],['出演者',70,1],['手伝いの学生',38,1],['向かいの家',40,0],['隣の家',36,0],['近所の店',30,0],['卒業生',16,1],['通学路の親子',24,0]],
  th:['決まる前に、相談がほしい','会議が長い','仕事の量がかたよっている'],
  v:[{t:0,x:'決まってから知ることが多く、準備が間に合いません。',n:3,w:'名前は出さない'},{t:0,x:'現場で先に気づいていたことがありました。',n:3,w:'立場：現場の担当'},{t:1,x:'結論だけ先に共有してほしいです。',n:4,w:'名前は出さない'}],
- b1:'早く決めたい気持ちと、皆の話を聞きたい気持ちの間で迷っています。',b2:'日程は変えられます。予算の上限は変えられません。',rep:{}});
+ b1:'早く決めたい気持ちと、皆の話を聞きたい気持ちの間で迷っています。',b2:'日程は変えられます。予算の上限は変えません。',rep:{}});
 const ok=d=>d&&[d.mem,d.give,d.vote,d.opt,d.ppl,d.th,d.v].every(Array.isArray)&&d.rep&&(d.v.forEach(x=>{x.n=Math.max(2,x.n)}),true);
 let S=sample();try{const d=JSON.parse(localStorage[KEY]);if(ok(d))S=d}catch{}
 const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};

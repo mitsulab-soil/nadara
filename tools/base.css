@@ -1,16 +1,37 @@
-/* 道具の共通の見た目。白地、濃い墨、深い緑青を一色だけ。枠で囲まない。 */
-@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
-:root{color-scheme:light;--ink:#17211f;--sub:#45524f;--line:#c9d2cf;--key:#0b5f59;--soft:#eef4f2;--warn:#9a3412}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict}
-header,main,footer{max-width:1040px;margin:auto;padding-inline:max(20px,4vw)}header{padding-top:28px}main{padding-bottom:80px}footer{padding-block:32px 48px;color:var(--sub);font-size:15px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.3;margin:44px 0 10px;letter-spacing:.01em}h2{font-size:clamp(23px,3vw,30px);line-height:1.45;margin:64px 0 10px}h3{font-size:19px;margin:32px 0 6px}
-h1,h2,h3{text-wrap:balance}p{margin:.6em 0;max-width:40em}.lead{font-size:19px}.sub,small{color:var(--sub);font-size:15px}.warn{color:var(--warn);font-weight:700}
-a{color:var(--key);text-underline-offset:4px}label{display:block;font-weight:700;margin-top:22px}
-input,select,textarea,button{font:inherit;color:inherit}input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;min-height:48px;padding:9px 12px;background:var(--soft);border:0;border-bottom:2px solid var(--line);border-radius:4px 4px 0 0;font-size:17px}textarea{min-height:104px;resize:vertical;line-height:1.75}
+/* 道具・相談メモ・取引条件の共通の見た目。表紙(b 一本の線)と同じ、淡い水色の地、濃い墨、朱の線。
+   朱(--shu)は線と主ボタンの地だけ。文字の横の小さな印は、少し濃い --shu2。
+   注意は朱と混ざらないよう、黄の地に茶の字、頭に「!」の印を付ける。 */
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+:root{color-scheme:light;--bg:#eaf3f5;--ink:#12272e;--sub:#47606a;--line:#b7cbd1;--edge:#6f8a94;--shu:#d43c1c;--shu2:#bf3216;--key:var(--ink);--soft:#fff;--warn:#6b4a00;--warnbg:#ffe9a8;--pad:max(22px,8vw,calc(50vw - 500px))}
+@media(max-width:600px){:root{--pad:22px}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{padding-inline:var(--pad)}main{padding-bottom:80px}
+/* 上と下の案内 */
+header nav,footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}header nav{min-height:92px}
+header nav a,footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;letter-spacing:.03em;font-feature-settings:"palt";text-decoration-color:transparent}
+header nav a:hover,footer nav a:hover,header nav [aria-current]{text-decoration-color:var(--shu)}
+nav .logo{font-size:28px;font-weight:400;letter-spacing:.1em;text-decoration:none;margin-right:auto}
+footer{padding-block:28px 44px;color:var(--sub);font-size:16px}footer p{margin:0 0 12px}footer nav{color:var(--ink)}footer nav .logo{font-size:23px}
+/* 見出し。1つ目の見出しの下にだけ、画面の左端から来た線が一段なだらかに下りる */
+h1{font-size:clamp(31px,4vw,44px);font-weight:400;line-height:1.45;margin:28px 0 6px;letter-spacing:.02em}h2{font-size:clamp(25px,2.8vw,33px);font-weight:400;line-height:1.5;margin:64px 0 10px;letter-spacing:.02em}h3{font-size:19px;font-weight:700;margin:32px 0 6px}
+h1,h2,h3{text-wrap:balance}h1::after{content:"";display:block;height:38px;width:calc(var(--pad) + 250px);margin:6px 0 14px calc(-1*var(--pad));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='38'%3E%3Cpath d='M0 4H1410C1470 4 1470 34 1530 34H1597' fill='none' stroke='%23d43c1c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") right top/1600px 38px no-repeat}
+p{margin:.6em 0;max-width:40em}.lead{font-size:19px}.sub,small{color:var(--sub);font-size:15px}
+.warn{color:var(--warn);font-weight:700}p.warn{width:fit-content;background:var(--warnbg);border-radius:8px;padding:9px 16px 9px 44px;position:relative;line-height:1.65}
+p.warn::before{content:"!";position:absolute;left:14px;top:12px;width:21px;height:21px;border-radius:50%;background:var(--warn);color:#fff;font:700 15px/21px "Zen Maru Gothic",sans-serif;text-align:center}
+a{color:inherit;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:.3em}a:hover{text-decoration-thickness:3px}
+label{display:block;font-weight:700;margin-top:22px}
+input,select,textarea,button{font:inherit;color:inherit}input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;min-height:48px;padding:9px 13px;background:#fff;border:1.5px solid var(--edge);border-radius:8px;font-size:17px}textarea{min-height:104px;resize:vertical;line-height:1.75}
+::placeholder{color:#5c7580;font-weight:400;opacity:1}
 input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:var(--key);vertical-align:-4px;margin-right:8px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}.go{background:var(--key);color:#fff}button:disabled{opacity:.45;cursor:default}button.txt{background:none;padding:0;text-decoration:underline;text-underline-offset:4px;color:var(--key)}
-:focus-visible{outline:3px solid var(--key);outline-offset:3px}.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+/* ボタン。主は朱の地に白、ほかは白地に墨の線 */
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}
+:where(.acts,form,section,.note,.mihon)>:where(button,.btn):not(.go,.txt),.acts button:not(.go,.txt),button.more{box-shadow:inset 0 0 0 1.5px currentColor}
+.go{background:var(--shu);color:#fff}.go:not(:disabled):hover{background:var(--ink)}button:disabled{opacity:.45;cursor:default}button.txt{background:none;padding:0;text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:.3em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}
-@media print{body{font-size:11pt;line-height:1.7}.noprint,header nav,footer{display:none!important}main{padding:0;max-width:none}h2{margin-top:22pt}h1{margin-top:0;font-size:20pt}section,tr{break-inside:avoid}@page{size:A4;margin:16mm}}
+@media(max-width:600px){header nav{gap:0 14px;min-height:66px}footer nav{gap:0 20px}header nav a{font-size:15px;letter-spacing:0}nav .logo{font-size:23px;letter-spacing:.05em}h1{margin-top:12px}h1::after{height:32px;width:calc(var(--pad) + 170px);background-size:1348px 32px;margin-bottom:8px}.lead{font-size:18px}}
+@media(max-width:374px){header nav{gap:0 11px}header nav a{font-size:14px}header nav .logo{font-size:21px}}@media(max-width:349px){header nav a[href$="#shigoto"]{display:none}}/* 狭い画面では下の案内にだけ出す */
+/* 紙は白地に墨だけ */
+@media print{:root{--bg:#fff;--shu:var(--ink);--shu2:var(--ink);--warn:var(--ink);--soft:#eef4f5;--line:#b9c4c7}body{background:#fff;font-size:11pt;font-weight:400;line-height:1.7}.noprint,header nav,footer{display:none!important}main{padding:0;max-width:none}h1::after{display:none}p.warn{background:none;padding:0}p.warn::before{display:none}h2{margin-top:22pt;font-size:23px;line-height:1.45}h1{margin-top:0;font-size:20pt;line-height:1.3}h1,h2{font-weight:700;letter-spacing:0}section,tr{break-inside:avoid}@page{size:A4;margin:16mm}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
