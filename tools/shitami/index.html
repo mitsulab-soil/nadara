@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>話し合いの下見票｜なだら</title>
+<meta name="description" content="決める前に、賛成・条件つき賛成・迷う・反対と理由を集める無料の道具。紙でもスマホでも使えます。正式な採決ではありません。">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../base.css">
+<style>
+header nav{display:flex;flex-wrap:wrap;gap:4px 24px}header nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+h1,h2,h3,p,label,legend,li,button,summary{word-break:auto-phrase}p,li{text-wrap:pretty;overflow-wrap:anywhere}
+@media(max-width:600px){p,li{text-wrap:wrap}}
+form,.nar{max-width:680px}fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:700;padding:0;margin-bottom:6px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch label,.chk{display:flex;align-items:center;margin:0;min-height:48px;padding:8px 12px;background:var(--soft);border-radius:6px;font-weight:500;cursor:pointer}.chk{margin-top:14px;max-width:680px}
+.ch label:has(:checked){background:var(--key);color:#fff}.ch :checked{accent-color:#fff}.ch input,.chk input{flex:none}
+button.txt{min-height:44px;margin-right:20px}
+#demo{background:var(--soft);padding:12px 18px;border-radius:6px;margin-top:20px}#demo p{margin:0}
+.bar{display:grid;grid-template-columns:8em 1fr 3.5em;gap:12px;align-items:center;margin:10px 0;max-width:680px}.bar i{display:block;height:14px;background:var(--key);border-radius:3px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar b{text-align:right}
+ol.votes,ul.plain{list-style:none;padding:0;margin:14px 0;max-width:680px}ol.votes li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#s4 ul,#sheet ul{padding-left:1.3em}.fix{border-bottom:1px solid var(--line);max-width:680px}.fix[open]{padding-bottom:18px}.fix summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none}.fix summary::-webkit-details-marker{display:none}.fix summary::before{content:"";flex:none;width:8px;height:8px;margin:0 3px;border:solid var(--key);border-width:0 2px 2px 0;transform:rotate(-45deg)}.fix[open] summary::before{transform:rotate(45deg)}.fix summary b{flex:none}.fix .one{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sub);font-size:15px}.fix[open] .one{visibility:hidden}.fix blockquote{margin:4px 0 8px;overflow-wrap:anywhere}.fix label:first-of-type{margin-top:8px}
+#sheet{border-top:3px solid var(--key);margin-top:28px;padding-top:4px;max-width:680px}#sheet h3{font-size:22px;overflow-wrap:anywhere}#sheet h4{margin:20px 0 4px}#sheet li,#gn,#sn{overflow-wrap:anywhere}#gn,#sn{white-space:pre-line}
+textarea.code{font-family:ui-monospace,monospace;font-size:14px;min-height:130px;word-break:break-all}
+#ballots{display:none}[role=status]{font-weight:700}[role=status]:empty{margin:0}
+.wipe{margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+.toc ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 20px;padding:0;margin:20px 0 0;max-width:none}.toc a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}.no{color:var(--key);font-size:1.25em;margin-right:.35em}
+section[id]{scroll-margin-top:12px}.due{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:18px 0;padding:14px 18px;background:var(--soft);border-radius:6px}.due dt{font-weight:700}.due dd{margin:0;overflow-wrap:anywhere}
+[readonly]:not(.code){background:none}#frozen,#fixing{margin-top:18px;padding:14px 18px;background:var(--soft);border-radius:6px}#frozen p,#fixing p{margin:0 0 6px}#frozen .acts{margin:12px 0 4px}#frozen button{background:#fff}
+/* 紙の票。字の大きさは、画面の外で収まりを測って決める(app.jsのballots) */
+#ballots.fit{display:block;position:absolute;left:-9999px;top:0;width:178mm;visibility:hidden}#ballots.fit .d{margin-top:0}
+.b{display:flex;flex-direction:column;height:128mm;padding-bottom:3mm;overflow:hidden;break-inside:avoid;font-size:13pt;line-height:1.45}.b>*{flex:none}.b+.b{border-top:1px dashed #777;padding-top:6mm;height:134mm}
+.b h2{font-size:18pt;line-height:1.35;margin:1mm 0 1.5mm;break-after:auto}.b p{margin:.8mm 0;max-width:none}.b .fine{font-size:11pt}.b .o{display:flex;justify-content:space-between;margin:2.5mm 0 2mm;font-size:15pt;font-weight:700}
+.b .l{border-bottom:1px solid #777;height:14mm}.b .l+p{margin-top:2mm}.b .d{display:flex;flex-wrap:wrap;gap:0 8mm;margin:auto 0 0;padding:1.5mm 0;border-top:1px solid #17211f;border-bottom:1px solid #17211f}.b .d b{margin-right:3mm}.b .d i{display:inline-block;width:52mm}
+.b.mid{font-size:11.5pt;line-height:1.4}.b.mid p{margin:.6mm 0}.b.mid .fine{font-size:10pt}.b.mid h2{font-size:15pt;margin:.5mm 0 1mm}.b.mid .o{font-size:13pt;margin:1.5mm 0 1mm}.b.mid .l{height:12mm}.b.mid .d{font-size:10.5pt;padding:1mm 0}
+.b.tight{font-size:10pt;line-height:1.4}.b.tight p{margin:.6mm 0}.b.tight .fine{font-size:10pt}.b.tight h2{font-size:14pt}.b.tight .o{font-size:12pt;margin:1.5mm 0 1mm}.b.tight .l{height:12mm}.b.tight .d{font-size:9pt;padding:1mm 0}
+.b.tight p.long,.b.least p.note{font-size:9pt}.b.tight h2.long,.b.least h2{font-size:12.5pt}
+@media print{
+ /* 直す前の理由を紙に出さない。ブラウザの印刷から刷っても、出るのは配る結果(#sheet)だけ。票の印刷ボタンを押した時だけ、票に替わる */
+ header{display:none}#host{max-width:none}#host>:not(#s5):not(#ballots),#s5>:not(#sheet){display:none!important}#sheet{border:0;margin:0;max-width:none}
+ [data-print=ballot] #s5{display:none!important}[data-print=ballot] #ballots{display:block!important}
+}
+</style></head><body>
+<header><nav aria-label="サイト内"><a href="../../">なだら</a><a href="../">道具の一覧</a></nav></header>
+
+<main id="ans" hidden>
+<h1>話し合いの下見票</h1>
+<p class="lead">決める前に、いまの気持ちを聞かせてください。</p>
+<p class="warn">正式な採決ではありません。この答えで物事が決まることはありません。</p>
+<p id="bad" class="warn" role="alert" hidden>案内のリンクが途中で切れているようです。配った人に、もう一度送ってもらってください。</p>
+<form id="gf" hidden>
+<h2 id="gt"></h2><p id="gn"></p><dl class="due" id="gd" hidden></dl>
+<fieldset><legend>いまの考え</legend><div class="ch" id="gc"></div></fieldset>
+<label class="chk"><input type="checkbox" id="go">別の案も考えてほしい</label>
+<label for="gr">理由を1行（書かなくてもよい）</label><input type="text" id="gr" maxlength="100" autocomplete="off">
+<p class="sub">人の名前や、自分だと分かる出来事は書かないでください。</p>
+<div class="acts"><button class="go">回答コードを作る</button></div>
+<p id="gm" role="status"></p>
+<div id="gout" hidden><label for="gcode">回答コード</label><textarea id="gcode" class="code" readonly></textarea>
+<div class="acts"><button type="button" class="go" id="gcopy">コードをコピー</button></div>
+<p id="gto"></p>
+<p class="sub">コードの中身を読めるのは、集計する人だけです。ただし集計する人には、だれから届いたかが分かります。知られたくないときは、紙の票を使えるか聞いてください。</p></div>
+<p class="sub">この画面の入力は、保存も自動送信もされません。</p>
+</form></main>
+
+<main id="host">
+<h1>話し合いの下見票</h1>
+<p class="lead">決める前に、迷いと条件を集めます。言いにくいことが、先に分かります。</p>
+<p class="warn">正式な採決ではありません。総会や理事会の議決の代わりには使えません。</p>
+<p class="sub noprint">めやす：準備10分、回答1人2分、まとめ20分。<br>集計は、できれば役員や責任者ではない人が1人で行います。</p>
+<div class="acts noprint"><button type="button" id="demoOn">見本の記入例を見る</button></div>
+<div id="demo" hidden><p><b>見本を表示しています。</b>架空の話です。ここでの変更は保存されず、自分の記入は残っています。</p><button type="button" class="txt" id="demoOff">見本を閉じて、自分の記入に戻る</button></div>
+
+<nav class="toc noprint" aria-label="進め方"><ol><li><a href="#s1"><span class="no">1.</span>議案を書く</a></li><li><a href="#s2"><span class="no">2.</span>配る</a></li><li><a href="#s3"><span class="no">3.</span>集める</a></li><li><a href="#s4"><span class="no">4.</span>理由を言い直す</a></li><li><a href="#s5"><span class="no">5.</span>結果を配る</a></li></ol></nav>
+
+<section id="s1"><h2><span class="no">1.</span>議案を書く</h2><div class="nar">
+<label for="t">議案（みんなに聞くこと）</label><input type="text" id="t" maxlength="80" autocomplete="off">
+<label for="n">補足（決まったこと、変えられること）</label><textarea id="n" maxlength="300"></textarea>
+<div id="frozen" hidden><p id="frw"></p><div class="acts"><button type="button" id="typo">誤字だけ直す（答えは残す）</button><button type="button" id="anew">前の答えを消して新しく始める</button></div></div>
+<div id="fixing" hidden><p><b>誤字だけを直してください。</b>意味が変わると、集まった答えと合わなくなります。直したことと、直す前の議案は、結果にも載ります。</p><button type="button" class="go" id="fixed">直し終えた</button></div>
+<p id="m1" role="status"></p>
+<label for="lim">締切</label><p class="sub" id="limh">例：1月20日の夜8時まで</p><input type="text" id="lim" maxlength="40" autocomplete="off" aria-describedby="limh">
+<label for="dst">返す先</label><p class="sub" id="dsth">個人の名前ではなく、役割や場所で書きます。<br>例：紙は受付の回収箱、コードは書記へ</p><input type="text" id="dst" maxlength="40" autocomplete="off" aria-describedby="dsth">
+<label for="m">配る人数</label><input type="number" id="m" min="1" max="200" inputmode="numeric" style="max-width:9em"></div></section>
+
+<section id="s2"><h2><span class="no">2.</span>配る</h2><p>紙とリンクは、両方使ってもかまいません。1人が答えるのは、どちらか1回です。</p>
+<h3>紙で配る</h3><p>A4の紙1枚に2票入ります。印刷の画面で部数を選び、切り離して配ってください。</p>
+<p id="sheets" class="sub"></p><div class="acts"><button type="button" class="go" id="pb">紙の票を印刷する</button></div>
+<h3>リンクで配る</h3><p>答える人のスマホで回答コードが作られます。そのコードを、集計する人がメールやチャットで受け取ります。</p>
+<div class="acts"><button type="button" id="mk">案内のリンクを作る</button></div>
+<p id="lkn" class="warn" hidden>「1. 議案を書く」の締切と返す先を入れると、ここにリンクが出ます。</p><div id="lk" class="nar" hidden><label for="url">案内のリンク</label><textarea id="url" class="code" readonly></textarea><div class="acts"><button type="button" class="go" id="cu">リンクをコピー</button></div>
+<p>議案の誤字、締切、返す先を直すと、リンクも変わります。もう一度コピーして配ってください。前のリンクから届いた答えも読めます。</p>
+<p>回答コードは、<b>この端末のこのブラウザ</b>でだけ開けます。記録を消すと、届いたコードは読めなくなります。</p></div>
+<p id="m2" role="status"></p></section>
+
+<section id="s3"><h2><span class="no">3.</span>集める</h2>
+<h3>紙の票を1枚ずつ入れる</h3>
+<form id="vf"><fieldset style="margin-top:8px"><legend>票の答え</legend><div class="ch" id="vc"></div></fieldset>
+<label class="chk"><input type="checkbox" id="vo">別の案も考えてほしい</label>
+<label for="vr">理由（空欄でもよい）</label><input type="text" id="vr" maxlength="100" autocomplete="off">
+<div class="acts"><button class="go">この1票を足す</button></div><p id="m3" role="status"></p></form>
+<h3>届いた回答コードを入れる</h3><div class="nar"><label for="codes" style="margin-top:8px">届いた文を、そのまま貼る</label><textarea id="codes" autocomplete="off"></textarea>
+<p class="sub">メールの文ごと貼れます。何人分かをまとめて貼っても、コードだけを拾います。</p><div class="acts"><button type="button" class="go" id="rd">コードを読んで足す</button></div><p id="m4" role="status"></p></div>
+<h3>集まった答え</h3><p id="cnt" aria-live="polite"></p><div id="bars"></div>
+<details id="det"><summary style="min-height:44px;padding:8px 0;cursor:pointer;font-weight:700">1票ずつ確かめる・取り消す</summary><p class="sub">集計する人だけが見る一覧です。このまま配らないでください。</p><ol class="votes" id="vl"></ol></details></section>
+
+<section id="s4"><h2><span class="no">4.</span>理由を言い直す</h2>
+<p>配る前に、書いた人が分からない言い方に直します。少ない意見ほど、だれの声か分かりやすくなります。</p>
+<ul class="nar"><li>役職、家族、住所、日時を消す</li><li>その人だけが知っている出来事を、広い言い方に変える</li><li>口ぐせや方言を、ふつうの言葉にする</li><li>条件や反対の強さは、弱めずに残す</li></ul>
+<p id="fxn" role="status"></p><div id="fx"></div></section>
+
+<section id="s5"><h2><span class="no">5.</span>結果を配る</h2>
+<div class="nar"><p>答えた人全員に、同じものを渡します。</p>
+<label for="nx">この結果を受けて、次にすること</label><textarea id="nx" maxlength="300"></textarea>
+<label class="chk"><input type="checkbox" id="hide">人数の内訳を載せず、意見だけを配る</label><p id="few" class="warn" hidden>答えた人が少ないか、1〜2人だけの答えがあります。内訳からだれの答えか分かるおそれがあるので、載せない方法も考えてください。</p></div>
+<div id="sheet"></div>
+<div class="acts"><button type="button" class="go" id="pr">結果を印刷する</button><button type="button" id="cr">結果の文をコピー</button></div><p id="m5" role="status"></p></section>
+
+<section class="wipe noprint"><h2 style="margin-top:0">保存と消去</h2>
+<p>入力は、この端末のブラウザに自動で保存されます。こちらには送られません。共有の端末では、終わったら消してください。</p>
+<details id="bk"><summary style="min-height:44px;padding:8px 0;cursor:pointer;font-weight:700">控えのファイルを作る・戻す</summary>
+<div class="nar"><p>別の端末に移すときや、消えてしまうのが心配なときに使います。合言葉を忘れると開けません。</p>
+<label for="pw">合言葉（8文字以上）</label><input type="password" id="pw" autocomplete="off"><div class="acts"><button type="button" id="bs">控えを保存する</button></div>
+<label for="bf">控えのファイルから戻す（合言葉を上に入れてから選ぶ）</label><input type="file" id="bf" accept=".json,application/json" style="min-height:48px;width:100%"><p id="m6" role="status"></p></div></details>
+<div class="acts"><button type="button" id="wipe">すべて消す</button></div><p id="m7" role="status"></p></section>
+<div id="ballots" aria-hidden="true"></div>
+</main>
+<footer><p>道具はブラウザの中だけで動きます。<a href="../../jouken/">データの扱い</a></p></footer>
+<noscript><p style="padding:20px">この道具を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script type="module" src="app.js"></script>
+</body></html>

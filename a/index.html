@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mitsulab-soil.github.io/nadara/">
+<meta name="description" content="人に寄った仕事と、その理由を見えるようにします。減らす、分ける、渡す、AIに任せるを一緒に決め、小さな道具をひとつ残して終わります。ただいま受付準備中。無料の道具と相談メモは、いまから使えます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="なだら">
+<meta property="og:title" content="「あの人が休むと止まる」を、「だれかが代われる」に。">
+<meta property="og:description" content="人に寄った仕事と、その理由を見えるようにし、小さな道具をひとつ残して終わります。会社やお店のチーム、PTA、町内会、NPO、サークルへ。">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&display=swap">
+<style>
+:root{--ink:#141414;--shu:#bf2f1b;--rule:1px solid var(--ink);--m:24px;--sec:104px;--wide:136px;--near:80px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:500 17px/2 "Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty;-webkit-font-smoothing:auto}
+h1,h2,h3,dt,strong{font-weight:700}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.38em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+h1 i{font-style:normal}
+:is(h2,h3) .n,.k{display:inline-block}
+.skip{position:absolute;left:var(--m);top:-80px;background:#fff;padding:8px 12px;z-index:2}
+.skip:focus{top:12px}
+.w{max-width:1280px;margin:auto;padding-inline:var(--m)}
+
+/* 表紙 */
+.cover{display:flex;flex-direction:column;min-height:100svh;padding-bottom:12px}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+.name{font-size:24px;font-weight:700;letter-spacing:.14em;text-decoration:none;line-height:44px}
+nav ul{display:flex;gap:20px}
+nav a{display:block;font-size:16px;line-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.face{flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr;row-gap:12px;padding-top:14px}
+h1{grid-area:1/2;writing-mode:vertical-rl;justify-self:end;margin-right:-.42em;font-size:clamp(24px,min(8.4vw,3.6svh),36px);line-height:1.85;letter-spacing:.03em;white-space:nowrap}
+h1 span{display:block}
+h1 span+span{padding-top:2.06em}
+.state{color:var(--shu);font-weight:700;font-size:19px;line-height:1.8}
+.say{display:contents}
+.say p{grid-column:1/3;align-self:end}
+.who{font-weight:700}
+.what{margin-top:-12px}
+.say .state{grid-area:1/1;align-self:end;writing-mode:vertical-rl;justify-self:start;margin-left:-.4em}
+.state .n{display:block}
+.go{display:flex;flex-wrap:wrap;gap:0 28px}
+.go a{font-weight:700;font-size:18px;line-height:44px}
+
+/* 本文の段組 */
+section{--p:var(--sec);padding-top:var(--p);scroll-margin-top:calc(48px - var(--p))}
+.wide{--p:var(--wide)}
+.near{--p:var(--near)}
+h2{font-size:30px;line-height:1.6;letter-spacing:.04em;margin-bottom:32px}
+.t p+p{margin-top:1.4em}
+.lead{font-size:23px;line-height:1.95;font-weight:700}
+
+/* 最初の質問 */
+.ask{display:grid;gap:48px}
+.ask h2{writing-mode:vertical-rl;justify-self:center;margin:0;font-size:38px;line-height:1.7;letter-spacing:.1em;white-space:nowrap}
+
+/* サービス */
+.toc{display:block;margin-top:40px;border-bottom:var(--rule);line-height:1.8}
+.toc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.toc tbody{display:block}
+.toc tbody tr{position:relative;display:grid;grid-template-columns:1fr auto;border-top:var(--rule);padding:16px 0 18px}
+.toc td:nth-child(-n+2){grid-column:1/3}
+.toc td:last-child{text-align:right}
+.toc td span{display:block;line-height:36px}
+.toc a{font-size:22px;font-weight:700}
+.toc a::after{content:"";position:absolute;inset:0}
+.yen{font-size:22px;font-weight:700}
+.yen small{font-size:16px;font-weight:500;line-height:1;margin-right:.8em}
+.svs{margin-top:88px}
+.sv{border-top:var(--rule);padding-block:36px 72px}
+.sv:last-child{padding-bottom:0}
+h3{font-size:27px;line-height:1.6;letter-spacing:.03em}
+.for{margin-top:8px}
+.price{font-size:34px;line-height:1.5;font-weight:700;margin-top:20px;letter-spacing:.01em}
+.price small{display:block;font-size:17px;letter-spacing:0;line-height:1.9;font-weight:500}
+.sv .r{margin-top:28px}
+.r .b{margin-top:20px}
+.r dl{margin-top:28px}
+.r dt{margin-top:20px}
+
+/* 約束 */
+.vow li{font-size:22px;line-height:1.9;font-weight:700}
+.vow li+li{margin-top:1.5em}
+
+/* 道具 */
+.tools{margin-top:40px;border-bottom:var(--rule)}
+.tools a{display:block;border-top:var(--rule);padding:18px 0 20px;text-decoration:none}
+.tools b{display:block;font-size:23px;line-height:1.7;text-decoration:underline 1px;text-underline-offset:.32em}
+.tools a:hover b{text-decoration-thickness:3px}
+
+/* 進め方 縦組 */
+.way{writing-mode:vertical-rl;width:100%;height:360px;margin-top:40px;display:flex;flex-direction:column;justify-content:space-between}
+.way li{border-right:var(--rule);padding-right:12px;line-height:1.7;font-size:16px;flex:1 1 0}
+.way b{font-size:22px;letter-spacing:.06em}
+.way span{display:block;line-height:1.5;padding-top:2.75em}
+.terms{margin-top:56px}
+.terms dt{margin-top:28px}
+
+.last{padding-bottom:88px}
+.memo{display:inline-block;font-size:30px;font-weight:700;line-height:1.7;text-underline-offset:.3em;margin-top:8px}
+.memo+p{margin-top:24px}
+footer{border-top:var(--rule);padding-block:28px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px}
+footer a{line-height:44px;display:inline-block}
+
+/* 高さの低いスマホ 見出しを四行にして背を縮める */
+@media(max-width:699px) and (max-height:760px){
+  .cover{padding-bottom:4px}
+  header{padding-top:6px}
+  .face{padding-top:4px;row-gap:6px}
+  h1{font-size:clamp(24px,4.25svh,34px);line-height:1.5;margin-right:-.25em}
+  h1 i{display:block}
+  h1 i:first-child{text-indent:-.48em}
+  h1 span+span{padding-top:2.06em}
+  .say p{font-size:16px;line-height:1.75}
+  .say .state{font-size:16px;margin-left:-.35em}
+  .what{margin-top:-6px}
+  .go{gap:0 24px}
+  .go a{font-size:16px;line-height:40px}
+}
+/* 表紙を左右の組みに */
+@media(min-width:700px){
+  :root{--m:48px}
+  .cover{padding-bottom:48px}
+  header{padding-top:32px}
+  .name{font-size:30px}
+  nav ul{gap:40px}
+  nav a{font-size:17px}
+  .face{grid-template:1fr/1fr auto;column-gap:32px;padding-top:12px}
+  h1{grid-area:1/2;font-size:clamp(40px,min(8.9svh,6.1vw),88px);line-height:1.5;margin-right:-.25em;align-self:start;margin-top:28px;font-size:clamp(38px,min(8.3svh,5.8vw),84px)}
+  h1 i{display:block}
+  h1 i:first-child{text-indent:-.48em}
+  .say{display:block;grid-area:1/1;align-self:end;max-width:29em}
+  .what{margin-top:4px;max-width:26em}
+  .say .state{writing-mode:horizontal-tb;font-size:22px;margin:16px 0 12px}
+  .state .n{display:inline-block}
+}
+@media(min-width:900px){
+  :root{--m:64px;--sec:168px;--wide:248px;--near:120px}
+  body{font-size:18px}
+  .n{display:inline-block}
+  .g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .g>*{grid-column:5/12}
+  .g>h2,.g>.l{grid-column:1/5}
+  h2{font-size:40px;line-height:1.5;margin:-10px 0 0}
+  .g>p{margin-top:-9px}
+  .lead{font-size:30px;margin-top:-14px}
+  .ask{grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+  .ask h2{grid-column:7/12;grid-row:1;justify-self:end;font-size:64px;line-height:1.6}
+  .ask .t{grid-column:1/6;grid-row:1}
+  .toc{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin-top:72px}
+  .toc thead{position:static;display:table-header-group;clip-path:none}
+  .toc tbody{display:table-row-group}
+  .toc tbody tr{display:table-row}
+  .toc th{text-align:left;font-weight:500;padding-bottom:12px;width:34.03%}
+  .toc th:nth-child(3){width:20.8%}
+  .toc th:last-child{width:auto}
+  .toc td{padding:20px 24px 20px 0;vertical-align:baseline}
+  .toc td:last-child{text-align:left;padding-right:0}
+  .toc a,.yen{font-size:24px}
+  .yen{white-space:nowrap}
+  .svs{margin-top:136px}
+  .sv{padding-block:56px 104px}
+  h3{font-size:32px;margin-top:-10px}
+  .price{font-size:44px;margin-top:-4px;line-height:1.2}
+  .price+.price{margin-top:28px}
+  .price small{font-size:18px;margin-top:8px}
+  .for{margin-top:12px;padding-right:32px}
+  .sv .r{margin-top:0}
+  .r .b{margin-top:32px}
+  .r dl,.terms{display:grid;grid-template-columns:7.5em 1fr;row-gap:16px}
+  .r dt,.terms dt{margin:0}
+  .vow{margin-top:-11px}
+  .vow li{font-size:28px;line-height:1.8}
+  .tools{grid-column:1/13;margin-top:72px}
+  .tools a{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:baseline;padding:24px 0}
+  .tools b{grid-column:1/5;font-size:28px;line-height:1.5}
+  .tools span{grid-column:5/13}
+  .way{grid-column:1/13;height:440px;margin-top:72px}
+  .way li:last-child{flex:0 1 auto}
+  .way span{padding-top:3.35em}
+  .way li{padding-right:28px;font-size:18px;line-height:1.9}
+  .way b{font-size:30px}
+  .terms{margin-top:96px;row-gap:32px}
+  .last{padding-bottom:176px}
+  .memo{font-size:48px;margin-top:-17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<div class="w cover">
+  <header>
+    <a class="name" href="#top" id="top">なだら</a>
+    <nav aria-label="ページ内"><ul>
+      <li><a href="#service">サービス</a></li><li><a href="#tools">道具</a></li><li><a href="#way">進め方</a></li>
+    </ul></nav>
+  </header>
+  <div class="face">
+    <h1><span><i>「あの人が</i><i>休むと止まる」を、</i></span><span><i>「だれかが</i><i>代われる」に。</i></span></h1>
+    <div class="say">
+      <p class="who">会社やお店のチーム、<span class="n">PTA、町内会、NPO、サークルへ。</span></p>
+      <p class="what">人に寄った仕事と、その理由を<span class="n">見えるようにします。</span>減らす、分ける、渡す、AIに任せるを一緒に決め、<span class="n">小さな道具をひとつ残して</span>終わります。</p>
+      <p class="state"><span class="n">ただいま受付準備中です。</span><span class="n">無料の道具と相談メモは、</span><span class="n">いまから使えます。</span></p>
+      <p class="go"><a href="#service">サービスと価格を見る</a><a href="#tools">無料の道具を見る</a><a href="../soudan/">相談メモを書く</a></p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="w g" aria-labelledby="h-idea">
+  <h2 id="h-idea">考え方</h2>
+  <div class="t">
+    <p class="lead">段差をなくして平らにするのではなく、<span class="n">違いを残したまま、</span>なだらかにつなぐ。</p>
+    <p>仕事・理由・決める力が一人に寄ると、<span class="n">その人は休めず、</span><span class="n">ほかの人は口を出せません。</span></p>
+    <p>鈴木健『なめらかな社会とその敵』に学び、日々の仕事から始めます。</p>
+  </div>
+</section>
+
+<section class="w ask wide" aria-labelledby="h-ask">
+  <h2 id="h-ask">残したい段差は、<br>どれですか。</h2>
+  <div class="t">
+    <p>はじめに、こうお聞きします。段差が、<span class="n">弱い立場の人を</span><span class="n">守っていることもあるからです。</span></p>
+  </div>
+</section>
+
+<section class="w wide" id="service" aria-labelledby="h-sv">
+  <div class="g">
+    <h2 id="h-sv">サービス</h2>
+    <p>表示額が、お支払いの総額です。<span class="n">1つだけで終えてもかまいません。</span></p>
+  </div>
+  <table class="toc" role="table" aria-label="サービスの一覧">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">こんな方に</th><th role="columnheader" scope="col">サービス</th><th role="columnheader" scope="col">金額</th><th role="columnheader" scope="col">期間</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell">5〜15人の店、チーム、団体</td><td role="cell"><a href="#s1">名前のない仕事さがし</a></td><td role="cell" class="yen"><span>33,000円</span></td><td role="cell"><span>約3週間</span></td></tr>
+      <tr role="row"><td role="cell">AIを使い始めた10〜50人の会社</td><td role="cell"><a href="#s2">AIに任せる線引き</a></td><td role="cell" class="yen"><span>44,000円</span></td><td role="cell"><span>約3週間</span></td></tr>
+      <tr role="row"><td role="cell">上の2つのどちらかを終えた方</td><td role="cell"><a href="#s3">小さな道具をひとつ</a></td><td role="cell" class="yen"><span><small>AIなし</small>55,000円</span><span><small>AIあり</small>132,000円</span></td><td role="cell"><span>約1か月</span><span>約2か月</span></td></tr>
+      <tr role="row"><td role="cell">PTA、町内会、NPO、サークル</td><td role="cell"><a href="#s4">わけまで引き継ぎ帖</a></td><td role="cell" class="yen"><span>30,000円</span></td><td role="cell"><span>約1か月</span></td></tr>
+    </tbody>
+  </table>
+  <div class="svs">
+    <article class="sv g" id="s1">
+      <div class="l"><h3><span class="n">名前のない</span><span class="n">仕事さがし</span></h3><p class="for">5〜15人の店、チーム、団体に</p></div>
+      <div class="r">
+        <p class="price">33,000円<small>約3週間・オンライン90分</small></p>
+        <p class="b">全員が1週間、仕事の名前・頻度・かかる時間・止まると困ることを、<span class="n">人の名前なしで書きます。</span>それを一緒に整理し、「続ける・交代制・<span class="n">道具にする・やめる」を</span>決めます。</p>
+        <dl>
+          <dt>残るもの</dt><dd>仕事の一覧、休むと止まる仕事の上位3つ、<span class="n">最初に変えるひとつの計画</span></dd>
+          <dt>しないこと</dt><dd>人の点数や順位づけ、人事評価への利用</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="sv g" id="s2">
+      <div class="l"><h3><span class="n">AIに任せる</span><span class="n">線引き</span></h3><p class="for">AIを使い始めた10〜50人の会社に</p></div>
+      <div class="r">
+        <p class="price">44,000円<small>約3週間・オンライン90分</small></p>
+        <p class="b">仕事10個を「AIだけ・AIが下書きし人が決める・人だけ」に分けます。<span class="k">働く人が</span>止めたい仕事と理由を、<span class="n">無記名で先に書きます。</span><span class="n">「今は作らない」も</span>立派な結論です。</p>
+        <dl>
+          <dt>残るもの</dt><dd>線引き表、AI利用の約束1枚、次に試すひとつの提案</dd>
+          <dt>しないこと</dt><dd>採用・評価・処分へのAI利用、人員削減の計画、法令適合の保証</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="sv g" id="s3">
+      <div class="l"><h3><span class="n">小さな道具を</span><span class="n">ひとつ</span></h3><p class="for">「名前のない仕事さがし」か<span class="n">「AIに任せる線引き」を</span>終えた方に</p></div>
+      <div class="r">
+        <p class="price">55,000円<small>AIを使わない道具・約1か月</small></p>
+        <p class="price">132,000円<small>AIを使う道具・約2か月</small></p>
+        <p class="b">当番表、期限の通知、議事録からの宿題一覧、社内手順の検索など、<span class="n">決めた仕事から</span><span class="n">ひとつを選び、</span>ご依頼者のアカウントの中に作ります。<span class="n">納品後30日の</span>見直しつきです。</p>
+        <dl>
+          <dt>残るもの</dt><dd>動く道具ひとつ、止め方と手作業への戻し方</dd>
+          <dt>しないこと</dt><dd>社外への自動送信、<span class="k">個人情報を扱うもの、</span><span class="n">止まると業務が止まるもの、</span>31日目以降の保守</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="sv g" id="s4">
+      <div class="l"><h3><span class="n">わけまで</span><span class="n">引き継ぎ帖</span></h3><p class="for">PTA、町内会、NPO、サークルに</p></div>
+      <div class="r">
+        <p class="price">30,000円<small>約1か月・オンライン90分</small></p>
+        <p class="b">仕事は5つまで。やり方だけでなく<span class="k">「なぜやっているか」を</span>書き残し、後任の方が読んで説明できるかを試します。</p>
+        <dl>
+          <dt>残るもの</dt><dd>引き継ぎ帖、年間カレンダー、やめる候補の一覧、<span class="n">残りを自分たちで書けるひな型</span></dd>
+          <dt>しないこと</dt><dd>名簿や家庭の事情の受け取り、もめごとの仲裁</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="w g" aria-labelledby="h-vow">
+  <h2 id="h-vow"><span class="n">すべてに</span><span class="n">通す約束</span></h2>
+  <ul class="vow">
+    <li>力を持つ側が、先に書く。目的、変えられること、<span class="k">まだ決まっていないこと。</span></li>
+    <li>結果は、影響を受ける人にも<span class="n">同じものを渡す。</span></li>
+    <li>人の点数、順位、<span class="n">だれが言ったかの</span><span class="n">記録は作らない。</span></li>
+    <li>影響を受ける人が<span class="k">「止めたい」と言えば、</span><span class="k">いったん止めて話し合う。</span></li>
+  </ul>
+</section>
+
+<section class="w g" id="tools" aria-labelledby="h-tools">
+  <h2 id="h-tools">無料の道具</h2>
+  <p>いまから使えます。道具はブラウザの中だけで動き、<span class="n">入力した内容は</span><span class="n">こちらに送られません。</span></p>
+  <ul class="tools">
+    <li><a href="../tools/sakini/"><b>先に書く1枚</b><span>力を持つ側が、最初に開く紙</span></a></li>
+    <li><a href="../tools/shigoto/"><b>仕事さがし</b><span>名前のない仕事を、人名なしで集める</span></a></li>
+    <li><a href="../tools/senbiki/"><b>AIの線引き</b><span>任せる仕事と任せない仕事を分ける</span></a></li>
+    <li><a href="../tools/hikitsugi/"><b>わけまで引き継ぎ帖</b><span>理由まで残す</span></a></li>
+    <li><a href="../tools/shitami/"><b>話し合いの下見票</b><span>決める前に、迷いと条件を集める</span></a></li>
+    <li><a href="../tools/tenji/"><b>思想に触れる展示</b><span>『なめらかな社会とその敵』を元にした4つの試作</span></a></li>
+  </ul>
+</section>
+
+<section class="w g" id="way" aria-labelledby="h-way">
+  <h2 id="h-way">進め方</h2>
+  <p>平日夜か週末に、オンラインで。<span class="n">原則1件ずつお受けし、</span><span class="n">返信は2営業日以内です。</span>緊急の対応と<span class="n">訪問はしません。</span></p>
+  <ol class="way">
+    <li><b>一　相談メモを書く</b></li>
+    <li><b>二　合うかどうかを返事</b><span>合わなければ、そうお伝えします。</span></li>
+    <li><b>三　条件を書面で確認</b></li>
+    <li><b>四　実施</b></li>
+    <li><b>五　道具と紙を渡して終わる</b></li>
+  </ol>
+  <dl class="terms">
+    <dt>支払い</dt><dd>5万円以下は着手前に全額、5万円を超えるものは<span class="n">着手前に半額を</span>お支払いください。</dd>
+    <dt>外部の利用料</dt><dd>AIなど外部サービスの利用料は、ご依頼者が提供元へ直接払います。見込み額は、始める前に書面で示します。</dd>
+    <dt>請求書</dt><dd>適格請求書（インボイス）は、現在発行していません。</dd>
+    <dt>扱わない相談</dt><dd>ハラスメント、法令違反の通報、<span class="n">心身の危険、</span>相続、税・法律・労務の判断。</dd>
+  </dl>
+</section>
+
+<section class="w g near" aria-labelledby="h-who">
+  <h2 id="h-who">担い手</h2>
+  <p>バックオフィスの実務と、AIを使った業務自動化の支援を経験。ゼロから<span class="n">手を動かして作ることと、</span>現場に無理なく<span class="n">残すことを</span>大切にしています。</p>
+</section>
+
+<section class="w g near last" aria-labelledby="h-memo">
+  <h2 id="h-memo">ご相談</h2>
+  <div>
+    <a class="memo" href="../soudan/">相談メモを書く</a>
+    <p>受付は準備中ですが、メモは先に書けます。</p>
+  </div>
+</section>
+</main>
+<div class="w"><footer><span>なだら</span><a href="../jouken/">取引条件と個人情報</a></footer></div>
+</body>
+</html>

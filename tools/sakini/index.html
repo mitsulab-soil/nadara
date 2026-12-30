@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先に書く1枚 | なだら</title>
+<meta name="description" content="意見を聞く前に、決める側が書いて渡すA4の紙。目的、変えられること、変えられないこと、まだ決まっていないことを1枚にします。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="parts.css">
+<style>
+@media(min-width:960px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:start}.side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}}
+.two h2{margin-top:40px}.pair{display:grid;gap:0 24px}@media(min-width:600px){.pair{grid-template-columns:1fr 1fr}}
+fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:700;padding:0}
+.paper{--fs:14px;font-size:var(--fs);line-height:1.6;background:#fff;outline:1px solid var(--line);padding:1.8em;margin:12px 1px;overflow-wrap:anywhere}
+.paper p,.paper dl,.paper dd{margin:0;max-width:none}.paper .t{font-size:1.5em;font-weight:700;line-height:1.35;margin:.1em 0 .4em}
+.paper .meta{display:flex;flex-wrap:wrap;gap:0 1.6em;color:var(--sub)}
+.paper h3{font-size:1em;margin:0 0 .15em;color:var(--key);line-height:1.5}.paper .b{padding:.7em 0;border-top:1px solid var(--line)}.paper .b:first-of-type{margin-top:.8em}
+.paper .v{white-space:pre-wrap}.paper .none{color:var(--sub)}.paper .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.6em}
+.paper .mark{font-size:1em;margin-bottom:.5em}.paper ul{margin:0;padding-left:1.3em}
+.measure{position:absolute;left:0;top:0;width:178mm;visibility:hidden;outline:0;padding:0;margin:0;z-index:-1}
+.clip{position:absolute;width:0;height:0;overflow:hidden}
+.blank .v{min-height:24mm}.blank .t{min-height:1.7em;border-bottom:1px solid var(--line)}.paper .kind{font-size:1.5em;font-weight:700;line-height:1.35;margin-bottom:.6em}.blank .meta{display:grid;grid-template-columns:1fr 1fr 1fr}
+@media print{.two{display:block}.side{position:static;max-height:none;overflow:visible}.paper{font-size:var(--pfs,10.5pt);outline:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:0}}
+</style>
+</head>
+<body>
+<header class="noprint"><div class="head"><a class="home" href="../../">なだら</a><nav aria-label="道具"><a href="#dougu">道具の一覧</a></nav></div></header>
+<main>
+<p class="warn noprint" id="noapp" role="alert" hidden>この道具は<span class="nb">Webのページから</span>開いてください。ページから開いてもこの文が出るときは、もう一度読み込んでください。</p>
+<div class="noprint">
+<h1>先に書く1枚</h1>
+<p class="lead"><span class="s"><span class="c">意見を聞く前に、</span><span class="c">決める側が書いて渡す紙です。</span></span><span class="s"><span class="c">どこまで変えられるかが先に分かると、</span><span class="c">相手は安心して話せます。</span></span></p>
+<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s"><span class="c">文字の表示のため、</span><span class="c">Googleの書体を読み込みます。</span></span><span class="s"><span class="c">そのときも、</span><span class="c">書いた内容は送りません。</span></span></p>
+<div class="acts"><button type="button" id="sample">見本を見る</button></div>
+</div>
+<div class="two">
+<form class="noprint" id="form" autocomplete="off" novalidate aria-label="先に書く1枚の記入"></form>
+<div class="side">
+<h2 class="noprint" id="paper-h">できあがる紙</h2>
+<article class="paper" id="paper" aria-labelledby="paper-h"></article>
+<p class="sub noprint" id="fit"></p>
+</div>
+</div>
+<section class="noprint" aria-labelledby="out-h">
+<h2 id="out-h">見直して、渡す</h2>
+<p id="count"></p>
+<div class="acts"><button type="button" id="review">気になるところを見る</button></div>
+<ul class="notes" id="list" hidden></ul>
+<div class="acts"><button type="button" class="go" id="print">A4で印刷する</button><button type="button" id="copy">文章をコピー</button><button type="button" id="blank">手書き用の白紙を印刷</button></div>
+<h3>控えと、片づけ</h3>
+<p class="sub" id="saved">書いた内容を、この端末に自動で保存します。</p>
+<div class="acts"><button type="button" id="save">控えを保存</button><button type="button" id="load">控えを読み込む</button><button type="button" class="danger" id="clear">すべて消す</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="控えのファイル">
+<p class="sub">ほかの人も使う端末では、終わったら「すべて消す」を押してください。保存した控えのファイルは消えないので、別に削除してください。</p>
+</section>
+</main>
+<footer id="dougu">
+<h2 style="margin-top:0">道具の一覧</h2>
+<ul class="tools"><li><a href="./" aria-current="page">先に書く1枚</a></li><li><a href="../shigoto/">仕事さがし</a></li><li><a href="../senbiki/">AIの線引き</a></li><li><a href="../hikitsugi/">わけまで引き継ぎ帖</a></li><li><a href="../shitami/">話し合いの下見票</a></li><li><a href="../tenji/">思想に触れる展示</a></li></ul>
+</footer>
+<div class="toast noprint" id="toast" role="status"></div>
+<noscript><p style="padding:20px">この道具を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script>
+// app.js が動かなかったときだけ、開き方を知らせる(ファイルを直接開くと module は読み込めない)
+addEventListener('load', function () { setTimeout(function () { if (!document.documentElement.dataset.ready) document.getElementById('noapp').hidden = false; }, location.protocol === 'file:' ? 0 : 4000); });
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

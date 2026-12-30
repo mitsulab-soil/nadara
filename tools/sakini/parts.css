@@ -1,0 +1,28 @@
+/* sakini と hikitsugi だけで使う見た目 */
+body{word-break:auto-phrase;text-wrap:pretty}
+.nb{white-space:nowrap}
+/* .s は1文、.c は読点までのひと区切り。区切りの途中では、なるべく折り返さない */
+.s{display:block}.c{display:inline-block}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.head a,.tools a{display:inline-flex;align-items:center;min-height:44px}
+.head .home{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.tools{list-style:none;padding:0;margin:8px 0 24px;display:flex;flex-wrap:wrap;gap:0 24px}
+.hint{color:var(--sub);font-weight:400;font-size:15px;margin:2px 0 6px;line-height:1.7}
+.opt{font-weight:400;color:var(--sub);font-size:15px;margin-left:8px}
+.notes{margin:6px 0 0;padding:0;list-style:none;color:var(--warn);font-size:15px;line-height:1.7}
+.notes button{min-height:44px;padding:0 4px;color:var(--warn);font-size:15px}
+textarea{field-sizing:content;overflow-wrap:anywhere}
+input[type=text]{text-overflow:ellipsis}
+.check{display:flex;align-items:flex-start;gap:4px;min-height:44px;padding:8px 0;margin:0;font-weight:400;cursor:pointer;line-height:1.65}
+.check input{flex:none;margin-top:3px}
+.toast{position:fixed;z-index:20;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(560px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:8px;padding:8px 18px;display:flex;align-items:center;gap:16px;line-height:1.6}
+.toast:empty{display:none}.toast button{background:none;color:#fff;text-decoration:underline;padding:0 4px;flex:none}.toast :focus-visible{outline-color:#fff}
+dialog{border:0;border-radius:10px;padding:24px max(20px,3vw);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#17211f99}dialog h2{margin:0 0 8px;font-size:23px}
+dialog .foot{position:sticky;bottom:-24px;background:#fff;margin:20px 0 -24px;padding:10px 0 20px;border-top:1px solid var(--line)}dialog .acts{margin:4px 0 0}
+.mark{display:inline-block;background:var(--warn);color:#fff;font-weight:700;padding:2px 14px;border-radius:4px}
+.danger{color:var(--warn)}
+@media(max-width:599px){.acts>button{flex:1 1 auto}h1{margin-top:24px}.lead{font-size:17px}
+dialog{padding:16px 18px}dialog h2{font-size:20px}dialog p{font-size:15px;line-height:1.6;margin:.3em 0}dialog h3{margin:12px 0 0;font-size:17px}
+dialog .foot{bottom:-16px;margin:12px 0 -16px;padding:4px 0 12px}dialog .foot .check{padding:6px 0}dialog .acts{flex-wrap:nowrap;gap:8px}dialog .acts>button{padding:6px 10px;font-size:16px;line-height:1.4}}
+@media print{dialog,.toast{display:none!important}}

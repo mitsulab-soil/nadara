@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相談メモ｜なだら</title>
+<meta name="description" content="だれが休むと何が止まるかを、相談できる形の文章にまとめます。入力はこちらに送られません。">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../tools/base.css">
+<style>
+header nav{display:flex;flex-wrap:wrap;gap:4px 24px}header nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+h1,h2,h3,p,label,legend,li,button,summary{word-break:auto-phrase}p,li{text-wrap:pretty;overflow-wrap:anywhere}
+@media(max-width:600px){p,li{text-wrap:wrap}h1{margin-top:22px}main>.acts:has(#demoOn){margin:14px 0}#no{margin-top:22px!important}}
+main>*{max-width:680px}fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:700;padding:0;margin-bottom:6px}
+.hint{font-weight:400;color:var(--sub);font-size:15px;margin:0 0 6px}
+.chk{display:flex;align-items:center;margin:8px 0 0;min-height:48px;padding:8px 12px;background:var(--soft);border-radius:6px;font-weight:500;cursor:pointer}.chk input{flex:none}
+#demo{background:var(--soft);padding:12px 18px;border-radius:6px;margin-top:20px}#demo p{margin:0}button.txt{min-height:44px}
+#stop{border-left:5px solid var(--warn);padding:2px 0 2px 18px;margin-top:32px}#stop h2{margin-top:0;color:var(--warn)}#stop li{margin:12px 0}#stop li a{font-weight:700}
+#out{min-height:360px}[role=status]{font-weight:700}[role=status]:empty{margin:0}
+#no{margin-top:36px}#no h2{font-size:21px;margin:0 0 4px}#no summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:700;color:var(--key)}#all{padding-left:1.2em;margin-top:0}#all li{margin:12px 0}#all a{font-weight:700}
+#paper{display:none}
+@media print{header{display:none}main>:not(#paper){display:none!important}main>#paper{display:block;max-width:none}#paper h1{margin:0 0 5mm}#paper h2{font-size:12pt;margin:4.5mm 0 .5mm;color:#17211f}#paper p{margin:0;max-width:none;white-space:pre-line;line-height:1.65}#paper.long{font-size:9pt}#paper.long h1{font-size:15pt;margin-bottom:2mm}#paper.long h2{font-size:9.5pt;margin-top:2.2mm}#paper.long p{line-height:1.45}}
+.wipe{margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><nav aria-label="サイト内"><a href="../">なだら</a><a href="../tools/">道具の一覧</a></nav></header>
+<main>
+<h1>相談メモ</h1>
+<p class="lead">だれが休むと、何が止まりますか。書けるところだけで、文章になります。</p>
+<p class="sub">めやすは10分。内容は自動では送られません。</p>
+<p><b>個人の名前、会社の秘密、お客さんの情報は書かないでください。</b>人は役割で書きます。</p>
+<div class="acts"><button type="button" id="demoOn">見本の記入例を見る</button></div>
+<div id="demo" hidden><p><b>見本を表示しています。</b>架空の話です。ここでの変更は保存されず、自分の記入は残っています。</p><button type="button" class="txt" id="demoOff">見本を閉じて、自分の記入に戻る</button></div>
+<section id="no" aria-labelledby="noh"><h2 id="noh">ここで扱わない相談</h2>
+<p>ハラスメント、法令違反の通報、心身の危険、相続、税・法律・労務の判断は扱いません。</p>
+<p><b>いま危険があるときは、警察は110、救急は119へ電話してください。</b></p>
+<details id="nod"><summary>扱わない相談の例と、公的な窓口を見る</summary><p>たとえば、暴力やいじめを受けている、給料が払われない、お金の使い込みを知らせたい、つらくて眠れない、親の土地を分けたい、などです。</p><ul id="all"></ul></details></section>
+<form id="f">
+<label for="stop1">だれが休むと、何が止まりますか</label><p class="hint" id="h1">例：会計の担当が休むと、支払いが止まる</p><textarea id="stop1" maxlength="600" aria-describedby="h1"></textarea>
+<label for="kind">どんな集まりですか</label><select id="kind"><option value="">選んでください</option><option>会社のチーム</option><option>お店</option><option>PTA</option><option>町内会</option><option>NPO</option><option>サークル</option><option>そのほか</option></select>
+<label for="num">だいたいの人数</label><input type="number" id="num" min="1" max="9999" inputmode="numeric" style="max-width:9em" aria-describedby="nm"><p id="nm" role="status"></p>
+<label for="who">やり方が変わると、だれに影響しますか</label><p class="hint" id="h2">この相談を知らない人や、反対しそうな人も思い浮かべてください。</p><textarea id="who" maxlength="600" aria-describedby="h2"></textarea>
+<label for="keep">残したい段差は、どれですか</label><p class="hint" id="h3">段差が、弱い立場の人を守っていることもあります。なくすと困る決まりや役割の違いを書いてください。</p><textarea id="keep" maxlength="600" aria-describedby="h3"></textarea>
+<label for="when">いつごろ始めたいですか</label><p class="hint" id="h4">打ち合わせは、平日の夜か週末にオンラインで行います。</p><input type="text" id="when" maxlength="100" aria-describedby="h4" autocomplete="off">
+<label for="cost">予算</label><select id="cost"><option value="">選んでください</option><option>まだ決めていない</option><option>33,000円まで</option><option>44,000円まで</option><option>55,000円まで</option><option>132,000円まで</option><option>無料の道具だけを使いたい</option></select>
+<fieldset id="sv"><legend>関係しそうなサービス（いくつでも）</legend><p class="hint" id="sh">分からなければ、選ばなくてもかまいません。</p><div id="svl"></div></fieldset>
+<p id="sn" role="status"></p>
+</form>
+<section id="stop" hidden aria-labelledby="sth"><h2 id="sth" tabindex="-1">ここでは扱えません</h2><p id="stw"></p><p><b id="em" hidden>いま危険があるときは、警察は110、救急は119へ電話してください。</b></p><p>次の窓口や、窓口の探し方のページを使ってください。</p><ul id="stl"></ul>
+<label class="chk" id="okw" hidden><input type="checkbox" id="okc">扱わない相談ではなく、止まる仕事の名前や説明として書いた</label><p class="sub" id="okn">その部分を消すと、残りの内容でメモを作れます。</p></section>
+<section id="memo"><h2>できたメモ</h2><p id="empty">1つ目の質問に答えると、ここに文章ができます。</p>
+<div id="made" hidden><label for="out">相談メモの文章</label><textarea id="out" readonly></textarea>
+<div class="acts"><button type="button" class="go" id="cp">コピーする</button><button type="button" id="pt">印刷する</button><button type="button" id="dl">ファイルに保存する</button></div><p id="msg" role="status"></p>
+<h3>送り方</h3><div id="send"></div></div></section>
+<section class="wipe"><h2 style="margin-top:0">保存と消去</h2><p>入力は、この端末のブラウザに自動で保存されます。共有の端末では、終わったら消してください。</p><div class="acts"><button type="button" id="wipe">すべて消す</button></div><p id="wm" role="status"></p></section>
+<article id="paper" aria-hidden="true"></article>
+</main>
+<footer><p><a href="../jouken/">取引条件と個人情報</a></p></footer>
+<p id="live" role="alert" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<noscript><p style="padding:20px">このページを使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script src="../contact.js"></script><script type="module" src="app.js"></script>
+</body></html>

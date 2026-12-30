@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mitsulab-soil.github.io/nadara/">
+<meta name="description" content="会社やお店のチーム、PTA、町内会、NPO、サークルのために、人に寄った仕事とその理由を見えるようにし、小さな道具をひとつ残します。ただいま受付準備中。無料の道具は、いまから使えます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="なだら">
+<meta property="og:title" content="なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。">
+<meta property="og:description" content="人に寄った仕事と、その理由を見えるようにします。小さな道具をひとつ残して終わります。無料の道具は、いまから使えます。">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#EBB5A9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23EBB5A9' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2314403A' d='M20 8h12v24H20zM0 32 20 8v24z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;900&text=%E5%B8%96&display=swap">
+<style>
+:root{--g:#14403A;--p:#EBB5A9;--w:#E8EEEA;--m:5vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{text-wrap:pretty;font:500 18px/1.85 Murecho,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--g);background:var(--p);word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict}
+.pink{background:var(--p);color:var(--g)}
+.pale{background:var(--w);color:var(--g)}
+.green{background:var(--g);color:var(--w)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.3em}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:4px solid currentColor;outline-offset:5px}
+h1,h2,h3{font-weight:900;font-feature-settings:"palt";line-height:1.22}
+h2{font-size:clamp(38px,5.6vw,88px);letter-spacing:-.01em}
+b,strong{font-weight:900}
+ul,ol{list-style:none}
+i{font-style:normal;display:inline-block}
+.l{margin-left:-.5em}.r{margin-right:-.4em}
+svg{display:block}
+.skip{position:absolute;left:var(--m);top:-80px;z-index:9;background:var(--g);color:var(--w);padding:8px 18px}
+.skip:focus{top:10px}
+section{padding:clamp(76px,9vw,150px) var(--m)}
+
+/* 最初の画面 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px var(--m) 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:28px;line-height:1.3;text-decoration:none;white-space:nowrap}
+.logo svg{width:40px;height:30px}
+nav{display:flex;gap:34px;font-weight:700;font-size:17px}
+nav a{white-space:nowrap;text-decoration:none;padding:8px 0}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+h1{overflow:clip;padding:clamp(18px,2.2vw,46px) var(--m) 0}
+h1 .a{display:block;font-size:clamp(25px,3.4vw,66px);line-height:1.4;white-space:nowrap}
+h1 .b{display:block;font-size:8.45vw;line-height:1.2;letter-spacing:-.015em;margin-right:-1em;white-space:nowrap}
+.step{display:grid;grid-template-columns:55vw 1fr;margin-top:6.9vw}
+.ramp{background:var(--w)}
+.ramp svg{width:100%;overflow:visible}
+.b1,.b2{fill:var(--g);r:30px}
+.b1{cx:520.9px;cy:-17.7px}.b2{cx:580px;cy:-30px}
+.say{padding:2.3vw var(--m) 2.3vw 3.4vw;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.say p{line-height:1.75}
+.say .to{font-weight:900;font-size:clamp(19px,1.6vw,30px);line-height:1.55}
+.now{font-weight:900;font-size:clamp(20px,1.68vw,32px);line-height:1.55!important;color:var(--p);font-feature-settings:"palt"}
+.see{font-weight:900}
+.go{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-weight:900;font-size:18px;line-height:1.4;padding:15px 24px;background:var(--p);color:var(--g);text-decoration:none}
+.btn+.btn{background:var(--w)}
+.pale .btn,.pink .btn{background:var(--g);color:var(--w)}
+.btn:hover{text-decoration:underline;text-decoration-thickness:3px}
+
+@media (prefers-reduced-motion:no-preference){
+ .b1{animation:up 1.9s .25s cubic-bezier(.3,.1,.2,1) backwards}
+ @keyframes up{from{transform:translate(-440px,256px)}}
+}
+
+/* 考え方 */
+.idea{display:grid;grid-template-columns:7fr 4fr;gap:6vw;align-items:end}
+.idea h2{font-size:clamp(35px,4.7vw,80px);line-height:1.35}
+.idea p+p{margin-top:1.1em}
+
+/* 問い */
+.ask{position:relative;overflow:hidden;min-height:47vw;padding-bottom:0;display:grid;grid-template-columns:1fr 34vw}
+.ask h2{font-size:clamp(52px,9vw,168px);line-height:1.16;margin:.12em 0 .4em -.04em}
+.ask p{font-size:20px;max-width:26em}
+.ask .lead{font-weight:900;color:var(--p)}
+.ask div{padding-bottom:7vw;position:relative;z-index:1}
+.ask svg{position:absolute;right:0;bottom:0;width:36vw}
+
+/* 道具 */
+#tools h2{font-size:clamp(38px,6vw,116px)}
+.lead2{font-size:20px;max-width:46em;margin-top:26px}
+.tools{margin:clamp(36px,4.5vw,76px) calc(var(--m)*-1) 0}
+.tools a{display:grid;grid-template-columns:1fr 24em 34px;align-items:center;gap:3vw;padding:15px var(--m);text-decoration:none}
+.tools b{font-size:clamp(29px,3.9vw,66px);line-height:1.3;font-feature-settings:"palt"}
+.tools a::after{content:"";width:34px;height:26px;background:currentColor;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.tools a:hover,.tools a:focus-visible{background:var(--g);color:var(--p)}
+.tools a:focus-visible{outline-offset:-8px}
+
+/* サービス */
+.head{padding-block:clamp(56px,6.4vw,110px) clamp(40px,4.4vw,76px)}
+.list{margin:clamp(26px,2.8vw,48px) calc(var(--m)*-1) 0}
+.list a{display:grid;grid-template-columns:17.5em 1fr auto 5em 34px;align-items:center;gap:0 2.2vw;padding:14px var(--m);text-decoration:none;font-weight:900;line-height:1.4}
+.list b{font-size:clamp(26px,2.75vw,48px);font-feature-settings:"palt"}
+.list strong{font-size:clamp(26px,2.75vw,48px);text-align:right;letter-spacing:-.02em}
+.list strong i,.list .t i{display:block;line-height:1.35}
+.list .t i{line-height:calc(clamp(26px,2.75vw,48px)*1.35)}
+.list small{font-size:17px;letter-spacing:0;margin-right:.7em}
+.list a::after{content:"";width:34px;height:26px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%)}
+.list a:hover,.list a:focus-visible{background:var(--g);color:var(--p)}
+.list a:focus-visible{outline-offset:-8px}
+.sv{display:grid;grid-template-columns:36vw 1fr}
+.tile{position:relative;overflow:hidden}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.sv>div:last-child{padding:clamp(52px,6vw,104px) var(--m) clamp(56px,6.4vw,110px) 5vw}
+.sv h3{font-size:clamp(33px,4vw,68px)}
+.for{font-weight:700;margin-top:10px}
+.yen{display:flex;flex-wrap:wrap;gap:12px 3.4vw;margin:26px 0 28px}
+.yen p{line-height:1.4;font-weight:700}
+.yen strong{display:block;font-size:clamp(50px,6vw,104px);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.yen small{font-size:.42em;letter-spacing:0;margin-left:.08em}
+.two .yen strong{font-size:clamp(46px,4.7vw,82px)}
+.sv p{max-width:38em}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 3.4vw;margin-top:30px}
+dt{font-weight:900;font-size:21px;margin-bottom:4px}
+dd{line-height:1.8}
+
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px;font-weight:900}
+
+/* 約束 */
+.vow ul{display:grid;grid-template-columns:1fr 1fr;gap:56px 6vw;margin-top:clamp(44px,5.6vw,96px)}
+.vow li{font-size:20px}
+.vow strong{display:block;font-size:clamp(26px,2.75vw,46px);line-height:1.45;font-feature-settings:"palt";color:var(--p);margin-bottom:6px}
+
+/* 進め方 */
+.flow{padding-bottom:0}
+.flow ol{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;margin:clamp(50px,5vw,90px) calc(var(--m)*-1) 0}
+.flow li{display:flex;flex-direction:column}
+.flow li p{padding:0 1.4vw 18px;font-weight:900;font-size:clamp(19px,1.65vw,30px);line-height:1.5}
+.flow li:first-child p{padding-left:var(--m)}
+.flow li span{display:block;font-weight:500;font-size:17px}
+.flow ol{counter-reset:n}.flow li{counter-increment:n}
+.flow li::after{content:counter(n);height:calc(var(--h)*5.2vw);background:var(--g);color:var(--p);font-weight:900;font-size:4.7vw;line-height:5.2vw;padding-left:1.2vw}
+.flow li:first-child::after{padding-left:var(--m)}
+
+/* 条件 */
+.rows{display:grid;gap:clamp(60px,6.4vw,110px)}
+.row{display:grid;grid-template-columns:36vw 1fr;margin-left:0}
+.row h2{font-size:clamp(33px,3.7vw,62px)}
+.row p{max-width:36em}
+.row p+p{margin-top:.8em}
+.big{font-weight:900;font-size:clamp(23px,2.1vw,36px);line-height:1.65}
+
+/* 終わり */
+.end{padding-bottom:clamp(70px,8vw,130px);position:relative;overflow:hidden}
+.end h2{font-size:clamp(44px,7.4vw,130px);line-height:1.2;margin-bottom:.45em}
+.end svg{position:absolute;right:var(--m);bottom:0;width:34vw}
+.end .now{margin-bottom:30px}
+footer{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:clamp(36px,4vw,64px) var(--m)}
+footer .logo{font-size:36px}
+footer .logo svg{width:52px;height:39px}
+
+@media (min-width:821px) and (max-width:1180px){
+ .list a{grid-template:"b s t v" auto "f s t v" auto/1fr auto 5em 34px}
+ .list b{grid-area:b}.list .f{grid-area:f}.list strong{grid-area:s}.list .t{grid-area:t}.list a::after{grid-area:v}
+ .btn{padding:14px 16px;font-size:17px}.go{gap:10px}
+}
+@media (max-width:820px){
+ :root{--m:22px}
+ body{font-size:17px}
+ .top{padding-top:10px}
+ .logo{font-size:25px;gap:9px}.logo svg{width:32px;height:24px}
+ nav{gap:17px;font-size:16px}.wide{display:none}
+ h1{padding-top:22px}
+ h1 .a{font-size:min(6.5vw,40px)}
+ h1 .b{font-size:14.8vw;line-height:1.2}
+ h1 .b i{display:block}
+ .step{display:block;margin-top:11vw}
+ .ramp{background:var(--g);padding-right:38vw}
+ .ramp svg{background:var(--p)}
+ .b1,.b2{r:38px}.b1{cx:513.9px;cy:-22.9px}.b2{cx:588px;cy:-38px}
+ .say{padding:16px var(--m) 26px;gap:12px}
+ .say p{line-height:1.65}.say .to{font-size:18px}
+ .now{font-size:clamp(16px,4.7vw,24px)}
+ section{padding-block:58px}
+ .btn{padding:13px 18px;font-size:17px}
+ .idea{grid-template-columns:1fr;gap:34px}
+ .ask{display:block;padding-bottom:0}
+ .ask h2{font-size:15.2vw}
+ .ask p{font-size:18px}
+ .ask div{padding-bottom:26px}
+ .ask svg{position:static;width:62vw;height:150px;margin-left:auto;margin-right:calc(var(--m)*-1)}
+ .lead2{font-size:17px}
+ .tools a{grid-template-columns:1fr 26px;gap:2px 16px;padding-block:13px}
+ .tools span{grid-row:2;font-size:17px;line-height:1.6}
+ .tools a::after{width:26px;height:20px}
+ .sv{grid-template-columns:1fr}
+ .tile{height:180px}
+ .half{transform:translate(84px,126px) scale(.58)}
+ .disc{transform:translate(30px,165px) scale(.45)}
+ .yen{gap:30px}
+ .list a,.list a:first-child{grid-template-columns:1fr auto;gap:1px 12px;padding-block:12px;align-items:baseline}
+ .list a::after{display:none}
+ .list b,.list strong{font-size:min(5.2vw,26px)}
+ .list b{order:1}.list strong{order:2}.list .f{order:3;font-size:16px}.list .t{order:4;font-size:16px;text-align:right}
+ .list .t i{display:inline;line-height:1.4}.list .t i+i::before{content:"・"}.list small{font-size:15px;margin-right:.4em}
+ .sv>div:last-child{padding:34px var(--m) 54px}
+ dl{grid-template-columns:1fr;gap:22px}
+ .vow ul{grid-template-columns:1fr;gap:38px}
+ .vow li{font-size:18px}
+ .flow ol{grid-template-columns:1fr;margin-top:38px}
+ .flow li{display:grid;grid-template-columns:calc(var(--h)*9vw) 1fr;align-items:stretch}
+ .flow li::after,.flow li:first-child::after{order:-1;height:auto;font-size:34px;line-height:1;padding:16px 8px 16px 0;text-align:right}
+ .flow li p,.flow li:first-child p{padding:17px 22px 17px 18px;font-size:20px}
+ .end{padding-bottom:0}.end svg{position:static;width:78vw;margin:64px calc(var(--m)*-1) 0 auto}
+ .row{grid-template-columns:1fr;gap:18px}
+ footer{flex-direction:column;align-items:start}
+}
+@media (max-width:360px){
+ :root{--m:18px}
+ nav{gap:10px;font-size:15px}
+ .top .logo{font-size:22px;gap:7px}.top .logo svg{width:27px;height:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top">
+ <a class="logo" href="#main"><svg viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30 26 3v27zM26 3h14v27H26z"/></svg>なだら</a>
+ <nav aria-label="ページ内の案内"><a href="#tools"><span class="wide">無料の</span>道具</a><a href="#service"><span class="wide">サービスと</span>価格</a><a class="wide" href="#flow">進め方</a><a href="../soudan/">相談メモ</a></nav>
+</header>
+
+<main id="main">
+<h1><span class="a"><span class="l">「</span>あの人が休むと止まる<span class="r">」</span>を、</span><span class="b"><i><span class="l">「</span>だれかが</i><i>代われる<span class="r">」</span>に。</i></span></h1>
+<div class="step">
+ <div class="ramp"><svg viewBox="0 0 550 320" aria-hidden="true"><path fill="#EBB5A9" d="M0-1h550v321H0z"/><path fill="#E8EEEA" d="M0 320 550 0v321H0z"/><circle class="b1"/><circle class="b2"/></svg></div>
+ <div class="say green">
+  <p class="to"><i>会社やお店のチーム、</i><i>PTA、</i><i>町内会、</i><i>NPO、</i><i>サークルのために。</i></p>
+  <p>人に寄った仕事と、その理由を<i>見えるようにします。</i>減らす、分ける、渡す、<i>AIに任せるを</i>一緒に決め、<i>小さな道具を</i>ひとつ残して終わります。</p>
+  <p class="now"><i>ただいま受付準備中です。</i><br><i>無料の道具と相談メモは、</i><i>いまから使えます。</i></p>
+  <p class="go"><a class="btn" href="#tools">無料の道具を使う</a><a class="btn" href="../soudan/">相談メモを書く</a></p>
+  <p class="see"><a href="#service">サービスと価格を見る</a></p>
+ </div>
+</div>
+
+<section class="pale head" id="service" aria-labelledby="h-sv">
+ <h2 id="h-sv"><i>一緒に決めて、</i><i>形に残す。</i></h2>
+ <p class="lead2">サービスは4つ。1つだけで終えてもかまいません。<i>表示額が、支払いの総額です。</i></p>
+ <ul class="list">
+  <li><a href="#sv-shigoto"><span class="f">5〜15人の店、チーム、団体</span><b>名前のない仕事さがし</b><strong>33,000円</strong><span class="t">約3週間</span></a></li>
+  <li><a href="#sv-senbiki"><span class="f">AIを使い始めた<i>10〜50人の会社</i></span><b>AIに任せる線引き</b><strong>44,000円</strong><span class="t">約3週間</span></a></li>
+  <li><a href="#sv-dougu"><span class="f">上のどちらかを終えた方</span><b>小さな道具をひとつ</b><strong><i><small>AIなし</small>55,000円</i><i><small>AIあり</small>132,000円</i></strong><span class="t"><i>約1か月</i><i>約2か月</i></span></a></li>
+  <li><a href="#sv-hikitsugi"><span class="f">PTA、町内会、NPO、サークル</span><b>わけまで引き継ぎ帖</b><strong>30,000円</strong><span class="t">約1か月</span></a></li>
+ </ul>
+</section>
+
+<article class="sv pale" id="sv-shigoto">
+ <div class="tile pink"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#E8EEEA"><circle cx="0" cy="-50" r="36"/><circle cx="100" cy="-50" r="36"/><circle cx="200" cy="-50" r="36"/><circle cx="300" cy="-50" r="36"/><circle cx="400" cy="-50" r="36"/><circle cx="0" cy="50" r="36"/><circle cx="100" cy="50" r="36"/><circle cx="200" cy="50" r="50" fill="#14403A"/><circle cx="300" cy="50" r="36"/><circle cx="400" cy="50" r="36"/><circle cx="0" cy="150" r="36"/><circle cx="100" cy="150" r="36"/><circle cx="200" cy="150" r="36"/><circle cx="300" cy="150" r="36"/><circle cx="400" cy="150" r="36"/><circle cx="0" cy="250" r="50" fill="#14403A"/><circle cx="100" cy="250" r="36"/><circle cx="200" cy="250" r="36"/><circle cx="300" cy="250" r="36"/><circle cx="400" cy="250" r="36"/><circle cx="0" cy="350" r="36"/><circle cx="100" cy="350" r="36"/><circle cx="200" cy="350" r="36"/><circle cx="300" cy="350" r="50" fill="#14403A"/><circle cx="400" cy="350" r="36"/><circle cx="0" cy="450" r="36"/><circle cx="100" cy="450" r="36"/><circle cx="200" cy="450" r="36"/><circle cx="300" cy="450" r="36"/><circle cx="400" cy="450" r="36"/><circle cx="0" cy="550" r="36"/><circle cx="100" cy="550" r="36"/><circle cx="200" cy="550" r="36"/><circle cx="300" cy="550" r="36"/><circle cx="400" cy="550" r="36"/><circle cx="0" cy="650" r="36"/><circle cx="100" cy="650" r="36"/><circle cx="200" cy="650" r="36"/><circle cx="300" cy="650" r="36"/><circle cx="400" cy="650" r="36"/></g></svg></div>
+ <div>
+  <h3><i>名前のない</i><i>仕事さがし</i></h3>
+  <p class="for">5〜15人の店、チーム、団体に</p>
+  <div class="yen"><p><strong>33,000<small>円</small></strong>約3週間・オンライン90分</p></div>
+  <p>全員が1週間、仕事の名前、頻度、<i>かかる時間、</i>止まると困ることを、<i>人の名前なしで</i>書きます。一緒に整理し、<i>「続ける・交代制・</i><i>道具にする・やめる」を</i>決めます。</p>
+  <dl><div><dt>残るもの</dt><dd>仕事の一覧、<i>休むと止まる仕事の</i><i>上位3つ、</i>最初に変えるひとつの計画。</dd></div><div><dt>しないこと</dt><dd>人の点数や順位づけ、人事評価への利用。</dd></div></dl>
+  <p class="next"><a class="btn" href="../soudan/">相談メモを書く</a><a href="../tools/shigoto/">無料の道具「仕事さがし」を使う</a></p>
+ </div>
+</article>
+
+<article class="sv green" id="sv-senbiki">
+ <div class="tile pale"><svg viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path fill="#EBB5A9" d="M310 0h90v600H90z"/></svg></div>
+ <div>
+  <h3><i>AIに任せる</i><i>線引き</i></h3>
+  <p class="for">AIを使い始めた10〜50人の会社に</p>
+  <div class="yen"><p><strong>44,000<small>円</small></strong>約3週間・オンライン90分</p></div>
+  <p>仕事10個を「AIだけ・AIが下書きし人が決める・人だけ」に分けます。<i>働く人が</i><i>止めたい仕事と理由を、</i><i>無記名で先に書きます。</i><i>「今は作らない」も</i><i>立派な結論です。</i></p>
+  <dl><div><dt>残るもの</dt><dd>線引き表、AI利用の約束1枚、<i>次に試す</i>ひとつの提案。</dd></div><div><dt>しないこと</dt><dd>採用・評価・処分へのAI利用、<i>人員削減の計画、</i>法令適合の保証。</dd></div></dl>
+  <p class="next"><a class="btn" href="../soudan/">相談メモを書く</a><a href="../tools/senbiki/">無料の道具「AIの線引き」を使う</a></p>
+ </div>
+</article>
+
+<article class="sv pink two" id="sv-dougu">
+ <div class="tile green"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="disc" cx="40" cy="300" r="310" fill="#EBB5A9"/></svg></div>
+ <div>
+  <h3><i>小さな道具を</i><i>ひとつ</i></h3>
+  <p class="for"><i><a href="#sv-shigoto">名前のない仕事さがし</a>か、</i><i><a href="#sv-senbiki">AIに任せる線引き</a>を</i><i>終えた方に</i></p>
+  <div class="yen"><p>AIなし<strong>55,000<small>円</small></strong>約1か月</p><p>AIあり<strong>132,000<small>円</small></strong>約2か月</p></div>
+  <p>当番表、期限の通知、議事録からの<i>宿題一覧、</i>社内手順の検索など、<i>決めた仕事からひとつ。</i>依頼者のアカウントの中に作ります。</p>
+  <dl><div><dt>残るもの</dt><dd>道具と、その止め方、手作業への戻し方。納品後30日の見直しつき。</dd></div><div><dt>しないこと</dt><dd>社外への自動送信、<i>個人情報を扱うもの、</i>止まると業務が止まるもの、31日目以降の保守。</dd></div></dl>
+  <p class="next"><a class="btn" href="../soudan/">相談メモを書く</a></p>
+ </div>
+</article>
+
+<article class="sv green" id="sv-hikitsugi">
+ <div class="tile pale"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="half"><path fill="#14403A" d="M200 0v520a260 260 0 0 1 0-520z"/><path fill="#EBB5A9" d="M200 80v520a260 260 0 0 0 0-520z"/></g></svg></div>
+ <div>
+  <h3><i>わけまで</i><i>引き継ぎ帖</i></h3>
+  <p class="for">PTA、町内会、NPO、サークルに</p>
+  <div class="yen"><p><strong>30,000<small>円</small></strong>約1か月・オンライン90分</p></div>
+  <p>仕事5つまで。<i>やり方だけでなく</i><i>「なぜやっているか」を</i>書き残し、<i>後任が読んで</i><i>説明できるか試します。</i></p>
+  <dl><div><dt>残るもの</dt><dd>引き継ぎ帖、<i>年間カレンダー、</i><i>やめる候補の一覧、</i><i>残りを自分たちで</i><i>書けるひな型。</i></dd></div><div><dt>しないこと</dt><dd>名簿や家庭の事情の受け取り、もめごとの仲裁。</dd></div></dl>
+  <p class="next"><a class="btn" href="../soudan/">相談メモを書く</a><a href="../tools/hikitsugi/">無料の道具「わけまで引き継ぎ帖」を使う</a></p>
+ </div>
+</article>
+
+<section class="pink" id="tools" aria-labelledby="h-tools">
+ <h2 id="h-tools"><i>無料の道具は、</i><i>いま使えます。</i></h2>
+ <p class="lead2">道具はブラウザの中だけで動きます。入力した内容は、<i>こちらに送られません。</i></p>
+ <ul class="tools">
+  <li><a href="../tools/sakini/"><b>先に書く1枚</b><span>力を持つ側が、最初に開く紙</span></a></li>
+  <li><a href="../tools/shigoto/"><b>仕事さがし</b><span>名前のない仕事を、人名なしで集める</span></a></li>
+  <li><a href="../tools/senbiki/"><b>AIの線引き</b><span>任せる仕事と任せない仕事を分ける</span></a></li>
+  <li><a href="../tools/hikitsugi/"><b><i>わけまで</i><i>引き継ぎ帖</i></b><span>理由まで残す</span></a></li>
+  <li><a href="../tools/shitami/"><b><i>話し合いの</i><i>下見票</i></b><span>決める前に、迷いと条件を集める</span></a></li>
+  <li><a href="../tools/tenji/"><b><i>思想に触れる</i><i>展示</i></b><span>『なめらかな社会とその敵』を<i>元にした4つの試作</i></span></a></li>
+ </ul>
+</section>
+
+<section class="green ask" aria-labelledby="h-ask">
+ <div>
+  <p class="lead">最初に、この質問をします。</p>
+  <h2 id="h-ask"><i>残したい</i><br><i>段差は、</i><br><i>どれですか</i></h2>
+  <p>段差が、弱い立場の人を守っていることもあるからです。</p>
+ </div>
+ <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#EBB5A9" d="M0 0h190v420H0z"/><circle cx="256" cy="354" r="66" fill="#E8EEEA"/></svg>
+</section>
+
+<section class="pale idea" aria-labelledby="h-idea">
+ <h2 id="h-idea"><i>違いを</i><i>残したまま、</i><br><i>なだらかに</i><i>つなぐ。</i></h2>
+ <div>
+  <p>仕事・理由・決める力が一人に寄ると、<i>その人は</i>休めず、<i>ほかの人は</i><i>口を出せません。</i>だからといって、段差をなくして<i>平らにするのではありません。</i></p>
+  <p>鈴木健『なめらかな社会とその敵』に学び、日々の仕事から始めます。</p>
+ </div>
+</section>
+
+<section class="green vow" aria-labelledby="h-vow">
+ <h2 id="h-vow"><i>どの仕事でも、</i><i>守ること。</i></h2>
+ <ul>
+  <li><strong>力を持つ側が、先に書く。</strong>目的、変えられること、<i>まだ決まっていないこと。</i></li>
+  <li><strong>結果は、同じものを渡す。</strong>影響を受ける人にも、<i>同じ結果を届けます。</i></li>
+  <li><strong>人の記録は、作らない。</strong>点数、順位、<i>だれが言ったかを</i>残しません。</li>
+  <li><strong><span class="l">「</span>止めたい<span class="r">」</span>で、<i>いったん止める。</i></strong>影響を受ける人がそう言えば、<i>止めて話し合います。</i></li>
+ </ul>
+</section>
+
+<section class="pink flow" id="flow" aria-labelledby="h-flow">
+ <h2 id="h-flow"><i>相談から、</i><i>終わりまで。</i></h2>
+ <p class="lead2">平日夜か週末に、オンラインで。<i>原則1件ずつ進めます。</i><i>返信は2営業日以内。</i><i>緊急対応と訪問はしていません。</i></p>
+ <ol>
+  <li style="--h:5"><p>相談メモを書く</p></li>
+  <li style="--h:4"><p>合うかどうかを返事<span><i>合わなければ、</i><i>そう伝えます</i></span></p></li>
+  <li style="--h:3"><p>条件を書面で確認</p></li>
+  <li style="--h:2"><p>実施</p></li>
+  <li style="--h:1"><p>道具と紙を渡して終わる</p></li>
+ </ol>
+</section>
+
+<section class="pale rows">
+ <div class="row"><h2>支払い</h2><div>
+  <p class="big"><i>5万円以下は、着手前に全額。</i><br><i>5万円を超えるものは、</i><i>着手前に半額。</i></p>
+  <p>AIなど外部サービスの利用料は、依頼者が提供元へ直接払います。見込み額は、<i>始める前に</i>書面で示します。</p>
+  <p>適格請求書（インボイス）は、現在発行していません。</p></div></div>
+ <div class="row"><h2><i>扱わない</i><i>相談</i></h2><div>
+  <p class="big">ハラスメント、法令違反の通報、心身の危険、相続、税・法律・労務の判断。</p></div></div>
+ <div class="row"><h2>担い手</h2><div>
+  <p>バックオフィスの実務と、AIを使った業務自動化の支援を経験。<i>ゼロから手を動かして</i>作ることと、現場に無理なく残すことを大切にしています。</p></div></div>
+</section>
+</main>
+
+<section class="green end" aria-labelledby="h-end">
+ <h2 id="h-end"><i>まず、メモに</i><br><i>書いてみる。</i></h2>
+ <p class="now"><i>受付は準備中です。</i><i>相談メモは、いまから使えます。</i></p>
+ <p class="go"><a class="btn" href="../soudan/">相談メモを書く</a></p>
+ <svg viewBox="0 0 400 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#EBB5A9"/><circle cx="300" cy="100" r="100" fill="#E8EEEA"/></svg>
+</section>
+<footer class="pale">
+ <a class="logo" href="#main"><svg viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 30 26 3v27zM26 3h14v27H26z"/></svg>なだら</a>
+ <a href="../jouken/">取引条件と個人情報</a>
+</footer>
+</body>
+</html>

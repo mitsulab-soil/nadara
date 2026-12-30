@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わけまで引き継ぎ帖 | なだら</title>
+<meta name="description" content="やり方だけでなく、なぜやっているかまで残す引き継ぎの道具。PTA、町内会、NPO、サークルの仕事を、年間カレンダーつきでまとめます。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../sakini/parts.css">
+<style>
+.pair{display:grid;gap:0 24px}@media(min-width:600px){.pair{grid-template-columns:2fr 2fr 1fr}}
+#tasks{list-style:none;margin:20px 0;padding:0;border-top:1px solid var(--line)}#tasks>li{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:4px;padding:6px 0}
+.row .open{flex:1;background:none;border-radius:4px;padding:8px 4px;justify-content:flex-start;text-align:left;gap:12px;line-height:1.5}
+.row .open::before{content:"";flex:none;width:9px;height:9px;border:solid var(--key);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px}.row .open[aria-expanded=true]::before{transform:rotate(45deg)}
+.row .open b{display:block;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row .open small{display:block;font-weight:400}
+.row .mv{flex:none;width:44px;min-height:48px;padding:0;background:none;font-size:20px;color:var(--key)}
+.body{padding:0 0 28px}@media(min-width:700px){.body{padding-left:34px;max-width:760px}}
+fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;padding:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.picks label{position:relative;margin:0;font-weight:400;cursor:pointer}.picks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.picks span{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:52px;padding:6px 16px;border-radius:99px;background:var(--soft);line-height:1.4}
+.picks input:checked+span{background:var(--key);color:#fff;font-weight:700}.picks input:focus-visible+span{outline:3px solid var(--key);outline-offset:3px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:460px}.months span{min-width:0;padding:6px 2px}
+.cal th{width:4.5em;white-space:nowrap}.cal ul,.stop{margin:0;padding-left:1.2em}.cal td,.stop,.book{overflow-wrap:anywhere}
+.book .task{margin-top:1.6em;padding-top:.6em;border-top:2px solid var(--key)}.book h3{margin:0 0 .3em;font-size:1.2em}.book h4{margin:1.6em 0 0;font-size:1.15em}
+.book dl{margin:0}.book dl>div{display:grid;grid-template-columns:8.5em 1fr;gap:0 1em;margin-bottom:.3em}.book dt{font-weight:700;color:var(--key)}.book dd{margin:0;white-space:pre-wrap}.book .none{color:var(--sub);font-weight:400}.book .why{background:var(--soft);padding:.1em .5em;margin:0 -.5em;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media(max-width:599px){.book dl>div{grid-template-columns:1fr;margin-bottom:.6em}}
+/* .sheet は紙の形。高さを測るときと印刷で同じ指定を使う。格子は改ページで中身ごと送られるので、紙では使わない */
+.sheet{font-size:10.5pt;line-height:1.6}.sheet .t{font-size:18pt;font-weight:700;line-height:1.4;margin:0}.sheet .sub{margin:0}.sheet .task{margin-top:1.2em}.sheet h3,.sheet h4{break-after:avoid}
+.sheet dl>div{display:flow-root;margin-bottom:.2em}.sheet dt{float:left;width:8.5em}.sheet dd{margin-left:9em}.sheet .why{margin:0 0 0 8.5em}
+.sheet .keep{break-inside:avoid}.sheet .cal{margin:.4em 0}.sheet .cal th,.sheet .cal td{padding:.12em .6em .12em 0}
+.sheet .hand{margin-top:5mm}.sheet .hand>div{margin:0;padding:1.5mm 0;border-top:1px solid var(--line);min-height:var(--h,0)}
+.clip{position:absolute;width:0;height:0;overflow:hidden}.measure{position:absolute;left:0;top:0;width:178mm;visibility:hidden}
+.more{margin-top:20px}
+.lines{list-style:none;padding:0;margin:8px 0}.lines input:checked+span small{text-decoration:none}.lines small{display:block;line-height:1.5}.seen small{display:inline-block}@media(max-width:599px){.lines .check{line-height:1.5;padding:5px 0}}.lines .check{overflow-wrap:anywhere}.lines input:checked+span{text-decoration:line-through;color:var(--sub)}
+#book{display:none}
+@media print{#screen{display:none}#book{display:block}}
+</style>
+</head>
+<body>
+<header class="noprint"><div class="head"><a class="home" href="../../">なだら</a><nav aria-label="道具"><a href="#dougu">道具の一覧</a></nav></div></header>
+<main>
+<div id="screen">
+<p class="warn noprint" id="noapp" role="alert" hidden>この道具は<span class="nb">Webのページから</span>開いてください。ページから開いてもこの文が出るときは、もう一度読み込んでください。</p>
+<h1>わけまで<span class="nb">引き継ぎ帖</span></h1>
+<p class="lead"><span class="s"><span class="c">やり方だけでなく、</span><span class="c">なぜやっているかまで残します。</span></span><span class="s"><span class="c">わけが分かると、</span><span class="c">次の人は、</span><span class="c">変えることも、やめることも選べます。</span></span></p>
+<p id="privacy"><span class="s"><span class="c">書いた内容は、</span><span class="c">このブラウザの中だけに残り、</span><span class="c">こちらには送られません。</span></span><span class="s"><span class="c">文字の表示のため、</span><span class="c">Googleの書体を読み込みます。</span></span><span class="s"><span class="c">そのときも、</span><span class="c">書いた内容は送りません。</span></span></p>
+<div class="acts"><button type="button" id="sample">見本を見る</button></div>
+
+<section aria-labelledby="t-h">
+<h2 id="t-h">仕事をひとつずつ書く</h2>
+<div class="pair" id="meta">
+<div><label for="group">会の名前<span class="opt">なくてもよい</span></label><input type="text" id="group" autocomplete="off"></div>
+<div><label for="role">引き継ぐ役割</label><input type="text" id="role" autocomplete="off" placeholder="例: 行事係"></div>
+<div><label for="start">年度の始まり</label><select id="start"></select></div>
+</div>
+<p class="sub" id="sum"></p>
+<ol id="tasks"></ol>
+<div class="acts"><button type="button" class="go" id="add">仕事を足す</button><button type="button" id="undo" disabled>元に戻す</button></div>
+</section>
+
+<section aria-labelledby="c-h">
+<h2 id="c-h">年間カレンダー</h2>
+<p class="sub">仕事に付けた月から、自動で作ります。</p>
+<div id="cal"></div>
+</section>
+
+<section aria-labelledby="s-h">
+<h2 id="s-h">やめる候補</h2>
+<div id="stop"></div>
+</section>
+
+<section aria-labelledby="o-h">
+<h2 id="o-h">確かめて、渡す</h2>
+<p>印刷や書き出しの前に、読まれて困る行がないかを一緒に確かめます。</p>
+<div class="acts"><button type="button" class="go" id="print">確かめて印刷</button><button type="button" id="copy">確かめて文章をコピー</button><button type="button" id="csv">確かめて表（CSV）を保存</button></div>
+<p class="sub">文章は、見出しつきで共有文書に貼れます。CSVは表計算ソフトで開けます。</p>
+<div class="acts"><button type="button" id="blank">手書き用の白紙を印刷</button></div>
+<h3>控えと、片づけ</h3>
+<p class="sub" id="saved">書いた内容を、この端末に自動で保存します。</p>
+<div class="acts"><button type="button" id="save">控えを保存</button><button type="button" id="load">控えを読み込む</button><button type="button" class="danger" id="clear">すべて消す</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="控えのファイル">
+<p class="sub">ほかの人も使う端末では、終わったら「すべて消す」を押してください。控えのファイルには、書いた内容がすべて入ります。渡す相手に気をつけてください。</p>
+</section>
+</div>
+<article class="book sheet" id="book"></article>
+</main>
+<footer id="dougu">
+<h2 style="margin-top:0">道具の一覧</h2>
+<ul class="tools"><li><a href="../sakini/">先に書く1枚</a></li><li><a href="../shigoto/">仕事さがし</a></li><li><a href="../senbiki/">AIの線引き</a></li><li><a href="./" aria-current="page">わけまで引き継ぎ帖</a></li><li><a href="../shitami/">話し合いの下見票</a></li><li><a href="../tenji/">思想に触れる展示</a></li></ul>
+</footer>
+<div class="toast noprint" id="toast" role="status"></div>
+<noscript><p style="padding:20px">この道具を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script>
+// app.js が動かなかったときだけ、開き方を知らせる(ファイルを直接開くと module は読み込めない)
+addEventListener('load', function () { setTimeout(function () { if (!document.documentElement.dataset.ready) document.getElementById('noapp').hidden = false; }, location.protocol === 'file:' ? 0 : 4000); });
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

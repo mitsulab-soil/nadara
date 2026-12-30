@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なだら 「あの人が休むと止まる」を、「だれかが代われる」に。</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mitsulab-soil.github.io/nadara/">
+<meta name="description" content="人に寄った仕事と、その理由を見えるようにします。「減らす」「分ける」「渡す」「AIに任せる」のどれにするかを一緒に決め、小さな道具をひとつ残して終わります。受付準備中。無料の道具は、いまから使えます。">
+<meta name="theme-color" content="#38181a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="なだら">
+<meta property="og:title" content="「あの人が休むと止まる」を、「だれかが代われる」に。">
+<meta property="og:description" content="人に寄った仕事と、その理由を見えるようにします。会社やお店のチーム、PTA、町内会、NPO、サークルへ。">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--ground:#38181a;--hollow:#6e3f39;--light:#ffc768;--text:#fff4e6;--pad:max(clamp(24px,5vw,72px),calc((100vw - 1320px)/2));--gap:clamp(76px,9.6vw,128px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:24px;background:var(--ground);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--text);font:500 17px/2 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-feature-settings:"palt";letter-spacing:.03em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;line-break:strict;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.4em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+input[type=range]:focus-visible{outline:0}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--text);outline-offset:4px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--text);outline-offset:4px}
+:focus-visible{outline:3px solid var(--light);outline-offset:6px;border-radius:4px}
+h1,h2,h3{font-weight:700;line-height:1.5;letter-spacing:.02em}
+.nb{white-space:nowrap}.ib{display:inline-block}
+ul,ol{list-style:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--light);color:var(--ground);padding:8px 20px}
+.skip:focus{left:16px}
+
+/* 最初の画面 */
+.hero{position:relative;min-height:max(100svh,760px);max-height:1080px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;padding:0 var(--pad) 36px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+canvas.hold{cursor:grabbing}
+.hero>:not(canvas){position:relative;pointer-events:none}
+.hero a,.hero button,.hero input{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 30px;padding:22px 0 28px}
+.for{font-weight:700;order:1}
+.name{font-size:25px;font-weight:700;text-decoration:none;letter-spacing:.12em}
+nav{display:flex;gap:34px;font-size:16px;margin-left:auto;order:2}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline}
+h1{display:contents;font-size:clamp(27px,4.1vw,58px)}
+h1 span{position:relative;pointer-events:none;font-size:clamp(26px,4.1vw,58px);line-height:1.35;white-space:nowrap;text-indent:-.45em}
+h1 .to{grid-row:4;justify-self:end;text-indent:0}
+h1 br{display:none}
+.stage{grid-row:3;min-height:300px}
+.hint{position:absolute!important;left:0;top:0;line-height:1.7;font-weight:700;transition:opacity .9s;white-space:nowrap}
+.hint.gone{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.foot{grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:32px 72px;align-items:end;padding-top:26px}
+.about p{line-height:1.85}
+.now{color:var(--light);font-weight:700;margin-top:8px}
+.go{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:8px;font-weight:700}
+.go a{padding:4px 0}
+.play output{display:block;min-height:2em;line-height:2}
+.play label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--text)}
+input[type=range]::-moz-range-track{height:2px;background:var(--text)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:var(--light);border:0}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--light);border:0}
+.ends{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;line-height:1.6;font-size:16px}
+button{font:inherit;font-weight:700;color:var(--light);background:none;border:0;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px;cursor:pointer;padding:6px 0;letter-spacing:inherit}
+button:hover{text-decoration-thickness:3px}
+
+/* 読むところ */
+.wrap{padding:var(--gap) var(--pad)}
+h2{font-size:clamp(28px,3.4vw,44px)}
+.think{display:grid;grid-template-columns:1fr minmax(0,33em);gap:48px 80px}
+.next{grid-column:1/-1;font-size:clamp(20px,2.1vw,27px);font-weight:700;line-height:1.9;margin-bottom:clamp(28px,5vw,72px)}
+.think p+p{margin-top:1.4em}
+.ask{grid-column:1/-1;margin-top:clamp(40px,7vw,96px)!important;text-align:center;font-size:clamp(30px,5.6vw,76px);font-weight:700;line-height:1.5;color:var(--light);letter-spacing:.02em}
+.why{grid-column:1/-1;text-align:center;margin-top:-16px!important}
+
+.tools{background:var(--light);color:var(--ground)}
+.tools :focus-visible{outline-color:var(--ground)}
+.tools .wrap{padding-block:clamp(72px,8vw,108px)}
+.tools .lead{margin-top:14px}
+.tools ul{display:grid;grid-template-columns:1fr 1fr;gap:44px 80px;margin-top:64px}
+.tools a{display:block;text-decoration:none}
+.tools strong{display:block;font-size:clamp(25px,2.7vw,35px);line-height:1.6}
+.tools a>span{display:block;margin-top:10px}
+
+.quick{margin-top:clamp(36px,4vw,56px);display:grid;gap:clamp(10px,1.4vw,18px)}
+.quick a{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) auto;gap:0 40px;align-items:baseline;text-decoration:none;padding:12px 0}
+.quick strong span,.tools strong span{border-bottom:2px solid}
+.quick a:hover strong span,.tools a:hover strong span{border-bottom-width:5px}
+.quick strong{font-size:clamp(23px,2.3vw,30px);line-height:1.6;color:var(--light)}
+.quick .cost{display:grid;grid-template-columns:7.6em 5em 4em;align-items:baseline}
+.cost b{font-size:27px;letter-spacing:0;line-height:1.5;margin-right:.08em}
+.quick .then{margin-top:clamp(28px,3.4vw,48px)}
+.then>p{font-weight:700}
+.svc{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;grid-template-areas:"fig head price" "fig body price";grid-template-rows:auto 1fr;gap:0 clamp(40px,6vw,88px);margin-top:clamp(72px,7.6vw,104px)}
+.svc-head{grid-area:head}.svc-main{grid-area:body}.svc-price{grid-area:price}
+.fig{grid-area:fig;width:100%;display:block}
+.svc h3{font-size:clamp(25px,2.6vw,34px)}
+.who{color:var(--light);font-weight:700;margin:4px 0 18px}
+dl{margin-top:26px;display:grid;gap:18px}
+dl>div{display:grid;grid-template-columns:6em 1fr}
+dt{font-weight:700}
+.svc-price{padding-top:6px;line-height:1.8}
+.svc-price>div+div{margin-top:24px}
+.yen{line-height:1.4;white-space:nowrap}
+.yen b{font-size:36px;letter-spacing:0;margin-right:.08em}
+.yen span{display:block}
+p+.yen{margin-top:24px}
+.note{margin-top:12px}
+
+.vow{--d:min(364px,calc((100vw - 2*var(--pad))/3.63));--hr:calc(var(--d)*.085)}
+.chain{position:relative;margin-top:calc(var(--d)*.17 + 52px)}
+.chain canvas{cursor:auto;pointer-events:none}
+.vow ul{display:flex;height:calc(var(--d)*1.54)}
+.vow li{flex:none;position:relative;width:var(--d);height:var(--d);margin-right:calc(var(--d)*-.124);border-radius:50%;background:var(--hollow);display:grid;place-content:center;text-align:center;font-size:calc(var(--d)*.0615);font-weight:700;line-height:1.75;letter-spacing:.01em}
+.vow li:nth-child(even){margin-top:calc(var(--d)*.538)}
+.vow li::before{content:"";position:absolute;width:calc(var(--hr)*2);height:calc(var(--hr)*2);border-radius:50%;background:var(--hollow);left:calc(50% - var(--hr));top:calc(var(--hr)*-2 - 7px)}
+.vow li>span{white-space:nowrap}
+.wrap+.wrap,.tight{padding-top:0}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin:60px 0 36px}
+.steps{counter-reset:n}.steps li{line-height:1.75;padding-top:60px;position:relative;counter-increment:n}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--light);color:var(--ground);font-size:21px;font-weight:700;line-height:42px;text-align:center;letter-spacing:0}
+.terms{background:var(--hollow)}.terms .wrap{padding-block:clamp(72px,8vw,108px)}
+.pairs{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr);gap:64px clamp(40px,5vw,72px)}
+.pay p:first-of-type{font-size:clamp(20px,1.9vw,24px);font-weight:700;line-height:1.8}
+.pairs .pay p+p{margin-top:1.2em}
+.pairs h2{font-size:clamp(24px,2.3vw,30px);margin-bottom:16px}
+.pairs p+p{margin-top:.8em}
+.last{text-align:center;padding-bottom:88px}
+.last .big{display:inline-block;font-size:clamp(34px,6vw,80px);font-weight:700;line-height:1.4;color:var(--light);text-decoration:none;border-bottom:3px solid}
+.last .big:hover{border-bottom-width:7px}
+.last h2{margin:12px 0 28px}
+.last .ready{font-size:clamp(18px,1.7vw,22px);font-weight:700}
+.also{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;margin:14px auto 0;max-width:30em}
+.also a{display:inline-block;padding:4px 0}
+.last .free{margin-top:56px;font-weight:700}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;padding:0 var(--pad) 40px}
+footer b{letter-spacing:.12em}
+
+.cm{display:none}
+@media(max-width:1100px){
+.cm{display:inline}
+.foot{grid-template-columns:1.1fr 1fr;gap:32px 48px}.pairs{grid-template-columns:1fr 1fr}.pay{grid-column:1/-1}
+.for{order:3;width:100%}
+.svc{grid-template-columns:minmax(0,1fr) 104px;grid-template-areas:"head fig" "price price" "body body";grid-template-rows:auto;gap:0 24px}
+.svc-price{padding:0;margin-bottom:20px}.svc-price>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}.svc-price br{display:none}.svc-price .yen span{display:inline-block;margin-right:14px}.svc-price>div+div{margin-top:4px}
+.quick a{grid-template-columns:minmax(0,1fr) auto}.quick .who2{grid-column:1/-1}.quick .cost{grid-row:2;grid-column:2}
+.steps{grid-template-columns:1fr;gap:18px}.steps li{padding:5px 0 5px 60px;min-height:42px}
+.vow{--d:320px}
+.vow ul{display:block;height:auto;width:560px;margin:0 auto}
+.vow li{margin:0}.vow li:nth-child(even){margin:0 0 0 auto}.vow li:nth-child(n+2){margin-top:calc(var(--d)*-.32)}
+}
+@media(min-width:761px) and (max-width:1100px){
+h1 span{font-size:min(5.4vw,48px)}
+.foot{grid-template-columns:minmax(0,1fr);gap:20px}.play{order:-1}
+}
+@media(max-width:679px){
+.vow{--d:228px;--hr:16px}.vow ul{width:min(100%,360px)}
+.vow li{font-size:16px;line-height:1.62;letter-spacing:0}.vow li:nth-child(n+2){margin-top:-21px}
+.vow li::before{top:calc(var(--hr)*-2 - 5px)}.chain{margin-top:72px}
+}
+@media(max-width:389px){.vow li:nth-child(n+2){margin-top:12px}}
+@media(max-width:760px){
+body{line-height:1.95}
+.hero{padding-bottom:16px;max-height:none;min-height:max(100svh,800px)}
+header{padding:12px 0 14px;gap:0 12px}.name{font-size:22px}nav{gap:clamp(10px,3.6vw,16px);font-size:14.5px;letter-spacing:0}
+.for{font-size:clamp(14px,3.6vw,16px);letter-spacing:-.02em;line-height:1.7}
+h1 br{display:inline}h1 span{font-size:clamp(21px,7.1vw,38px);line-height:1.32}
+.foot{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:16px}.play{order:-1}.play output{font-size:16px;line-height:1.7;min-height:1.7em}
+.stage{min-height:326px}.hint{font-size:clamp(14.5px,4.1vw,16px)}.hint.gone{transition:opacity .25s,visibility 0s .25s}.about p{line-height:1.7;font-size:16px}.now{margin-top:6px}.go{margin-top:2px;gap:0 22px}.go a:nth-child(2){order:1}
+input[type=range]{height:40px}
+.think{grid-template-columns:minmax(0,1fr);gap:28px}.why{text-align:left;margin-top:0!important}
+.tools ul,.pairs{grid-template-columns:minmax(0,1fr)}.tools ul{gap:32px;margin-top:44px}.pairs{gap:56px}
+.quick{gap:22px}.quick a{grid-template-columns:minmax(0,1fr);padding:6px 0}.quick .cost{grid-row:auto;grid-column:auto;grid-template-columns:7em 5em 4em;margin-top:4px}
+.svc{grid-template-columns:minmax(0,1fr) 76px;gap:0 16px}.who{margin-bottom:12px}.yen b{font-size:32px}
+dl>div{grid-template-columns:1fr}
+}
+@media(max-width:374px){.play output{min-height:3.4em}.ends{font-size:14px;letter-spacing:0}nav a:last-child{display:none}.quick .cost{font-size:16px;grid-template-columns:6.8em 4.6em 4em}.cost b{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<div class="hero" id="top">
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+<a class="name" href="#top">なだら</a>
+<p class="for">会社や<wbr>お店のチーム、<wbr>PTA、<wbr>町内会、<wbr>NPO、<wbr>サークルへ</p>
+<nav aria-label="ページ内"><a href="#tools">無料の道具</a><a href="#services">頼めること</a><a href="#flow">進め方</a></nav>
+</header>
+<h1><span class="from" id="ha">「あの人が<br>休むと止まる」を、</span><span class="to" id="hb">「だれかが代われる」に。</span></h1>
+<div class="stage" id="stage"></div>
+<p class="hint" id="hint">光の粒は、仕事です。<br>つまんで、隣の人へ。</p>
+<div class="foot">
+<div class="about">
+<p>人に寄った仕事と、<wbr>その理由を<wbr>見えるようにします。</p>
+<p class="now">ただいま<wbr>受付準備中です。<wbr>無料の道具と<wbr>相談メモは、<wbr>いまから使えます。</p>
+<p class="go"><a href="#tools">無料の道具を見る</a><a href="#services">頼めることと料金<span class="ib">（30,000円から）</span></a><a href="../soudan/">相談メモを書く</a></p>
+</div>
+<div class="play">
+<output id="say" for="r">仕事が、ひとりに<wbr>寄っています。</output>
+<label for="r">仕事の分け合い方。左右の矢印キーで動きます</label>
+<input id="r" type="range" min="0" max="100" value="0" step="1" aria-valuetext="ひとりに寄っている">
+<div class="ends"><span>ひとりに寄る</span><button id="rest" type="button" aria-pressed="false">この人が休むと？</button><span>分け合う</span></div>
+</div>
+</div>
+</div>
+
+<main id="main">
+<section class="wrap think" aria-labelledby="h-think">
+<p class="next">見えた仕事を<wbr><span class="nb">「減らす」</span><wbr><span class="nb">「分ける」</span><wbr><span class="nb">「渡す」</span><wbr><span class="nb">「AIに任せる」の</span><wbr>どれにするか、<wbr>一緒に決めます。<br>小さな道具を<wbr>ひとつ残して、<wbr>終わります。</p>
+<h2 id="h-think">平らにせず、<br>なだらかに<wbr>つなぐ。</h2>
+<div>
+<p>仕事と、理由と、<wbr>決める力が<wbr>一人に寄ると、<wbr>その人は休めず、<wbr>ほかの人は<wbr>口を出せません。<wbr></p>
+<p>段差をなくして<wbr>平らにするのではなく、<wbr>違いを残したまま、<wbr>なだらかにつなぎます。<wbr><span class="ib">鈴木健『なめらかな<wbr>社会とその敵』に</span><wbr>学び、<wbr>日々の仕事から<wbr>始めます。</p>
+</div>
+<p class="ask">残したい段差は、<wbr>どれですか。</p>
+<p class="why">最初に、こう聞きます。<wbr>段差が、<wbr>弱い立場の人を<wbr>守っていることも<wbr>あるからです。</p>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="h-tools">
+<div class="wrap">
+<h2 id="h-tools">いま使える、<wbr>無料の道具</h2>
+<p class="lead">ブラウザの中だけで<wbr>動きます。<wbr>入力した内容は、<wbr>こちらに送られません。</p>
+<ul><li><a href="../tools/sakini/"><strong><span>先に書く1枚</span></strong><span>力を持つ側が、<wbr>最初に開く紙</span></a></li><li><a href="../tools/shigoto/"><strong><span>仕事さがし</span></strong><span>名前のない仕事を、<wbr>人名なしで集める</span></a></li><li><a href="../tools/senbiki/"><strong><span>AIの線引き</span></strong><span>任せる仕事と<wbr>任せない仕事を<wbr>分ける</span></a></li><li><a href="../tools/hikitsugi/"><strong><span>わけまで引き継ぎ帖</span></strong><span>理由まで残す</span></a></li><li><a href="../tools/shitami/"><strong><span>話し合いの下見票</span></strong><span>決める前に、<wbr>迷いと条件を集める</span></a></li><li><a href="../tools/tenji/"><strong><span>思想に触れる展示</span></strong><span>『なめらかな社会と<wbr>その敵』を<wbr>元にした<wbr>4つの試作</span></a></li></ul>
+</div>
+</section>
+
+<section class="wrap" id="services" aria-labelledby="h-svc">
+<h2 id="h-svc">頼めることと料金</h2>
+<p class="note">表示額が、<wbr>支払総額です。<wbr>1つだけで<wbr>終えても<wbr>かまいません。</p>
+<ul class="quick" aria-label="早見">
+<li><a href="#s4"><span class="who2 t">PTA、町内会、<wbr>NPO、サークル</span> <strong class="t"><span>わけまで引き継ぎ帖</span></strong> <span class="cost t"><span><b>30,000</b>円</span> <span>約1か月</span> <span></span> </span></a></li>
+<li><a href="#s1"><span class="who2 t">5〜15人の<wbr>店、チーム、団体</span> <strong class="t"><span>名前のない仕事さがし</span></strong> <span class="cost t"><span><b>33,000</b>円</span> <span>約3週間</span> <span></span> </span></a></li>
+<li><a href="#s2"><span class="who2 t">AIを使い始めた<wbr><span class="nb">10〜50人の</span>会社</span> <strong class="t"><span>AIに任せる線引き</span></strong> <span class="cost t"><span><b>44,000</b>円</span> <span>約3週間</span> <span></span> </span></a></li>
+<li class="then"><p>1つ目のあとに<wbr>頼めるもの</p><a href="#s3"><span class="who2 t"><span class="ib">「仕事さがし」か</span><wbr><span class="ib">「線引き」を</span><wbr>終えた方</span> <strong class="t"><span>小さな道具をひとつ</span></strong> <span class="cost t"><span><b>55,000</b>円</span> <span>約1か月</span> <span>AIなし</span> <span><b>132,000</b>円</span> <span>約2か月</span> <span>AIあり</span> </span></a></li>
+</ul>
+<article class="svc" id="s4" aria-labelledby="s4h">
+<div class="svc-head"><h3 id="s4h">わけまで<wbr>引き継ぎ帖</h3><p class="who">PTA、町内会、<wbr>NPO、サークルへ</p></div>
+<div class="svc-price"><div><p class="yen"><b>30,000</b>円</p><p>約1か月<span class="cm">、</span><br>オンライン90分</p></div></div>
+<div class="svc-main"><p>仕事は<wbr>5つまで。<wbr>やり方だけでなく、<wbr>「なぜやっているか」を<wbr>書き残します。<wbr>後任の方が読んで<wbr>説明できるかも、<wbr>試します。</p>
+<dl><div><dt>残るもの</dt><dd>引き継ぎ帖、<wbr>年間カレンダー、<wbr>やめる候補の一覧、<wbr>残りを自分たちで<wbr>書けるひな型。</dd></div><div><dt>しないこと</dt><dd>名簿や<wbr>家庭の事情の<wbr>受け取り、<wbr>もめごとの仲裁。</dd></div></dl></div>
+<svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="58" cy="122" r="50" fill="#6e3f39"/><circle cx="150" cy="64" r="42" fill="#6e3f39"/><circle cx="40" cy="128" r="7" fill="#ffc768"/><circle cx="68" cy="116" r="7" fill="#ffc768"/><circle cx="100" cy="94" r="7" fill="#ffc768"/><circle cx="134" cy="74" r="7" fill="#ffc768"/><circle cx="160" cy="56" r="7" fill="#ffc768"/></svg>
+</article>
+<article class="svc" id="s1" aria-labelledby="s1h">
+<div class="svc-head"><h3 id="s1h">名前のない<wbr>仕事さがし</h3><p class="who">5〜15人の<wbr>店、チーム、団体へ</p></div>
+<div class="svc-price"><div><p class="yen"><b>33,000</b>円</p><p>約3週間<span class="cm">、</span><br>オンライン90分</p></div></div>
+<div class="svc-main"><p>全員が1週間、<wbr>仕事の名前、頻度、<wbr>かかる時間、<wbr>止まると<wbr>困ることを、<wbr>人の名前なしで<wbr>書きます。<wbr>それを<wbr>一緒に整理し、<wbr>「続ける」<wbr>「交代制」<wbr>「道具にする」<wbr><span class="nb">「やめる」を</span><wbr>決めます。</p>
+<dl><div><dt>残るもの</dt><dd>仕事の一覧、<wbr>休むと止まる仕事の<wbr>上位3つ、<wbr>最初に変える<wbr>ひとつの計画。</dd></div><div><dt>しないこと</dt><dd>人の点数や<wbr>順位づけ、<wbr>人事評価への利用。</dd></div></dl></div>
+<svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="28" cy="60" r="5" fill="#c99872"/><circle cx="60" cy="28" r="5" fill="#c99872"/><circle cx="104" cy="22" r="5" fill="#c99872"/><circle cx="150" cy="34" r="5" fill="#c99872"/><circle cx="178" cy="72" r="5" fill="#c99872"/><circle cx="48" cy="98" r="5" fill="#c99872"/><circle cx="92" cy="64" r="15" fill="#ffc768"/><circle cx="134" cy="78" r="5" fill="#c99872"/><circle cx="22" cy="136" r="5" fill="#c99872"/><circle cx="74" cy="138" r="15" fill="#ffc768"/><circle cx="116" cy="120" r="5" fill="#c99872"/><circle cx="160" cy="116" r="15" fill="#ffc768"/><circle cx="182" cy="150" r="5" fill="#c99872"/><circle cx="52" cy="176" r="5" fill="#c99872"/><circle cx="100" cy="170" r="5" fill="#c99872"/><circle cx="144" cy="164" r="5" fill="#c99872"/></svg>
+</article>
+<article class="svc" id="s2" aria-labelledby="s2h">
+<div class="svc-head"><h3 id="s2h">AIに任せる<wbr>線引き</h3><p class="who">AIを使い始めた<wbr><span class="nb">10〜50人の</span>会社へ</p></div>
+<div class="svc-price"><div><p class="yen"><b>44,000</b>円</p><p>約3週間<span class="cm">、</span><br>オンライン90分</p></div></div>
+<div class="svc-main"><p>仕事10個を、<wbr>「AIだけ」<wbr>「AIが下書きし、<wbr>人が決める」<wbr>「人だけ」に<wbr>分けます。<wbr>働く人が<wbr>止めたい仕事と<wbr>その理由は、<wbr>先に無記名で<wbr>書いてもらいます。<wbr><span class="nb">「今は作らない」も、</span><wbr>立派な結論です。</p>
+<dl><div><dt>残るもの</dt><dd>線引き表、<wbr>AI利用の約束1枚、<wbr>次に試す<wbr>ひとつの提案。</dd></div><div><dt>しないこと</dt><dd>採用・評価・処分への<wbr>AI利用、<wbr>人員削減の計画、<wbr>法令適合の保証。</dd></div></dl></div>
+<svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="54" cy="54" r="40" fill="#6e3f39"/><circle cx="63.2" cy="54.0" r="5.2" fill="#ffc768"/><circle cx="42.3" cy="64.8" r="6.5" fill="#ffc768"/><circle cx="55.8" cy="33.5" r="7.8" fill="#ffc768"/><circle cx="142" cy="78" r="44" fill="#6e3f39"/><circle cx="151.2" cy="78.0" r="5.2" fill="#ffc768"/><circle cx="130.3" cy="88.8" r="6.5" fill="#ffc768"/><circle cx="143.8" cy="57.5" r="7.8" fill="#ffc768"/><circle cx="156.8" cy="97.3" r="5.9" fill="#ffc768"/><circle cx="114.8" cy="73.2" r="7.2" fill="#ffc768"/><circle cx="78" cy="150" r="36" fill="#6e3f39"/><circle cx="87.2" cy="150.0" r="5.2" fill="#ffc768"/><circle cx="66.3" cy="160.8" r="6.5" fill="#ffc768"/></svg>
+</article>
+<article class="svc" id="s3" aria-labelledby="s3h">
+<div class="svc-head"><h3 id="s3h">小さな道具を<wbr>ひとつ</h3><p class="who">「仕事さがし」か<wbr>「線引き」を<wbr>終えた方へ</p></div>
+<div class="svc-price"><div><p class="yen"><span>AIなし</span><b>55,000</b>円</p><p>約1か月</p></div><div><p class="yen"><span>AIあり</span><b>132,000</b>円</p><p>約2か月</p></div></div>
+<div class="svc-main"><p>当番表、<wbr>期限の通知、<wbr>議事録からの<wbr>宿題一覧、<wbr>社内手順の<wbr>検索など、<wbr>決めた仕事から<wbr>ひとつ作ります。<wbr>依頼者の<wbr>アカウントの中に作り、<wbr>止め方と、<wbr>手作業への<wbr>戻し方まで<wbr>渡します。<wbr>納品後30日の<wbr>見直しつきです。</p>
+<dl><div><dt>しないこと</dt><dd>社外への自動送信、<wbr>個人情報を扱うもの、<wbr>止まると<wbr>業務が止まるもの、<wbr>31日目以降の保守。</dd></div></dl></div>
+<svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="182.0" cy="100.0" r="5" fill="#c99872"/><circle cx="166.3" cy="148.2" r="5" fill="#c99872"/><circle cx="125.3" cy="178.0" r="5" fill="#c99872"/><circle cx="74.7" cy="178.0" r="5" fill="#c99872"/><circle cx="33.7" cy="148.2" r="5" fill="#c99872"/><circle cx="18.0" cy="100.0" r="5" fill="#c99872"/><circle cx="33.7" cy="51.8" r="5" fill="#c99872"/><circle cx="74.7" cy="22.0" r="5" fill="#c99872"/><circle cx="125.3" cy="22.0" r="5" fill="#c99872"/><circle cx="166.3" cy="51.8" r="5" fill="#c99872"/><circle cx="100" cy="100" r="42" fill="#ffc768"/></svg>
+</article>
+</section>
+
+<section class="wrap vow" aria-labelledby="h-vow">
+<h2 id="h-vow">どの仕事でも<wbr>守る約束</h2>
+<div class="chain"><ul>
+<li><span>力を持つ側が、先に書く。<br>目的、変えられること、<br>まだ決まっていないこと。</span></li>
+<li><span>結果は、<br>影響を受ける人にも<br>同じものを渡す。</span></li>
+<li><span>人の点数、順位、<br>だれが言ったかの記録は<br>作らない。</span></li>
+<li><span>影響を受ける人が<br>「止めたい」と言えば、<br>いったん止めて話し合う。</span></li>
+</ul><canvas id="v" aria-hidden="true"></canvas></div>
+</section>
+
+<section class="wrap" id="flow" aria-labelledby="h-flow">
+<h2 id="h-flow">進め方</h2>
+<ol class="steps">
+<li><a href="../soudan/">相談メモ</a>を<wbr>書いて<wbr>いただきます。</li>
+<li>合うかどうかを<wbr>お返事します。<wbr>合わなければ、<wbr>そう伝えます。</li>
+<li>条件を<wbr>書面で<wbr>確認します。</li>
+<li>一緒に<wbr>進めます。</li>
+<li>道具と紙を<wbr>渡して、<wbr>終わります。</li>
+</ol>
+<p>平日の夜か週末に、<wbr>オンラインで行います。<wbr>お受けするのは<wbr>原則1件ずつ、<wbr>返信は<wbr>2営業日以内です。<wbr>緊急対応と訪問は<wbr>していません。</p>
+</section>
+
+<div class="terms"><div class="wrap pairs">
+<section class="pay" aria-labelledby="h-pay"><h2 id="h-pay">支払い</h2>
+<p>5万円以下は<wbr>着手前に全額、<wbr>5万円を超えるものは<wbr>着手前に半額です。</p>
+<p>AIなど<wbr>外部サービスの<wbr>利用料は、<wbr>依頼者から<wbr>提供元へ<wbr>直接<wbr>お支払いください。<wbr>見込み額は、<wbr>始める前に<wbr>書面で示します。</p>
+<p>適格請求書<wbr>（インボイス）は、<wbr>現在発行していません。</p></section>
+<section aria-labelledby="h-not"><h2 id="h-not">扱わない相談</h2>
+<p>ハラスメント、<wbr>法令違反の通報、<wbr>心身の危険、<wbr>相続、<wbr><span class="nb">税・法律・労務の</span>判断は、<wbr>扱っていません。</p></section>
+<section aria-labelledby="h-who"><h2 id="h-who">担い手</h2>
+<p>バックオフィスの<wbr>実務と、<wbr>AIを使った<wbr>業務自動化の支援を<wbr>経験。<wbr>ゼロから手を動かして<wbr>作ることと、<wbr>現場に無理なく<wbr>残すことを<wbr>大切にしています。</p></section>
+</div></div>
+
+<section class="wrap last" aria-labelledby="h-last">
+<p class="ready">ただいま<wbr>受付準備中です。<wbr>相談メモは、<wbr>いまから使えます。</p>
+<h2 id="h-last"><a class="big" href="../soudan/">相談メモを書く</a></h2>
+<p>書いた内容は、<wbr>こちらに自動では<wbr>送られません。<wbr>コピーか<wbr>保存をして、<wbr>お手元に残せます。</p>
+<p class="free">無料の道具</p>
+<p class="also"><a href="../tools/sakini/">先に書く1枚</a><a href="../tools/shigoto/">仕事さがし</a><a href="../tools/senbiki/">AIの線引き</a><a href="../tools/hikitsugi/">わけまで引き継ぎ帖</a><a href="../tools/shitami/">話し合いの下見票</a><a href="../tools/tenji/">思想に触れる展示</a></p>
+</section>
+</main>
+<footer><b>なだら</b><a href="../jouken/">取引条件と個人情報</a></footer>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $('c'), g = cv.getContext('2d'), stage = $('stage'), range = $('r'), say = $('say'), restBtn = $('rest'), ha = $('ha'), hb = $('hb'), hint = $('hint');
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+// 分け合ったときの量。みな同じにはしない(違いを残す)
+const QUOTA = [26, 13, 20, 9, 22], N = 90, MOVE = N - QUOTA[0];
+const WIDE = [[.16, .54], [.415, .36], [.585, .62], [.745, .27], [.905, .5]];
+// 狭い画面は、寄った状態と分け合った状態で立ち位置を変える
+const SLIM = [[.26, .47], [.67, .2], [.68, .56], [.93, .17], [.94, .5]], SLIM2 = [[.17, .52], [.5, .3], [.5, .86], [.87, .27], [.86, .75]];
+let W = 0, H = 0, S = 14, slim = false, seq = 0, resting = -1, held = null, raf = 0, last = 0, seen = true, glow = 0, box = null, touched = false, demo = [];
+const people = QUOTA.map(() => ({ x: 0, y: 0, gx: 0, gy: 0, bx: 0, by: 0, r: 0, nod: 0 }));
+const dots = Array.from({ length: N }, (_, i) => ({ home: 0, back: -1, seq: seq++, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, wait: 0, lit: 1, on: true, size: [.36, .43, .32, .48, .39, .28][i * 7 % 6], ph: i * 1.7 }));
+
+const count = () => { const c = [0, 0, 0, 0, 0]; dots.forEach(d => c[d.home]++); return c; };
+const share = (c = count()) => { let s = 0; for (let p = 1; p < 5; p++) s += Math.min(c[p], QUOTA[p]); return s / MOVE; };
+const best = (f, skip = -1) => { let b = -1, v = -1e9; for (let p = 0; p < 5; p++) if (p !== skip && f(p) > v) { v = f(p); b = p; } return b; };
+const outer = p => dots.filter(d => d.home === p).sort((a, b) => b.seq - a.seq)[0];
+const send = (d, p, wait) => { d.home = p; d.seq = seq++; d.wait = calm.matches ? 0 : wait; };
+
+function settle(t) { // 立ち位置。頭も含めて、人どうしが重ならないように離す
+  const gap = slim ? 9 : 16, hr = S * 1.45, w = box.r - box.l;
+  const parts = (q, i) => { const a = -Math.PI / 2 + (resting === i ? .75 : 0), l = q.goal + hr + S * .28; return [[q.gx, q.gy, q.goal], [q.gx + Math.cos(a) * l, q.gy + Math.sin(a) * l, hr]]; };
+  const keep = q => { q.gx = Math.max(box.l + q.goal, Math.min(box.r - q.goal, q.gx)); q.gy = Math.max(box.t + q.goal + S * 3.2, Math.min(box.b - q.goal, q.gy)); };
+  people.forEach((q, i) => { q.gx = slim ? box.l + w * (SLIM[i][0] + (SLIM2[i][0] - SLIM[i][0]) * t) : q.bx; q.gy = slim ? box.o + box.h * (SLIM[i][1] + (SLIM2[i][1] - SLIM[i][1]) * t) : q.by; keep(q); });
+  for (let n = 0, hit = true; n < 400 && hit; n++) {
+    hit = false;
+    for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) for (let u = 0; u < 4; u++) {
+      const p = people[i], q = people[j], a = parts(p, i)[u >> 1], b = parts(q, j)[u & 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, over = a[2] + b[2] + gap - l;
+      if (over < .1) continue; hit = true;
+      const m = q.goal / (p.goal + q.goal), k = over * .6 / l; p.gx -= dx * k * m; p.gy -= dy * k * m; q.gx += dx * k * (1 - m); q.gy += dy * k * (1 - m); keep(p); keep(q);
+    }
+  }
+}
+function aim() { // 行き先。ひまわりの種の並び
+  for (let p = 0; p < 5; p++) {
+    const mine = dots.filter(d => d.home === p && !(held && held.has(d))).sort((a, b) => a.seq - b.seq), q = people[p];
+    q.mine = mine; q.n = p;
+    q.goal = Math.max(S * 2.7, S * Math.sqrt(mine.length) + S);
+  }
+  const c = [0, 0, 0, 0, 0]; dots.forEach(d => c[d.back >= 0 ? d.back : d.home]++); settle(slim ? share(c) : 0);
+  for (const q of people) q.mine.forEach((d, i) => { const r = S * Math.sqrt(i + .5), a = i * 2.39996 + q.n; d.tx = q.gx + r * Math.cos(a); d.ty = q.gy + r * Math.sin(a); });
+  wake();
+}
+function touch() { // 触ったら案内を消し、見本の動きもやめる
+  if (touched) return; touched = true; hint.classList.add('gone'); undemo(0);
+}
+function undemo(gap) { demo.forEach((d, i) => { if (d.home === 1) send(d, 0, i * gap); if (!gap) d.slow = 0; }); if (demo.length) aim(); if (!gap) demo = []; }
+function showHow() { // 開いて一度だけ、三粒が隣へ渡って戻る
+  if (touched || calm.matches || !seen) return;
+  demo = dots.filter(d => d.home === 0).sort((a, b) => Math.hypot(a.x - people[1].x, a.y - people[1].y) - Math.hypot(b.x - people[1].x, b.y - people[1].y)).slice(0, 3);
+  demo.forEach((d, i) => { d.slow = 1; send(d, 1, i * .35); }); aim();
+  setTimeout(() => { if (!touched) undemo(.3); }, 3600);
+  setTimeout(() => { demo.forEach(d => d.slow = 0); demo = []; }, 8000);
+}
+function setShare(t) {
+  touch();
+  wakeUp();
+  const want = Math.round(t * MOVE); let guard = 200, k = 0;
+  while (guard--) {
+    const now = Math.round(share() * MOVE); if (now === want) break;
+    const c = count(); let from, to;
+    if (now < want) { from = best(p => c[p] - QUOTA[p]); to = best(p => QUOTA[p] - c[p]); }
+    else { from = best(p => c[p] / QUOTA[p], 0); to = 0; }
+    const d = outer(from); if (!d) break; send(d, to, k++ * .022);
+  }
+  tell(); aim();
+}
+function wakeUp() { // 休みから戻る
+  if (resting < 0) return; let k = 0;
+  dots.forEach(d => { d.on = true; if (d.back >= 0) { send(d, d.back, k++ * .02); d.back = -1; } });
+  resting = -1;
+}
+function rest(p) {
+  touch();
+  if (resting === p) { wakeUp(); tell(); aim(); return; }
+  wakeUp();
+  const t = share(), mine = dots.filter(d => d.home === p).sort((a, b) => b.seq - a.seq), can = Math.round(mine.length * t);
+  resting = p;
+  mine.forEach((d, i) => { if (i < can) { const c = count(); const to = best(q => -c[q] / QUOTA[q], p); d.back = p; send(d, to, i * .035); } else d.on = false; });
+  say.innerHTML = !mine.length ? 'この人は、休んでも<wbr>大丈夫です。' : can === 0 ? '休むと、<wbr>仕事が止まりました。' : can < mine.length ? '代われた仕事と、<wbr>止まった仕事があります。' : '休んでも、<wbr>ほかの人が代われました。';
+  sync(t); aim();
+}
+function tell() {
+  const t = share(), c = count(), top = best(p => c[p]);
+  say.innerHTML = c[top] > 74 ? '仕事が、ひとりに<wbr>寄っています。' : t < .97 ? '少しずつ、<wbr>分け合っています。' : '違いを残したまま、<wbr>なだらかに。';
+  sync(t);
+}
+function sync(t) {
+  range.value = Math.round(t * 100);
+  range.setAttribute('aria-valuetext', say.textContent);
+  restBtn.textContent = resting < 0 ? 'この人が休むと？' : '戻ってくると？';
+  restBtn.setAttribute('aria-pressed', resting >= 0);
+}
+const mix = k => `rgb(255,${Math.round(244 - 45 * k)},${Math.round(230 - 126 * k)})`;
+
+function size() {
+  const b = cv.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), first = !W;
+  if (b.width === W && b.height === H && people[0].sx === s.top - b.top) return;
+  W = b.width; H = b.height; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+  slim = W <= 760; 
+  S = slim ? Math.min(9.4, s.width / 40, (s.height - 12) / 27) : Math.min(17, s.width / 80, (s.height - 40) / 24.6);
+  box = { l: s.left - b.left, r: s.right - b.left, o: s.top - b.top, h: s.height, t: s.top - b.top + (slim ? 8 : 26), b: s.bottom - b.top - (slim ? 12 : 10) };
+  people.forEach((p, i) => { p.bx = box.l + WIDE[i][0] * s.width; p.by = s.top - b.top + WIDE[i][1] * s.height; });
+  people[0].sx = s.top - b.top;
+  aim(); dots.forEach(d => { d.x = d.tx; d.y = d.ty; d.vx = d.vy = 0; }); people.forEach(p => { p.r = p.goal; p.x = p.gx; p.y = p.gy; });
+  const o = people[0], hw = hint.offsetWidth, hh = hint.offsetHeight;
+  const hx = slim ? box.r - hw : o.x + S * 10.5 + 26, hy = slim ? box.b - hh - 6 : box.b - hh - 6;
+  hint.style.transform = `translate(${hx}px,${hy}px)`;
+  draw(0);
+}
+function step(dt) {
+  let busy = false;
+  if (calm.matches) { dots.forEach(d => { d.x = d.tx; d.y = d.ty; d.lit = +d.on; }); people.forEach((p, i) => { p.r = p.goal; p.x = p.gx; p.y = p.gy; p.nod = +(resting === i); }); glow = share(); return false; }
+  for (const d of dots) {
+    if (d.wait > 0) { d.wait -= dt; busy = true; continue; }
+    const h = held && held.has(d), k = h ? 60 : d.slow ? 3.2 : 9 + d.size * 9, c = 2 * Math.sqrt(k) * (h ? .9 : 1);
+    d.vx += (k * (d.tx - d.x) - c * d.vx) * dt; d.vy += (k * (d.ty - d.y) - c * d.vy) * dt;
+    d.x += d.vx * dt; d.y += d.vy * dt; d.lit += ((d.on ? 1 : 0) - d.lit) * Math.min(1, dt * 2.2);
+  }
+  people.forEach((p, i) => { const e = Math.min(1, dt * 2.6); p.r += (p.goal - p.r) * e; p.x += (p.gx - p.x) * e; p.y += (p.gy - p.y) * e; p.nod += (+(resting === i) - p.nod) * Math.min(1, dt * 2.4); });
+  glow += (share() - glow) * Math.min(1, dt * 2.6);
+  return true;
+}
+function draw(time) {
+  g.clearRect(0, 0, W, H);
+  people.forEach((p, i) => { // 人。抱えた分だけ、からだがふくらむ
+    const hr = S * 1.45, a = -Math.PI / 2 + p.nod * .75, dist = p.r + hr + S * .28;
+    g.fillStyle = '#6e3f39';
+    g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+    g.beginPath(); g.arc(p.x + Math.cos(a) * dist, p.y + Math.sin(a) * dist, hr, 0, 7); g.fill();
+  });
+  for (const d of dots) {
+    const l = d.lit, breath = calm.matches ? 1 : 1 + .07 * l * Math.sin(time / 1500 + d.ph);
+    g.fillStyle = `rgb(${Math.round(66 + 189 * l)},${Math.round(32 + 167 * l)},${Math.round(32 + 72 * l)})`;
+    g.beginPath(); g.arc(d.x, d.y, S * d.size * breath * (held && held.has(d) ? 1.2 : 1), 0, 7); g.fill();
+  }
+  ha.style.color = mix(1 - glow); hb.style.color = mix(glow);
+}
+function frame(now) {
+  raf = 0; const dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
+  const go = step(dt); draw(now); if (go && seen) wake();
+}
+function wake() { if (!raf && W) raf = requestAnimationFrame(frame); }
+
+// 指とマウス
+const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const near = (x, y) => best(p => people[p].r - Math.hypot(people[p].x - x, people[p].y - y));
+const hit = (x, y) => { const p = near(x, y); return Math.hypot(people[p].x - x, people[p].y - y) < people[p].r + S * 1.5 ? p : -1; };
+let start = null;
+function carry(x, y) { let i = 0; held.forEach(d => { const r = S * .95 * Math.sqrt(i + .3), a = i++ * 2.39996; d.tx = x + r * Math.cos(a); d.ty = y + r * Math.sin(a); }); wake(); }
+cv.addEventListener('touchstart', e => { const [x, y] = at(e.touches[0]); if (e.touches.length === 1 && hit(x, y) >= 0 && count()[hit(x, y)]) e.preventDefault(); }, { passive: false });
+cv.addEventListener('pointerdown', e => { if (e.button || start) return; const [x, y] = at(e), p = hit(x, y); if (p < 0) return; start = { x, y, p, id: e.pointerId }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!start || e.pointerId !== start.id) return; const [x, y] = at(e);
+  if (!held) {
+    if (Math.hypot(x - start.x, y - start.y) < 7) return;
+    touch(); wakeUp(); held = new Set(dots.filter(d => d.home === start.p).sort((a, b) => Math.hypot(a.x - start.x, a.y - start.y) - Math.hypot(b.x - start.x, b.y - start.y)).slice(0, 16));
+    cv.classList.add('hold'); tell(); aim();
+  }
+  carry(x, y);
+});
+const drop = e => {
+  if (!start || e.pointerId !== start.id) return; const [x, y] = at(e), p = start.p, moved = held; start = null; held = null; cv.classList.remove('hold');
+  if (moved) { const to = e.type === 'pointerup' ? near(x, y) : p; moved.forEach(d => send(d, to, 0)); tell(); aim(); }
+  else if (e.type === 'pointerup') rest(p);
+};
+cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+
+range.addEventListener('input', () => setShare(range.value / 100));
+range.addEventListener('keydown', e => { // 矢印ひと押しで、見て分かるだけ動く
+  const s = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key]; if (!s) return;
+  e.preventDefault(); e.stopPropagation(); key(s);
+});
+const key = s => setShare(Math.max(0, Math.min(1, (+range.value + s) / 100)));
+addEventListener('keydown', e => { if (seen && document.activeElement === document.body && !e.metaKey && !e.altKey && !e.ctrlKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); key(e.key === 'ArrowRight' ? 10 : -10); } });
+restBtn.addEventListener('click', () => { const c = count(); rest(resting >= 0 ? resting : best(p => c[p])); });
+
+new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(cv);
+new ResizeObserver(size).observe(stage); addEventListener('resize', size); calm.addEventListener('change', wake);
+document.fonts && document.fonts.ready.then(() => { W = 0; size(); }); size(); setTimeout(showHow, 1100);
+})();
+
+(() => { // 約束の段。四人の縁を、粒がゆっくり渡っていく
+const cv = document.getElementById('v'), g = cv.getContext('2d'), box = cv.parentNode, items = [...box.querySelectorAll('li')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+const N = 34, T = Math.PI * 2; let path = [], len = 0, W = 0, H = 0, D = 0, raf = 0, seen = false, off = 0, last = 0;
+function lay() {
+  const b = box.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); W = b.width; H = b.height; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+  const c = items.map(e => { const q = e.getBoundingClientRect(); return { x: q.left - b.left + q.width / 2, y: q.top - b.top + q.height / 2, r: q.width / 2 * (q.width < 300 ? .95 : .915) }; }); D = c[0].r * 2;
+  const to = (a, b) => Math.atan2(b.y - a.y, b.x - a.x), gap = .13; path = [];
+  // 行きは片側の縁、帰りは反対側の縁。ひとつの輪につなぐ
+  const arc = (o, a0, a1) => { while (a1 > a0) a1 -= T; for (let i = 0, n = 60; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; path.push([o.x + o.r * Math.cos(a), o.y + o.r * Math.sin(a)]); } };
+  for (let i = 0; i < 4; i++) { const next = c[i + 1], prev = c[i - 1]; if (!prev) arc(c[0], to(c[0], next) - gap, to(c[0], next) + gap - T); else if (next) arc(c[i], to(c[i], prev) - gap, to(c[i], next) + gap); else arc(c[i], to(c[i], prev) - gap, to(c[i], prev) + gap - T); }
+  for (let i = 2; i > 0; i--) arc(c[i], to(c[i], c[i + 1]) - gap, to(c[i], c[i - 1]) + gap);
+  path.push(path[0]); let s = 0; path = path.map((p, i) => { if (i) s += Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]); return [p[0], p[1], s]; }); len = s; draw();
+}
+function draw() {
+  g.clearRect(0, 0, W, H); g.fillStyle = '#ffc768'; let j = 0;
+  for (let i = 0; i < N; i++) {
+    const s = ((i + .34 * Math.sin(i * 2.4)) / N * len + off + len) % len; if (s < path[j][2]) j = 0; while (path[j + 1][2] < s) j++;
+    const a = path[j], b = path[j + 1], t = (s - a[2]) / (b[2] - a[2] || 1);
+    g.beginPath(); g.arc(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, D * [.016, .021, .013, .024, .018][i * 3 % 5], 0, 7); g.fill();
+  }
+}
+function run(now) { raf = 0; off = (off + Math.min(.05, (now - last) / 1000) * D * .085) % len; last = now; draw(); go(); }
+function go() { if (seen && !calm.matches && !raf) raf = requestAnimationFrame(run); }
+new ResizeObserver(lay).observe(box); new IntersectionObserver(e => { seen = e[0].isIntersecting; go(); }).observe(box); calm.addEventListener('change', go);
+})();
+</script>
+</body>
+</html>

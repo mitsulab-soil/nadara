@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mitsulab-soil.github.io/nadara/">
+<meta name="description" content="人に寄った仕事と、その理由を見えるようにし、小さな道具をひとつ残して終わります。会社やお店のチーム、PTA、町内会、NPO、サークルへ。受付準備中。無料の道具と相談メモは、いまから使えます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="なだら">
+<meta property="og:title" content="なだら｜「あの人が休むと止まる」を、「だれかが代われる」に。">
+<meta property="og:description" content="人に寄った仕事と、その理由を見えるようにし、小さな道具をひとつ残して終わります。無料の道具と相談メモは、いまから使えます。">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#eaf3f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 9h7C18 9 14 23 23 23h7' fill='none' stroke='%23d43c1c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eaf3f5;--ink:#12272e;--line:#d43c1c;--pad:max(36px,8vw,calc(50vw - 500px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{position:relative;background:var(--bg);color:var(--ink);font:500 17px/1.95 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-feature-settings:"palt";letter-spacing:.03em;line-break:strict;word-break:auto-phrase;text-wrap:pretty;overflow-x:hidden}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.35em}
+a:hover{text-decoration-thickness:4px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:4px}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:400;line-height:1.5;letter-spacing:.02em}
+h1 span,h2 span,h3 span,.nb{display:inline-block}
+.nw{white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:8px 18px;z-index:5}
+.skip:focus{top:12px}
+#line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#line path{fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+header,main,footer{position:relative;padding-inline:var(--pad)}
+
+header{display:flex;justify-content:space-between;align-items:center;height:92px}
+.logo{font-size:28px;letter-spacing:.1em;text-decoration:none}
+nav ul{display:flex;gap:34px}
+nav a{text-decoration-color:transparent;font-size:16px;padding:10px 0}
+nav a:hover{text-decoration-color:var(--line)}
+
+.hero{position:relative;height:clamp(600px,calc(100svh - 92px),780px);padding-top:clamp(18px,4svh,52px)}
+h1{font-size:clamp(38px,3.75vw,48px);line-height:1.55;margin-left:-.45em}
+.hero p{max-width:31em;margin-top:8px}
+.hero .who{margin-top:20px;font-weight:700}
+.now{margin-top:18px}.hero .now{margin-top:18px}
+.now strong{display:flex;align-items:center;gap:.6em;font-weight:700}
+.now strong::before{content:"";width:13px;height:13px;border:2.6px solid var(--line);border-radius:50%;flex:none}
+.go a:not(.btn),footer a{display:inline-block;padding:8px 0}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin-top:20px}
+.btn{background:var(--line);color:#fff;text-decoration:none;border-radius:99px;padding:10px 30px;font-weight:700}
+.btn:hover{background:var(--ink)}
+.stage i{position:absolute}
+i{display:block;flex:none}
+
+.run{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.run>div,.run>h2{width:fit-content}
+.run.flip{flex-direction:row-reverse}
+.when>span{display:block}
+h2{font-size:clamp(29px,3vw,38px)}
+h3{font-size:clamp(25px,2.4vw,31px)}
+.price{line-height:1.5;margin-top:6px}
+.price>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+.price b{font-size:29px;font-weight:500;letter-spacing:.01em}
+.term{font-size:18px}
+h4{font-size:inherit;font-weight:700;margin-top:18px}
+.pick{margin-top:40px;display:grid;gap:26px}
+.pick li{display:grid;grid-template-columns:minmax(0,1fr) 262px 292px;gap:4px 34px;align-items:baseline;line-height:1.7}
+.when{font-size:16px}
+.pick a{font-size:23px;letter-spacing:.02em;justify-self:start;padding:6px 0}
+.fee>span{display:block}
+.fee b{display:inline-block;min-width:5.1em;font-size:22px;font-weight:700;letter-spacing:.01em}
+section{padding-top:150px}
+.body{padding-top:76px;display:grid;grid-template-columns:1fr 1fr;gap:28px 60px;align-items:start}
+.ask{font-size:clamp(24px,2.3vw,29px);line-height:1.6;font-weight:400;margin-bottom:.5em}
+.body p+p,.two p+p{margin-top:.8em}
+#kangae .body{padding-top:122px}
+.svc{padding-top:92px}
+.intro{max-width:36em;margin-top:18px}
+dl>div+div{margin-top:18px}
+dt{font-weight:700}
+.two{padding-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:34px 60px}
+.two li{font-size:19px}
+
+.tools li{display:grid;grid-template-columns:15em 1fr;gap:4px 32px;align-items:baseline;padding:14px 0}
+.tools ul{margin-top:34px}
+.tools li a{justify-self:start;padding:3px 0;font-size:22px;font-weight:400}
+
+.flow{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:26px;align-items:end;margin-top:44px}
+.flow li{line-height:1.7;font-size:18px}
+.flow li:nth-child(1){margin-bottom:136px}.flow li:nth-child(2){margin-bottom:102px}.flow li:nth-child(3){margin-bottom:68px}.flow li:nth-child(4){margin-bottom:34px}
+.flow li>span{display:block}
+h2.sub,h3.sub{font-size:24px;margin-bottom:10px}
+.end .go{margin-top:26px}
+.scene{position:relative;height:330px;margin-top:20px}
+.scene i{position:absolute}
+footer{padding-top:44px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline}
+
+.f-boss{aspect-ratio:200/188}.f-person{aspect-ratio:90/98}.f-can{aspect-ratio:160/92}.f-pencil{aspect-ratio:150/116}.f-bell{aspect-ratio:120/104}.f-book{aspect-ratio:180/84}.f-pair{aspect-ratio:270/98}
+@media(min-width:761px){
+ wbr.m{display:none}
+ .body p,.body dd,.two p,.two li{text-wrap:wrap}
+ .body .pr{text-wrap:balance}.two .ba{text-wrap:balance}
+ .body .nb,.two .nb{display:inline}
+ .run.flip>[data-t]{width:calc(50% - 30px)}.run.flip{gap:0}
+ .body.flip>:first-child{order:2}
+ .s1{width:240px;right:0;bottom:51%}
+ .s2{width:70px;height:1px;right:270px;bottom:34%}
+ .s3{width:70px;height:1px;right:350px;bottom:19%}
+ .s4{width:74px;left:470px;bottom:26px}
+ .s5{width:66px;left:385px;bottom:26px}
+ .s6{width:80px;left:290px;bottom:26px}
+ .steps{display:flex;gap:46px;align-items:flex-end}
+}
+.steps{display:contents}
+.steps i{width:84px}
+.steps i:nth-child(1){margin-bottom:-34px}.steps i:nth-child(2){margin-bottom:-84px;width:74px}
+.svc .run i{margin-bottom:-44px}
+.w1{width:210px}.w2{width:200px}.w3{width:150px}.w4{width:230px}.w5{width:300px;margin-bottom:-40px}.w6{width:104px;margin-bottom:-36px}
+.e1{width:112px;left:6%;bottom:170px}.e2{width:92px;left:31%;bottom:112px}.e3{width:120px;left:55%;bottom:84px}.e4{width:100px;left:82%;bottom:30px}
+
+@media(max-width:1060px) and (min-width:761px){
+ .pick li{grid-template-columns:minmax(0,1fr) 17em}.pick .when{grid-column:1/-1}
+ .hero{height:700px;padding-top:12px}.hero p,.hero .go{max-width:24em}.s1{bottom:232px;width:200px}.s2{right:216px;bottom:157px;width:56px}.s3{right:286px;bottom:92px;width:56px}
+ .s4{left:190px}.s5{left:100px}.s6{left:0}
+ .flow{gap:16px}.flow li{font-size:16px}
+}
+@media(max-width:760px){
+ body{font-size:16.5px;line-height:1.9}
+ #line path{stroke-width:2.2}
+ header{height:66px}.logo{font-size:23px;letter-spacing:.05em}
+ header{gap:8px}nav ul{gap:12px}nav .w{display:none}nav a{display:block;padding:9px 0;font-size:15px;letter-spacing:0;white-space:nowrap}
+ .hero{height:auto;padding-top:4px}
+ h1{font-size:clamp(26px,8vw,40px);line-height:1.38}h1 span{display:block}h1 br{display:none}h1 span:nth-of-type(even){margin-left:.5em}
+ .hero p{margin-top:4px;line-height:1.72}.hero .who{margin-top:14px}.hero .now{margin-top:10px}.now{letter-spacing:.01em}
+ .go{margin-top:12px;gap:4px 16px}.btn{padding:7px 17px}.hero .go a:not(.btn){line-height:1.7}
+ .stage{position:relative;height:214px;margin:42px 0 0}
+ .s1{width:136px;right:-6px;bottom:106px}
+ .s2{width:24px;height:1px;right:152px;bottom:73px}.s3{width:24px;height:1px;right:186px;bottom:40px}
+ .s4{width:44px;left:104px;bottom:8px;display:none}.s5{width:42px;left:50px;bottom:8px}.s6{width:46px;left:0;bottom:8px}
+ section{padding-top:96px}
+ .run{gap:14px}
+ .steps i{width:52px}.steps i:nth-child(1){margin-bottom:-22px}.steps i:nth-child(2){margin-bottom:-50px;width:46px}
+ .body{grid-template-columns:1fr;padding-top:58px;gap:22px}
+ #kangae .body{padding-top:60px}
+ h2{font-size:27px}#kangae .run{display:block}#kangae .steps{display:flex;width:auto;justify-content:space-between;align-items:flex-end;padding:26px 6px 34px 14px}#kangae .steps i:nth-child(1){width:74px;margin:0}#kangae .steps i:nth-child(2){width:64px;margin-bottom:-34px}
+ .pick{gap:22px;margin-top:26px}.pick li{grid-template-columns:1fr;gap:0}.pick a{font-size:22px}.price>span+span{margin-top:10px}.price b{font-size:27px}.term{font-size:16.5px}
+ .svc{padding-top:80px}.svc .run i{margin-bottom:-26px}
+ .w1{width:118px}.w2{width:116px}.w3{width:92px}.w4{width:124px}.w5{width:134px;margin-bottom:-22px}.w6{width:72px;margin-bottom:-20px}
+ .two{grid-template-columns:1fr;gap:20px;padding-top:56px}.two li{font-size:17.5px}
+ .tools li,.flow{grid-template-columns:1fr}
+ .tools li,.flow li{padding:0 0 0 12px}
+ .tools ul,.flow{display:grid;gap:24px;justify-content:start;margin-top:28px}
+ .tools li{gap:0}
+ .flow li:nth-child(n){margin-bottom:0}.flow li>span{display:inline}
+ .flow+.two{padding-top:48px}
+ .scene{height:200px}
+ .e1{width:54px;left:1%;bottom:84px}.e2{width:46px;left:29%;bottom:64px}.e3{width:56px;left:54%;bottom:52px}.e4{width:46px;left:84%;bottom:30px}
+ footer{padding-top:24px}
+}
+@media(max-width:374px){
+ :root{--pad:20px}
+ h1{font-size:26px}nav ul{gap:8px}nav a{font-size:14px}.logo{font-size:21px;letter-spacing:.04em}
+ .stage{margin-top:28px}.s1{width:120px}.s2{right:130px}.s3{right:160px}.s5{display:none}
+ h2{font-size:24px}h3{font-size:22px}.price b{font-size:25px}
+ .w1,.w2,.w4{width:92px}.w3{width:74px}.w5{width:92px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移る</a>
+<svg id="line" aria-hidden="true" focusable="false"></svg>
+
+<header>
+  <a class="logo" href="#main">なだら</a>
+  <nav aria-label="ページ内"><ul>
+    <li class="w"><a href="#kangae">考え方</a></li>
+    <li><a href="#shigoto">頼めること</a></li>
+    <li><a href="#dougu">無料の道具</a></li>
+    <li class="w"><a href="#susume">進め方</a></li>
+    <li><a href="../soudan/">相談メモ</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+  <div class="hero" data-run="0">
+    <h1><span>「あの人が</span><span>休むと止まる」を、</span><br><span>「だれかが</span><span>代われる」に。</span></h1>
+    <p class="who"><span class="nb">会社やお店のチーム、</span><span class="nb">PTA、町内会、</span><span class="nb">NPO、サークルへ</span></p>
+    <p>人に寄った仕事とその理由を見えるようにし、小さな道具をひとつ残して終わります。</p>
+    <p class="now"><strong>ただいま受付準備中です。</strong>無料の道具と相談メモは、いま使えます。</p>
+    <div class="go"><a class="btn" href="#dougu">無料の道具を使う</a><a href="../soudan/">相談メモを書く</a><a href="#shigoto">頼めることと料金を見る</a></div>
+    <div class="stage" aria-hidden="true"><i class="s1 f-boss" data-f="boss"></i><i class="s2" data-f="flat"></i><i class="s3" data-f="flat"></i><i class="s4 f-person" data-f="p2"></i><i class="s5 f-person" data-f="p3"></i><i class="s6 f-person" data-f="p4"></i></div>
+  </div>
+
+  <section id="kangae">
+    <div class="run" data-run=".22" data-ease="1">
+      <h2 data-t="wide"><span>違いを残したまま、</span><br><span>なだらかにつなぐ</span></h2>
+      <div class="steps" aria-hidden="true"><i class="f-person" data-f="p4"></i><i class="f-person" data-f="p3"></i></div>
+    </div>
+    <div class="body">
+      <div>
+        <p>仕事・理由・決める力が一人に寄ると、その人は休めず、ほかの人は口を出せません。だからといって、段差をなくして平らにするのではありません。</p>
+        <p>鈴木健『なめらかな社会とその敵』に学び、日々の仕事から始めます。</p>
+      </div>
+      <div>
+        <p class="ask"><span class="nb">「残したい段差は、</span><span class="nb">どれですか」</span></p>
+        <p>最初に、こうお聞きします。段差が、弱い立場の人を守っていることもあるからです。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shigoto">
+    <h2>頼めること</h2>
+    <p class="intro">減らす、分ける、渡す、AIに任せる。どうするかを一緒に決めます。<span class="nb">表示の額が、</span><span class="nb">お支払いの総額です。</span>ひとつだけで終えてもかまいません。</p>
+    <ul class="pick">
+      <li><span class="when"><span>5〜15人の店や団体で、</span><span>休むと止まる仕事を知りたい</span></span><a href="#sagashi">名前のない仕事さがし</a><span class="fee"><span><b>33,000円</b>約3週間</span></span></li>
+      <li><span class="when"><span>AIを使い始めた10〜50人の会社で、</span><span>任せる仕事を分けたい</span></span><a href="#senbiki">AIに任せる線引き</a><span class="fee"><span><b>44,000円</b>約3週間</span></span></li>
+      <li><span class="when"><span>上の1つ目か2つ目を終えた方で、</span><span>決めた仕事を道具にしたい</span></span><a href="#hitotsu">小さな道具をひとつ</a><span class="fee"><span><b>55,000円</b>約1か月<span class="nb">（AIなし）</span></span><span><b>132,000円</b>約2か月<span class="nb">（AIあり）</span></span></span></li>
+      <li><span class="when"><span>PTAや町内会、NPO、サークルで、</span><span>次の人へ引き継ぎたい</span></span><a href="#hikitsugi">わけまで引き継ぎ帖</a><span class="fee"><span><b>30,000円</b>約1か月</span></span></li>
+    </ul>
+
+    <article class="svc" id="sagashi">
+      <div class="run flip" data-run=".38">
+        <div data-t><h3><span>名前のない</span><span>仕事さがし</span></h3><p class="price"><span><b>33,000円</b><span class="term"><span class="nb">約3週間、</span><span class="nb">オンライン90分</span></span></span></p></div>
+        <i class="w1 f-can" data-f="can" aria-hidden="true"></i>
+      </div>
+      <div class="body flip">
+        <div><p class="pr">全員が1週間、仕事の名前、頻度、かかる時間、止まると困ることを、人の名前なしで書きます。それを一緒に整理し、「続ける・交代制・<span class="nb">道具にする・</span><span class="nb">やめる」を決めます。</span></p><h4>向いている所</h4><p>5〜15人の店、チーム、団体。</p></div>
+        <dl>
+          <div><dt>残るもの</dt><dd>仕事の一覧、休むと止まる仕事の上位3つ、最初に変えるひとつの計画。</dd></div>
+          <div><dt>しないこと</dt><dd>人の点数や順位づけ、人事評価への利用。</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="svc" id="senbiki">
+      <div class="run" data-run=".52">
+        <div data-t><h3><span>AIに任せる</span><span>線引き</span></h3><p class="price"><span><b>44,000円</b><span class="term"><span class="nb">約3週間、</span><span class="nb">オンライン90分</span></span></span></p></div>
+        <i class="w2 f-pencil" data-f="pencil" aria-hidden="true"></i>
+      </div>
+      <div class="body">
+        <div><p>仕事10個を「AIだけ・AIが下書きし人が決める・<span class="nb">人だけ」に分けます。</span>働く人が止めたい仕事と理由を、無記名で先に書きます。「今は作らない」も立派な結論です。</p><h4>向いている所</h4><p>AIを使い始めた10〜50人の会社。</p></div>
+        <dl>
+          <div><dt>残るもの</dt><dd>線引き表、AI利用の約束1枚、次に試すひとつの提案。</dd></div>
+          <div><dt>しないこと</dt><dd>採用・評価・処分へのAI利用、人員削減の計画、法令適合の保証。</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="svc" id="hitotsu">
+      <div class="run flip" data-run=".66">
+        <div data-t><h3><span>小さな道具を</span><span>ひとつ</span></h3><p class="price"><span><b>55,000円</b><span class="term">AIなし、約1か月</span></span><span><b>132,000円</b><span class="term">AIあり、約2か月</span></span></p></div>
+        <i class="w3 f-bell" data-f="bell" aria-hidden="true"></i>
+      </div>
+      <div class="body flip">
+        <div><p>当番表、期限の通知、議事録からの宿題一覧、社内手順の検索など、決めた仕事からひとつ作ります。置き場所は、依頼した方のアカウントの中です。</p><h4>頼める方</h4><p>上の2つのどちらかを終えた方。</p></div>
+        <dl>
+          <div><dt>残るもの</dt><dd>道具と、その止め方、手作業への戻し方。<span class="nb">納品後30日の</span>見直しつき。</dd></div>
+          <div><dt>しないこと</dt><dd>社外への自動送信、個人情報を扱うもの、止まると業務が止まるもの、31日目以降の保守。</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="svc" id="hikitsugi">
+      <div class="run" data-run=".8">
+        <div data-t><h3><span>わけまで</span><span>引き継ぎ帖</span></h3><p class="price"><span><b>30,000円</b><span class="term"><span class="nb">約1か月、</span><span class="nb">オンライン90分</span></span></span></p></div>
+        <i class="w4 f-book" data-f="book" aria-hidden="true"></i>
+      </div>
+      <div class="body">
+        <div><p>仕事5つまで。やり方だけでなく<span class="nb">「なぜやっているか」</span>を書き残し、後任の方が読んで説明できるかを試します。</p><h4>向いている所</h4><p>PTA、町内会、NPO、サークル。</p></div>
+        <dl>
+          <div><dt>残るもの</dt><dd>引き継ぎ帖、年間カレンダー、やめる候補の一覧、残りを自分たちで書けるひな型。</dd></div>
+          <div><dt>しないこと</dt><dd>名簿や家庭の事情の受け取り、もめごとの仲裁。</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="run flip" data-run=".88">
+      <h2 data-t><span class="nw">どの仕事でも</span><span>守ること</span></h2>
+      <i class="w5 f-pair" data-f="pair" aria-hidden="true"></i>
+    </div>
+    <ul class="two">
+      <li>力を持つ側が、先に書く。目的、変えられること、まだ決まっていないこと。</li>
+      <li>結果は、影響を受ける人にも同じものを渡す。</li>
+      <li>人の点数、順位、だれが言ったかの記録は作らない。</li>
+      <li>影響を受ける人が「止めたい」と言えば、いったん止めて話し合う。</li>
+    </ul>
+  </section>
+
+  <section id="dougu" class="tools">
+    <h2><span>いま使える、</span><span>無料の道具</span></h2>
+    <p class="intro">道具はブラウザの中だけで動きます。<span class="nb">入力した内容は、こちらに送られません。</span></p>
+    <ul data-loops>
+      <li><a href="../tools/sakini/">先に書く1枚</a><span>力を持つ側が、最初に開く紙</span></li>
+      <li><a href="../tools/shigoto/">仕事さがし</a><span>名前のない仕事を、人名なしで集める</span></li>
+      <li><a href="../tools/senbiki/">AIの線引き</a><span>任せる仕事と任せない仕事を分ける</span></li>
+      <li><a href="../tools/hikitsugi/">わけまで引き継ぎ帖</a><span>理由まで残す</span></li>
+      <li><a href="../tools/shitami/">話し合いの下見票</a><span>決める前に、迷いと条件を集める</span></li>
+      <li><a href="../tools/tenji/">思想に触れる展示</a><span>『なめらかな社会とその敵』を元にした4つの試作</span></li>
+    </ul>
+  </section>
+
+  <section id="susume">
+    <h2>進め方</h2>
+    <ol class="flow" data-run="1" data-narrow="loops">
+      <li data-t><span>相談メモを</span><span>書く</span></li>
+      <li data-t><span>合うかどうかを</span><span>お返事する</span></li>
+      <li data-t><span>条件を書面で</span><span>確認する</span></li>
+      <li data-t><span>実施する</span></li>
+      <li data-t><span>道具と紙を</span><span>渡して終わる</span></li>
+    </ol>
+    <div class="two">
+      <div><h3 class="sub">時間と連絡</h3><p>平日夜か週末に、オンラインでお受けします。<span class="nw">原則1件ずつです。</span>返信は2営業日以内です。</p><p>合わないときは、そうお伝えします。緊急の対応と訪問はしていません。</p></div>
+      <div><h3 class="sub">お支払い</h3><p class="ba">5万円以下は着手前に全額、5万円を超えるものは着手前に半額です。</p><p class="ba">AIなど外部サービスの利用料は、提供元へ直接お支払いください。見込み額は、始める前に書面で示します。</p><p>適格請求書（インボイス）は現在<wbr class="m">発行していません。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="run flip" data-run="1">
+      <h2 data-t>担い手</h2>
+      <i class="w6 f-person" data-f="p5" aria-hidden="true"></i>
+    </div>
+    <div class="body flip">
+      <p>バックオフィスの実務と、AIを使った業務自動化の支援を経験。ゼロから手を動かして作ることと、現場に無理なく残すことを大切にしています。</p>
+      <div><h3 class="sub">お受けしていない相談</h3><p>ハラスメント、法令違反の通報、心身の危険、相続、税・法律・労務の判断。</p></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2><span>はじまりは、</span><span>相談メモから</span></h2>
+    <p class="now"><strong>ただいま受付準備中です。</strong>無料の道具と相談メモは、いま使えます。</p>
+    <div class="go"><a class="btn" href="../soudan/">相談メモを書く</a><a href="../jouken/">取引条件と個人情報</a></div>
+    <div class="scene" data-run="1" aria-hidden="true"><i class="e1 f-person" data-f="p5"></i><i class="e2 f-person" data-f="p3"></i><i class="e3 f-person" data-f="p4"></i><i class="e4 f-person" data-f="p2"></i></div>
+  </section>
+</main>
+<footer><span>なだら</span><a href="#main">上へ戻る</a></footer>
+
+<script>
+(() => {
+  const svg = document.getElementById('line'), K = .5523;
+  const still = matchMedia('(prefers-reduced-motion:reduce)'), narrow = matchMedia('(max-width:760px)');
+  let d, cur;
+  const n = v => Math.round(v * 10) / 10;
+  const L = (x, y) => { d += `L${n(x)} ${n(y)}`; cur = [x, y]; };
+  const C = (a, b, c, e, x, y) => { d += `C${n(a)} ${n(b)} ${n(c)} ${n(e)} ${n(x)} ${n(y)}`; cur = [x, y]; };
+
+  // 絵はどれも、地面の左端(0,0)から右端(幅,0)までの一筆書き
+  // 人は肩幅(sl,sr)・背丈(y)・頭(r)・寄り(dx)・傾き(t)を変えて、一人ずつ違える
+  const person = (p, o = 0, { sl = 43, sr = 43, y = -56, r = 20, dx = 0, t = 0 } = {}, front) => {
+    const x = o + 45 + dx, c = Math.cos(t), s = Math.sin(t), cx = x + r * s, cy = y - r * c;
+    const q = (u, v) => [cx + r * (u * c - v * s), cy + r * (u * s + v * c)];
+    p.C(o + 20, 0, x - sl * c, y - sl * s, x, y);
+    for (const [e, f, g] of [[[K, 1], [1, K], [1, 0]], [[1, -K], [K, -1], [0, -1]], [[-K, -1], [-1, -K], [-1, 0]], [[-1, K], [-K, 1], [0, 1]]]) p.C(...q(...e), ...q(...f), ...q(...g));
+    if (front) front(x, y, c, s); else p.C(x + sr * c, y + sr * s, o + 70, 0, o + 90, 0);
+  };
+  const who = {
+    p2: { sl: 50, sr: 46, y: -55, r: 18.5, t: .07 },
+    p3: { sl: 33, sr: 36, y: -53, r: 19.5, dx: 3, t: .2 },
+    p4: { sl: 40, sr: 37, y: -64, r: 17, dx: -3, t: -.13 },
+    p5: { sl: 45, sr: 50, y: -58, r: 20, dx: 1, t: .1 }
+  };
+  const figs = {
+    flat: { w: 10, f: p => p.L(10, 0) },
+    ...Object.fromEntries(Object.entries(who).map(([k, v]) => [k, { w: 90, f: p => person(p, 0, v) }])),
+    boss: { w: 200, f: p => { // 肩から腕を下ろし、ひじを曲げて荷を下から支える
+      const B = -42;
+      person(p, 0, { sl: 40, y: -72, r: 20, dx: -3, t: -.2 }, () => { p.C(61, -75, 68, -64, 74, -53); p.C(78, -45, 83, B, 92, B); });
+      const b = [[92, 168, 30, 0], [102, 174, 22, 0], [90, 160, 32, 0], [104, 166, 20, 0], [98, 148, 26, 7]]; let y = B;
+      for (const [l, r, h, k] of b) { p.L(l, y); p.L(r, y - k); p.L(r - k / 2, y - h - k); p.L(l - k / 2, y - h); p.L(l, y); if (!k) { p.L(l, y - h); y -= h; } }
+      for (const [, r, h, k] of b.reverse()) { if (!k) { p.L(r, y); y += h; p.L(r, y); } }
+      p.L(116, B); p.C(121.5, B, 121.5, -35.5, 116, -34.8); // 指先は荷の底の3分の1ほどで小さく閉じる
+        p.C(106, -33.4, 98, -31, 90, -29.5); p.C(77, -27, 71, -34, 63.5, -46.5); p.C(61, -50.5, 57.6, -49.5, 57.8, -45); // 手先は細く、肩へ太く。脇は小さく丸める
+        p.L(59, -18); p.C(60, -5, 64, 0, 78, 0); p.L(200, 0);
+    } },
+    can: { w: 160, f: p => {
+      p.L(56, 0); p.C(49, 0, 46.6, -2, 47.2, -8); p.L(48.2, -17); p.C(31, -19, 28, -47, 14.5, -68); p.L(6, -71.5); p.C(2, -73, 1.6, -75, 3, -78.5);
+      p.C(6, -86, 13, -90, 20, -88); p.C(23.4, -87, 23.6, -85, 23, -82); p.L(21.4, -73); p.C(32, -55, 38, -43, 50.4, -38); p.L(52, -55); p.C(52.6, -61, 54, -63, 60, -63);
+      p.L(101, -61); p.C(94, -74, 68, -77, 60, -63); p.L(101, -61); p.C(106, -60.6, 107.6, -59, 108, -54);
+      p.C(124, -72, 147, -60, 140, -39); p.C(135, -27, 123, -20, 110.8, -19); p.L(108, -54); p.L(111.6, -8); p.C(112, -2, 110, 0, 104, 0); p.L(56, 0); p.L(160, 0);
+    } },
+    pencil: { w: 150, f: p => {
+      const a = 1.02, c = Math.cos(a), s = Math.sin(a), q = (u, v) => [44 + u * c - v * s, -(u * s + v * c)], l = (u, v) => p.L(...q(u, v)), k = (...v) => p.C(...q(v[0], v[1]), ...q(v[2], v[3]), ...q(v[4], v[5]));
+      l(0, 0); k(7, 4, 15, 8, 25, 9.5); k(30, 4, 30, -5, 23, -10); k(30, -5, 30, 4, 25, 9.5); k(50, 12, 80, 11.6, 105, 10); k(109, 4, 109, -5, 104, -10.4); k(109, -5, 109, 4, 105, 10);
+      l(114, 9.6); k(125, 9, 125, -9.4, 113, -10.2); k(80, -11.6, 50, -8.6, 23, -10); k(15, -7, 7, -3, 0, 0); p.L(150, 0);
+    } },
+    bell: { w: 120, f: p => { // 5度だけ傾け、鳴りかけに
+      const a = .09, c = Math.cos(a), s = Math.sin(a), q = (x, y) => [60 + (x - 60) * c - (y + 20) * s, -20 + (x - 60) * s + (y + 20) * c], k = (...v) => p.C(...q(v[0], v[1]), ...q(v[2], v[3]), ...q(v[4], v[5]));
+      p.C(12, 0, 5, -12, ...q(13, -19)); k(33, -28, 27, -48, 32, -63); k(36, -76, 47, -83, 59, -83);
+      k(70, -84, 70, -101, 60, -101); k(49, -101, 49, -83, 59, -83); k(74, -83, 85, -77, 88, -62); k(92, -46, 87, -30, 106, -20);
+      k(97, -16, 85, -15, 74, -14.6); k(75, 0, 48, 2, 47, -14); k(33, -14, 22, -15, 13, -19); k(22, -15, 33, -14, 47, -14); k(56, -13.6, 65, -14, 74, -14.6); k(85, -15, 97, -16, 106, -20);
+      p.C(116, -12, 106, 0, 120, 0);
+    } },
+    book: { w: 180, f: p => { // 左右のページは、めくった分だけ高さが違う
+      p.L(18, 0); p.C(13, 0, 11, -2, 11, -7); p.L(12, -60); p.C(12, -66, 13, -68, 18, -70); p.C(42, -81, 72, -80, 89, -63); p.C(91, -44, 90, -24, 90, -5);
+      p.C(90, -24, 91, -44, 89, -63); p.C(104, -86, 136, -92, 161, -80); p.C(166, -77.6, 167.4, -76, 167.6, -70); p.L(169, -12);
+      p.C(144, -25, 108, -24, 90, -5); p.C(70, -20, 38, -19, 11, -8); p.C(11, -2, 13, 0, 18, 0); p.L(162, 0); p.C(167, 0, 169.2, -2, 169, -7); p.L(169, -12); p.L(169, -7); p.C(169.2, -2, 167, 0, 162, 0); p.L(180, 0);
+    } },
+    pair: { w: 270, f: p => {
+      person(p, 0, who.p4); p.L(108, 0); p.L(107, -66); p.C(107, -71, 108, -72, 113, -72); p.L(146, -73); p.C(147, -68, 147, -62, 148, -58); p.C(153, -57.4, 158, -57.6, 162, -58); p.L(146, -73); p.L(162, -58); p.L(163, 0); p.L(108, 0); p.L(180, 0); person(p, 180, who.p2);
+    } }
+  };
+
+  const corner = (x1, y1, x2, y2, vertFirst) => vertFirst
+    ? C(x1, y1 + (y2 - y1) * K, x2 - (x2 - x1) * K, y2, x2, y2)
+    : C(x1 + (x2 - x1) * K, y1, x2, y2 - (y2 - y1) * K, x2, y2);
+
+  let len = 0, table = [], parts = [], drawn = 0, raf = 0;
+  function build() {
+    const W = document.documentElement.clientWidth, H = document.body.offsetHeight, m = document.getElementById('main'), cs = parseFloat(getComputedStyle(m).paddingLeft);
+    const off = Math.min(64, cs * .58), XL = cs - off, XR = W - XL, nar = narrow.matches;
+    const R = e => { const r = e.getBoundingClientRect(); return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY }; };
+    let right = true, first = true, soft = 0; const ds = []; d = '';
+    const all = [...document.querySelectorAll('[data-run],[data-loops]')];
+    const down = y => { // 余白を下りる。後ろほど、外へゆるくふくらむ
+      const X = right ? XR : XL, o = (right ? 1 : -1) * soft * XL * (nar ? .35 : .5), h = y - cur[1];
+      if (h < 1) return; const a = cur[1]; C(X, a + h * .24, X + o, a + h * .26, X + o, a + h * .5); C(X + o, y - h * .26, X, y - h * .24, X, y);
+    };
+    all.forEach((el, i) => {
+      if (i) { ds.push(d); d = `M${n(cur[0])} ${n(cur[1])}`; }
+      if (el.hasAttribute('data-loops') || (nar && el.dataset.narrow)) {
+        const X = right ? XR : XL, g = right ? -1 : 1, r = nar ? 6 : 9, k = r * K; let go = false;
+        for (const li of el.children) {
+          const b = R(li), pt = parseFloat(getComputedStyle(li).paddingTop), y = b.t + pt + (nar ? 16 : 20);
+          if (go) L(X, y); else down(y); go = true;
+          C(X, y + k, X + g * (r - k), y + r, X + g * r, y + r); C(X + g * (r + k), y + r, X + g * 2 * r, y + k, X + g * 2 * r, y);
+          C(X + g * 2 * r, y - k, X + g * (r + k), y - r, X + g * r, y - r); C(X + g * (r - k), y - r, X, y - k, X, y);
+        }
+        return;
+      }
+      const s = +el.dataset.run, g = right ? -1 : 1, last = i === all.length - 1;
+      const its = [...el.querySelectorAll('[data-f],[data-t]')].filter(e => e.getClientRects().length && !(nar && e.dataset.t === 'wide')).map(e => {
+        const b = R(e), t = e.hasAttribute('data-t'); return { ...b, t, y: b.b + (t ? (nar ? 12 : 18) : 0), f: figs[e.dataset.f] };
+      }).sort((a, b) => g * (a.l - b.l));
+      const a = its[0], X = right ? XR : XL, Y = right ? XL : XR, z = its[its.length - 1], big = 3 + s * (nar ? 30 : 66);
+      const rad = a.t ? big : Math.min(big, g * ((g > 0 ? a.l : a.r) - X)), out = z.t ? big : Math.min(big, g * (Y - (g > 0 ? z.r : z.l)));
+      if (first) { d = `M${W + 4} ${n(a.y)}`; cur = [W + 4, a.y]; first = false; }
+      else { down(a.y - rad); corner(X, a.y - rad, X + g * rad, a.y, true); }
+      its.forEach((it, j) => {
+        const p = its[j - 1];
+        if (p) { // 段差。s が 0 なら直角、1 に近いほどなだらか
+          let from = g > 0 ? p.r : p.l, to = g > 0 ? it.l : it.r;
+          if (p.t && p.y < it.y) from -= g * (p.r - p.l) * .55 * s;
+          if (it.t && it.y < p.y) to += g * (it.r - it.l) * .55 * s;
+          const mid = (from + to) / 2, h = (to - from) / 2 * (s ? Math.min(1, +el.dataset.ease || s + .12) : 0);
+          L(mid - h, p.y);
+          if (s) C(mid - h + h * (1.1), p.y, mid + h - h * 1.1, it.y, mid + h, it.y); else L(mid, it.y);
+        }
+        const x0 = g > 0 ? it.l : it.r;
+        if (it.f) {
+          const k = (it.r - it.l) / it.f.w, x = v => x0 + g * v * k, y = v => it.y + v * k;
+          L(x0, it.y);
+          it.f.f({ L: (a, b) => L(x(a), y(b)), C: (a, b, c, e, h, q) => C(x(a), y(b), x(c), y(e), x(h), y(q)) });
+        }
+      });
+      const e = its[its.length - 1];
+      if (last) { L(g > 0 ? W + 4 : -4, e.y); return; }
+      L(Y - g * out, e.y); corner(Y - g * out, e.y, Y, e.y + out, false);
+      right = !right; soft = s;
+    });
+    ds.push(d);
+    const ratio = len ? drawn / len : 0;
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.innerHTML = ds.map(d => `<path d="${d}"/>`).join('');
+    len = 0; table = []; let top = 0;
+    if (still.matches) { parts = []; return; }
+    parts = [...svg.children].map(e => { // 区間ごとの長さと、そこまでに下りた高さ
+      const l = e.getTotalLength(), from = len; len += l;
+      while (table.length * 16 < len) { top = Math.max(top, e.getPointAtLength(table.length * 16 - from).y); table.push(top); }
+      e.style.strokeDasharray = `${l} ${l + 9}`; return { e, l, from, was: -1 };
+    });
+    drawn = ratio * len; paint(); kick();
+  }
+  const paint = () => { for (const p of parts) {
+    const v = Math.max(0, Math.min(p.l, drawn - p.from)); if (v === p.was) continue; p.was = v;
+    p.e.style.visibility = v ? 'visible' : 'hidden'; p.e.style.strokeDashoffset = p.l - v;
+  } };
+  const at = y => { let a = 0, b = table.length; while (a < b) { const c = a + b >> 1; table[c] <= y ? a = c + 1 : b = c; } return Math.min(len, a * 16); };
+  const goal = () => scrollY + innerHeight > document.body.offsetHeight - 40 ? len : Math.max(parts.length ? parts[0].l : 0, at(scrollY + innerHeight * .97)); // 最初の階段は、画面の高さに関係なく描き切る
+  function tick() {
+    const t = goal(), top = Math.min(t, at(scrollY)); raf = 0;
+    if (drawn < top) { drawn = top; paint(); } // 飛んできたときは、画面の上端までは描き終えておく
+    if (t - drawn > .5) { drawn += Math.min(t - drawn, Math.max(4, (t - drawn) * .06)); paint(); raf = requestAnimationFrame(tick); }
+  }
+  const kick = () => { if (!raf && !still.matches) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('beforeprint', () => { drawn = len; paint(); });
+  still.addEventListener('change', build);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    build(); let w = 0; new ResizeObserver(() => { clearTimeout(w); w = setTimeout(build, 80); }).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>
